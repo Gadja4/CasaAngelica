@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" dir="ltr" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>B&amp;B Casa Angelica | Premium Stay near Lake Como</title>
+<meta content="Relax in Valbrona, a quiet Italian village near Bellagio and Lake Como. Direct booking, fast replies, and authentic Italian atmosphere." name="description"/>
+<!-- Open Graph for WhatsApp/Facebook sharing -->
+<meta content="B&amp;B Casa Angelica | Premium Stay near Lake Como" property="og:title"/>
+<meta content="Relax in Valbrona, a quiet Italian village near Bellagio and Lake Como. Direct booking available." property="og:description"/>
+<meta content="https://images.unsplash.com/photo-1559144490-8404b8a24085?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" property="og:image"/>
+<meta content="website" property="og:type"/>
+<!-- Fonts: Inter (Sans) and Playfair Display (Serif) -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'lake-blue': '#1e3a47',    /* Deep elegant blue */
+                        'lake-blue-light': '#2a4d5e',
+                        'olive-green': '#6b7a62',  /* Mediterranean green */
+                        'warm-white': '#fdfcf9',   /* Soft background */
+                        'stone-light': '#e8e5df',  /* Borders and cards */
+                        'gold-accent': '#c9a875',  /* Elegant touches */
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    boxShadow: {
+                        'premium': '0 10px 30px -10px rgba(0, 0, 0, 0.08)',
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Base styles */
+        body {
+            background-color: #fdfcf9;
+            color: #333;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* Native smooth scroll snapping for mobile slider */
+        .snap-x-mandatory {
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none; /* Firefox */
+        }
+        .snap-x-mandatory::-webkit-scrollbar {
+            display: none; /* Chrome/Safari */
+        }
+        .snap-center {
+            scroll-snap-align: center;
+        }
+
+        /* Animations */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Pulse glow for main WhatsApp CTA */
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+        .btn-whatsapp-pulse {
+            animation: pulse-glow 2s infinite;
+        }
+
+        /* RTL specific tweaks for Arabic */
+        html[dir="rtl"] .rtl-flip { transform: scaleX(-1); }
+        html[dir="rtl"] .text-left { text-align: right; }
+        html[dir="rtl"] .ml-2 { margin-left: 0; margin-right: 0.5rem; }
+        html[dir="rtl"] .mr-2 { margin-right: 0; margin-left: 0.5rem; }
+        html[dir="rtl"] .pl-4 { padding-left: 0; padding-right: 1rem; }
+        html[dir="rtl"] .pr-4 { padding-right: 0; padding-left: 1rem; }
+        html[dir="rtl"] .space-x-4 > :not([hidden]) ~ :not([hidden]) {
+            --tw-space-x-reverse: 1;
+        }
+
+        /* Lightbox styling */
+        #lightbox {
+            transition: opacity 0.3s ease;
+        }
+        #lightbox.hidden {
+            pointer-events: none;
+            opacity: 0;
+        }
+    
+
+        /* Responsive logo */
+        .brand-logo-img {
+            width: 84px;
+            height: 84px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+        @media (min-width: 640px) {
+            .brand-logo-img { width: 96px; height: 96px; }
+        }
+        @media (min-width: 1024px) {
+            .brand-logo-img { width: 112px; height: 112px; }
+        }
+        .brand-wordmark { line-height: 1.02; }
+        @media (max-width: 420px) {
+            .brand-logo-img { width: 74px; height: 74px; }
+            .brand-wordmark-main { font-size: 1rem; }
+            .brand-wordmark-sub { font-size: 0.52rem; letter-spacing: 0.1em; }
+        }
+        .footer-logo-img {
+            width: 120px;
+            height: 120px;
+            object-fit: contain;
+        }
+        @media (min-width: 768px) {
+            .footer-logo-img {
+                width: 138px;
+                height: 138px;
+            }
+        }
+</style>
+</head>
+<body class="font-sans antialiased">
+<!-- Header -->
+<header class="fixed w-full top-0 z-50 bg-warm-white/90 backdrop-blur-md border-b border-stone-light transition-all duration-300" id="header">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-24 sm:h-28 lg:h-32 flex items-center justify-between gap-4">
+<!-- Logo -->
+<a class="flex items-center gap-2 sm:gap-4 group min-w-0" href="#"><img alt="B&amp;B Casa Angelica logo" class="brand-logo-img transition-transform duration-300 group-hover:scale-105" decoding="async" loading="eager" src="logo.png"/><div class="brand-wordmark flex flex-col min-w-0"><span class="brand-wordmark-main font-serif text-lg sm:text-2xl lg:text-3xl text-lake-blue font-semibold tracking-wide whitespace-nowrap">B&amp;B Casa Angelica</span><span class="brand-wordmark-sub text-[9px] sm:text-[11px] uppercase tracking-[0.22em] text-olive-green whitespace-nowrap" data-i18n="brand_subtitle">Lake Como · Valbrona</span></div></a>
+<!-- Language Selector -->
+<div class="relative group">
+<button class="flex items-center space-x-1 text-sm font-medium text-gray-700 hover:text-lake-blue px-3 py-2 rounded-full border border-stone-light bg-white shadow-sm transition">
+<svg class="w-4 h-4 mr-1 rtl-flip" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span id="current-lang-label">EN</span>
+<svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<!-- Dropdown -->
+<div class="absolute right-0 mt-2 w-32 bg-white border border-stone-light rounded-xl shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 overflow-hidden">
+<ul class="py-1 text-sm text-gray-700">
+<li><button class="block w-full text-left px-4 py-2 hover:bg-stone-light transition" onclick="setLanguage('it')">🇮🇹 IT - Italiano</button></li>
+<li><button class="block w-full text-left px-4 py-2 hover:bg-stone-light transition" onclick="setLanguage('en')">🇬🇧 EN - English</button></li>
+<li><button class="block w-full text-left px-4 py-2 hover:bg-stone-light transition" onclick="setLanguage('de')">🇩🇪 DE - Deutsch</button></li>
+<li><button class="block w-full text-left px-4 py-2 hover:bg-stone-light transition" onclick="setLanguage('fr')">🇫🇷 FR - Français</button></li>
+<li><button class="block w-full text-left px-4 py-2 hover:bg-stone-light transition text-right" dir="rtl" onclick="setLanguage('ar')">🇦🇪 AR - العربية</button></li>
+</ul>
+</div>
+</div>
+</div>
+</header>
+<!-- Hero Section -->
+<section class="relative h-[90vh] min-h-[600px] flex items-center justify-center overflow-hidden mt-24 sm:mt-28 md:mt-0">
+<!-- Background Image (Replace with actual Lake Como / Bellagio view) -->
+<div class="absolute inset-0 z-0">
+<img alt="Lake Como View" class="w-full h-full object-cover object-center transform scale-105" id="hero-bg" src="como1.jpg"/>
+<div class="absolute inset-0 bg-gradient-to-b from-lake-blue/60 via-lake-blue/40 to-black/70"></div>
+</div>
+<div class="relative z-10 text-center px-4 max-w-4xl mx-auto flex flex-col items-center mt-10 md:mt-20">
+<span class="text-gold-accent text-sm md:text-md uppercase tracking-[0.3em] font-semibold mb-4 block fade-in-up" data-i18n="hero_eyebrow">Welcome to Valbrona</span>
+<h1 class="text-4xl md:text-6xl lg:text-7xl font-serif text-white font-bold leading-tight mb-6 fade-in-up" data-i18n="hero_title" style="transition-delay: 100ms;">
+                Your peaceful stay near Bellagio &amp; Lake Como
+            </h1>
+<p class="text-lg md:text-xl text-gray-200 mb-10 max-w-2xl font-light fade-in-up" data-i18n="hero_subtitle" style="transition-delay: 200ms;">
+                Relax in Valbrona, a quiet Italian village surrounded by mountains, nature and the magic of Lake Como — just a short trip from Bellagio.
+            </p>
+<!-- CTAs -->
+<div class="flex flex-col sm:flex-row w-full sm:w-auto items-center space-y-4 sm:space-y-0 sm:space-x-4 fade-in-up" style="transition-delay: 300ms;">
+<!-- Main WhatsApp CTA -->
+<a class="btn-whatsapp-pulse w-full sm:w-auto flex items-center justify-center px-8 py-4 bg-[#25D366] text-white rounded-full font-semibold text-lg shadow-lg hover:bg-[#20bd5a] transition-all transform hover:-translate-y-1" href="https://wa.me/+393806388652" rel="noopener noreferrer" target="_blank">
+<svg class="w-6 h-6 mr-2" fill="currentColor" viewbox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg>
+<span data-i18n="hero_btn_whatsapp">Book directly on WhatsApp</span>
+</a>
+<!-- Email CTA -->
+<a class="w-full sm:w-auto flex items-center justify-center px-8 py-4 bg-white/10 backdrop-blur-sm text-white border border-white/30 rounded-full font-semibold text-lg hover:bg-white hover:text-lake-blue transition-all transform hover:-translate-y-1" data-i18n="hero_btn_email" href="mailto:[ADD REAL EMAIL]?subject=Booking Inquiry B&amp;B Casa Angelica">
+<svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span data-i18n="hero_btn_email">Send an email</span>
+</a>
+</div>
+<p class="mt-6 text-sm text-gray-300 font-medium fade-in-up" data-i18n="hero_benefits" style="transition-delay: 400ms;">
+                Best price by direct booking • Fast reply • Ideal for couples &amp; families
+            </p>
+</div>
+</section>
+<!-- Apartment Slider Section -->
+<section class="py-16 bg-white overflow-hidden">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-8 fade-in-up">
+<h2 class="text-3xl md:text-4xl font-serif text-lake-blue font-bold mb-3" data-i18n="slider_title">Inside Casa Angelica</h2>
+<p class="text-gray-600 max-w-2xl mx-auto" data-i18n="slider_subtitle">Swipe to explore your home away from home.</p>
+</div>
+<!-- Slider Container -->
+<div class="relative w-full group">
+<div class="flex overflow-x-auto snap-x-mandatory gap-6 pb-8 scroll-smooth hide-scrollbar" id="apartment-slider">
+<!-- Slide 1: Living/Dining -->
+<div class="snap-center shrink-0 w-[85vw] sm:w-[60vw] md:w-[45vw] lg:w-[calc(25%-1.125rem)] relative rounded-2xl overflow-hidden shadow-premium group/slide">
+<img alt="Living Area with Sofa Bed" class="w-full h-[60vh] sm:h-[450px] object-cover transition-transform duration-700 group-hover/slide:scale-105" decoding="async" loading="lazy" src="12.jpeg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-6">
+<h3 class="text-white text-xl font-serif font-semibold" data-i18n="slide_1">Living Area</h3>
+<p class="text-gray-200 text-sm mt-1" data-i18n="slide_1_desc">Perfect after a day at Lake Como</p>
+</div>
+</div>
+<!-- Slide 2: Bedroom -->
+<div class="snap-center shrink-0 w-[85vw] sm:w-[60vw] md:w-[45vw] lg:w-[calc(25%-1.125rem)] relative rounded-2xl overflow-hidden shadow-premium group/slide">
+<img alt="Cozy bedroom" class="w-full h-[60vh] sm:h-[450px] object-cover transition-transform duration-700 group-hover/slide:scale-105" decoding="async" loading="lazy" src="4.jpeg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-6">
+<h3 class="text-white text-xl font-serif font-semibold" data-i18n="slide_2">Cozy Bedroom</h3>
+<p class="text-gray-200 text-sm mt-1" data-i18n="slide_2_desc">Italian comfort and peaceful nights</p>
+</div>
+</div>
+<!-- Slide 3: Kitchen -->
+<div class="snap-center shrink-0 w-[85vw] sm:w-[60vw] md:w-[45vw] lg:w-[calc(25%-1.125rem)] relative rounded-2xl overflow-hidden shadow-premium group/slide">
+<img alt="Fully equipped kitchen" class="w-full h-[60vh] sm:h-[450px] object-cover transition-transform duration-700 group-hover/slide:scale-105" decoding="async" loading="lazy" src="9.jpeg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-6">
+<h3 class="text-white text-xl font-serif font-semibold" data-i18n="slide_3">Modern Kitchen</h3>
+<p class="text-gray-200 text-sm mt-1" data-i18n="slide_3_desc">Prepare local Italian ingredients</p>
+</div>
+</div>
+<!-- Slide 4: Bathroom -->
+<div class="snap-center shrink-0 w-[85vw] sm:w-[60vw] md:w-[45vw] lg:w-[calc(25%-1.125rem)] relative rounded-2xl overflow-hidden shadow-premium group/slide">
+<img alt="Modern Bathroom" class="w-full h-[60vh] sm:h-[450px] object-cover transition-transform duration-700 group-hover/slide:scale-105" decoding="async" loading="lazy" src="7.jpeg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-6">
+<h3 class="text-white text-xl font-serif font-semibold" data-i18n="slide_4">Modern Bathroom</h3>
+<p class="text-gray-200 text-sm mt-1" data-i18n="slide_4_desc">Clean and fully equipped</p>
+</div>
+</div>
+</div>
+<!-- Scroll indicators -->
+<div class="flex justify-center mt-2 space-x-2 pb-4 lg:hidden" id="slider-dots">
+<div class="w-2 h-2 rounded-full bg-lake-blue transition-all duration-300"></div>
+<div class="w-2 h-2 rounded-full bg-gray-300 transition-all duration-300"></div>
+<div class="w-2 h-2 rounded-full bg-gray-300 transition-all duration-300"></div>
+<div class="w-2 h-2 rounded-full bg-gray-300 transition-all duration-300"></div>
+</div>
+</div>
+<div class="text-center mt-4">
+<a class="inline-block px-6 py-2 border-2 border-lake-blue text-lake-blue rounded-full font-medium hover:bg-lake-blue hover:text-white transition-colors" data-i18n="btn_gallery" href="#gallery">View apartment gallery</a>
+</div>
+</div>
+</section>
+<!-- About & Why Us Section -->
+<section class="py-20 bg-warm-white">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex flex-col lg:flex-row gap-16 items-center">
+<!-- Text Content -->
+<div class="w-full lg:w-1/2 fade-in-up">
+<span class="text-olive-green font-semibold tracking-wider uppercase text-sm mb-2 block" data-i18n="about_eyebrow">About the accommodation</span>
+<h2 class="text-3xl md:text-4xl font-serif text-lake-blue font-bold mb-6 leading-tight" data-i18n="about_title">Your relaxing escape in Valbrona</h2>
+<p class="text-gray-600 mb-6 text-lg leading-relaxed" data-i18n="about_text">
+                        Located in Valbrona, in the province of Como, our accommodation offers a calm and comfortable base for discovering Lake Como, Bellagio and the surrounding mountains. It is ideal for guests who want to enjoy the beauty of the lake during the day and return to a peaceful place in the evening.
+                    </p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8">
+<div class="flex items-center space-x-3 bg-white p-4 rounded-xl shadow-sm border border-stone-light">
+<div class="flex-shrink-0 w-10 h-10 rounded-full bg-stone-light flex items-center justify-center text-olive-green">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<span class="font-medium text-gray-800" data-i18n="adv_1">Quiet location</span>
+</div>
+<div class="flex items-center space-x-3 bg-white p-4 rounded-xl shadow-sm border border-stone-light">
+<div class="flex-shrink-0 w-10 h-10 rounded-full bg-stone-light flex items-center justify-center text-olive-green">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<span class="font-medium text-gray-800" data-i18n="adv_2">Close to Lake Como</span>
+</div>
+<div class="flex items-center space-x-3 bg-white p-4 rounded-xl shadow-sm border border-stone-light">
+<div class="flex-shrink-0 w-10 h-10 rounded-full bg-stone-light flex items-center justify-center text-olive-green">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<span class="font-medium text-gray-800" data-i18n="adv_3">Great base for Bellagio</span>
+</div>
+<div class="flex items-center space-x-3 bg-white p-4 rounded-xl shadow-sm border border-stone-light">
+<div class="flex-shrink-0 w-10 h-10 rounded-full bg-stone-light flex items-center justify-center text-olive-green">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<span class="font-medium text-gray-800" data-i18n="adv_4">Ideal for couples &amp; families</span>
+</div>
+<div class="flex items-center space-x-3 bg-white p-4 rounded-xl shadow-sm border border-stone-light">
+<div class="flex-shrink-0 w-10 h-10 rounded-full bg-stone-light flex items-center justify-center text-olive-green">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<span class="font-medium text-gray-800" data-i18n="adv_5">Authentic Italian atmosphere</span>
+</div>
+<div class="flex items-center space-x-3 bg-white p-4 rounded-xl shadow-sm border border-stone-light">
+<div class="flex-shrink-0 w-10 h-10 rounded-full bg-[#25D366]/20 flex items-center justify-center text-[#25D366]">
+<svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg>
+</div>
+<span class="font-medium text-gray-800" data-i18n="adv_6">WhatsApp fast reply</span>
+</div>
+</div>
+</div>
+<!-- Image Grid -->
+<div class="w-full lg:w-1/2 grid grid-cols-2 gap-4 fade-in-up" style="transition-delay: 200ms;">
+<!-- Real apartment images highlighting space and family friendliness -->
+<img alt="Bright Hallway" class="rounded-2xl object-cover h-64 w-full shadow-lg mt-8" decoding="async" loading="lazy" src="blg1.jpg"/>
+<img alt="Family Bedroom with Child Bed" class="rounded-2xl object-cover h-64 w-full shadow-lg" decoding="async" loading="lazy" src="como1.jpg"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Discover Area Section -->
+<section class="py-20 bg-lake-blue text-white">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center max-w-3xl mx-auto mb-16 fade-in-up">
+<span class="text-gold-accent font-semibold tracking-wider uppercase text-sm mb-2 block" data-i18n="area_eyebrow">Explore the surroundings</span>
+<h2 class="text-3xl md:text-5xl font-serif font-bold mb-6" data-i18n="area_title">Discover the beauty of Lake Como</h2>
+<p class="text-gray-300 text-lg" data-i18n="area_text">
+                    Lake Como is one of the most beautiful destinations in Northern Italy, famous for its deep blue water, mountain views, romantic villages, elegant villas and unforgettable boat trips. From Valbrona, guests can explore the charm of Bellagio, the lakefront towns, scenic viewpoints and peaceful natural landscapes.
+                </p>
+</div>
+<!-- Area Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Card 1 -->
+<div class="bg-lake-blue-light rounded-2xl overflow-hidden shadow-xl hover:-translate-y-2 transition-transform duration-300 fade-in-up border border-white/10">
+<img alt="Bellagio" class="w-full h-48 object-cover" decoding="async" loading="lazy" src="bellagio.jpg"/>
+<div class="p-6">
+<h3 class="text-xl font-serif font-semibold text-white mb-2" data-i18n="card_bellagio_title">Bellagio</h3>
+<p class="text-gray-300 text-sm" data-i18n="card_bellagio_text">The Pearl of Lake Como — romantic streets, lake views, gardens, restaurants and boat connections.</p>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-lake-blue-light rounded-2xl overflow-hidden shadow-xl hover:-translate-y-2 transition-transform duration-300 fade-in-up border border-white/10" style="transition-delay: 100ms;">
+<img alt="Lake Como" class="w-full h-48 object-cover" decoding="async" loading="lazy" src="lakecomo.jpg"/>
+<div class="p-6">
+<h3 class="text-xl font-serif font-semibold text-white mb-2" data-i18n="card_como_title">Lake Como Trips</h3>
+<p class="text-gray-300 text-sm" data-i18n="card_como_text">Boat tours, panoramic views, historic villas, lakeside walks and unforgettable sunsets.</p>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-lake-blue-light rounded-2xl overflow-hidden shadow-xl hover:-translate-y-2 transition-transform duration-300 fade-in-up border border-white/10" style="transition-delay: 200ms;">
+<img alt="Varenna" class="w-full h-48 object-cover" decoding="async" loading="lazy" src="varena.jpg"/>
+<div class="p-6">
+<h3 class="text-xl font-serif font-semibold text-white mb-2" data-i18n="card_varenna_title">Varenna</h3>
+<p class="text-gray-300 text-sm" data-i18n="card_varenna_text">A charming lakeside village with colorful houses, romantic alleys and beautiful views.</p>
+</div>
+</div>
+</div>
+<!-- What to see list -->
+<div class="mt-20 fade-in-up">
+<h3 class="text-2xl font-serif font-semibold text-center mb-10 text-gold-accent" data-i18n="what_to_see">What to see nearby</h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-y-4 gap-x-8 max-w-4xl mx-auto text-gray-200">
+<div class="flex items-center space-x-2"><span class="text-gold-accent">•</span> <span data-i18n="see_1">Villa Melzi Gardens</span></div>
+<div class="flex items-center space-x-2"><span class="text-gold-accent">•</span> <span data-i18n="see_2">Villa del Balbianello</span></div>
+<div class="flex items-center space-x-2"><span class="text-gold-accent">•</span> <span data-i18n="see_3">Villa Carlotta</span></div>
+<div class="flex items-center space-x-2"><span class="text-gold-accent">•</span> <span data-i18n="see_4">Como city center &amp; Cathedral</span></div>
+<div class="flex items-center space-x-2"><span class="text-gold-accent">•</span> <span data-i18n="see_5">Brunate viewpoint (Funicular)</span></div>
+<div class="flex items-center space-x-2"><span class="text-gold-accent">•</span> <span data-i18n="see_6">Menaggio lakeside promenade</span></div>
+<div class="flex items-center space-x-2"><span class="text-gold-accent">•</span> <span data-i18n="see_7">Local mountain hiking trails</span></div>
+<div class="flex items-center space-x-2"><span class="text-gold-accent">•</span> <span data-i18n="see_8">Romantic lakeside restaurants</span></div>
+<div class="flex items-center space-x-2"><span class="text-gold-accent">•</span> <span data-i18n="see_9">Scenic drives &amp; viewpoints</span></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Photo Gallery -->
+<section class="py-20 bg-white" id="gallery">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-12 fade-in-up">
+<h2 class="text-3xl md:text-4xl font-serif text-lake-blue font-bold" data-i18n="gallery_title">Full Gallery</h2>
+<p class="text-gray-600 mt-2" data-i18n="gallery_subtitle">Take a closer look at our spaces and surroundings.</p>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+<!-- Using the provided real apartment photos -->
+<img alt="Dining Area" class="gallery-img w-full h-48 object-cover rounded-xl cursor-pointer hover:opacity-90 transition shadow-sm fade-in-up" decoding="async" loading="lazy" onclick="openLightbox(this.src)" src="1.jpeg"/>
+<img alt="Main Bedroom" class="gallery-img w-full h-48 object-cover rounded-xl cursor-pointer hover:opacity-90 transition shadow-sm fade-in-up" decoding="async" loading="lazy" onclick="openLightbox(this.src)" src="2.jpeg" style="transition-delay: 50ms;"/>
+<img alt="Modern Bathroom" class="gallery-img w-full h-48 object-cover rounded-xl cursor-pointer hover:opacity-90 transition shadow-sm fade-in-up" decoding="async" loading="lazy" onclick="openLightbox(this.src)" src="3.jpeg" style="transition-delay: 100ms;"/>
+<img alt="Kitchen Area" class="gallery-img w-full h-48 object-cover rounded-xl cursor-pointer hover:opacity-90 transition shadow-sm fade-in-up" decoding="async" loading="lazy" onclick="openLightbox(this.src)" src="4.jpeg" style="transition-delay: 150ms;"/>
+<img alt="Kitchen Counter Details" class="gallery-img w-full h-48 object-cover rounded-xl cursor-pointer hover:opacity-90 transition shadow-sm fade-in-up" decoding="async" loading="lazy" onclick="openLightbox(this.src)" src="5.jpeg" style="transition-delay: 200ms;"/>
+<img alt="Bedroom with Child Bed" class="gallery-img w-full h-48 object-cover rounded-xl cursor-pointer hover:opacity-90 transition shadow-sm fade-in-up" decoding="async" loading="lazy" onclick="openLightbox(this.src)" src="6.jpeg" style="transition-delay: 250ms;"/>
+<img alt="Shower Detail" class="gallery-img w-full h-48 object-cover rounded-xl cursor-pointer hover:opacity-90 transition shadow-sm fade-in-up" decoding="async" loading="lazy" onclick="openLightbox(this.src)" src="7.jpeg" style="transition-delay: 300ms;"/>
+<img alt="Apartment Door Casa Angelica" class="gallery-img w-full h-48 object-cover rounded-xl cursor-pointer hover:opacity-90 transition shadow-sm fade-in-up" decoding="async" loading="lazy" onclick="openLightbox(this.src)" src="8.jpeg" style="transition-delay: 350ms;"/>
+<img alt="Living Room Area with Sofa Bed" class="gallery-img w-full h-48 object-cover rounded-xl cursor-pointer hover:opacity-90 transition shadow-sm fade-in-up" decoding="async" loading="lazy" onclick="openLightbox(this.src)" src="9.jpeg" style="transition-delay: 400ms;"/>
+<img alt="View from the Living Room Window" class="gallery-img w-full h-48 object-cover rounded-xl cursor-pointer hover:opacity-90 transition shadow-sm fade-in-up" decoding="async" loading="lazy" onclick="openLightbox(this.src)" src="10.jpeg" style="transition-delay: 450ms;"/>
+<img alt="View from the Living Room Window" class="gallery-img w-full h-48 object-cover rounded-xl cursor-pointer hover:opacity-90 transition shadow-sm fade-in-up" decoding="async" loading="lazy" onclick="openLightbox(this.src)" src="11.jpeg" style="transition-delay: 450ms;"/>
+<img alt="View from the Living Room Window" class="gallery-img w-full h-48 object-cover rounded-xl cursor-pointer hover:opacity-90 transition shadow-sm fade-in-up" decoding="async" loading="lazy" onclick="openLightbox(this.src)" src="12.jpeg" style="transition-delay: 450ms;"/>
+<img alt="View from the Living Room Window" class="gallery-img w-full h-48 object-cover rounded-xl cursor-pointer hover:opacity-90 transition shadow-sm fade-in-up" decoding="async" loading="lazy" onclick="openLightbox(this.src)" src="13.jpeg" style="transition-delay: 450ms;"/>
+<img alt="B&amp;B Casa Angelica Official Plaque" class="gallery-img w-full h-48 object-cover rounded-xl cursor-pointer hover:opacity-90 transition shadow-sm fade-in-up" decoding="async" loading="lazy" onclick="openLightbox(this.src)" src="CA.jpeg" style="transition-delay: 500ms;"/>
+<img alt="Scenic View of Valbrona and Mountains" class="gallery-img w-full h-48 object-cover rounded-xl cursor-pointer hover:opacity-90 transition shadow-sm fade-in-up" decoding="async" loading="lazy" onclick="openLightbox(this.src)" src="view1.jpeg" style="transition-delay: 550ms;"/>
+<img alt="Street View from the Apartment" class="gallery-img w-full h-48 object-cover rounded-xl cursor-pointer hover:opacity-90 transition shadow-sm fade-in-up" decoding="async" loading="lazy" onclick="openLightbox(this.src)" src="view2.jpeg" style="transition-delay: 600ms;"/>
+<img alt="View of the Village and Surroundings" class="gallery-img w-full h-48 object-cover rounded-xl cursor-pointer hover:opacity-90 transition shadow-sm fade-in-up" decoding="async" loading="lazy" onclick="openLightbox(this.src)" src="view3.jpeg" style="transition-delay: 650ms;"/>
+</div>
+</div>
+</section>
+<!-- JS Lightbox Element -->
+<div class="fixed inset-0 z-[100] bg-black/90 hidden flex items-center justify-center p-4" id="lightbox" onclick="closeLightbox()">
+<button class="absolute top-6 right-6 text-white hover:text-gray-300 z-[101]" onclick="closeLightbox()">
+<svg class="w-10 h-10" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<img alt="Enlarged view" class="max-w-full max-h-[90vh] object-contain rounded-lg shadow-2xl" decoding="async" id="lightbox-img" loading="lazy" onclick="event.stopPropagation()" src=""/>
+</div>
+<!-- Direct Booking Strong CTA -->
+<section class="py-24 bg-stone-light relative overflow-hidden">
+<!-- Decorative element -->
+<div class="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-gold-accent/10 blur-3xl"></div>
+<div class="absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-lake-blue/10 blur-3xl"></div>
+<div class="max-w-4xl mx-auto px-4 text-center relative z-10 fade-in-up">
+<h2 class="text-3xl md:text-5xl font-serif text-lake-blue font-bold mb-6" data-i18n="cta_title">Book directly and get a fast reply</h2>
+<p class="text-gray-700 text-lg md:text-xl mb-10 max-w-2xl mx-auto" data-i18n="cta_text">
+                Have questions about availability, prices or your stay? Contact us directly on WhatsApp or by email. We reply as quickly as possible and help you plan your stay near Lake Como.
+            </p>
+<div class="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-6">
+<a class="w-full sm:w-auto flex items-center justify-center px-8 py-4 bg-[#25D366] text-white rounded-full font-semibold text-lg shadow-xl hover:bg-[#20bd5a] transition-all transform hover:-translate-y-1" data-i18n="cta_btn_whatsapp" href="https://wa.me/[ADD REAL WHATSAPP NUMBER]?text=Hello,%20I%20would%20like%20to%20ask%20about%20availability%20for%20your%20accommodation%20in%20Valbrona,%20Lake%20Como." rel="noopener noreferrer" target="_blank">
+<svg class="w-6 h-6 mr-2" fill="currentColor" viewbox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg>
+                    WhatsApp us now
+                </a>
+<a class="w-full sm:w-auto flex items-center justify-center px-8 py-4 bg-lake-blue text-white rounded-full font-semibold text-lg shadow-xl hover:bg-lake-blue-light transition-all transform hover:-translate-y-1" data-i18n="cta_btn_email" href="mailto:[ADD REAL EMAIL]?subject=Booking Inquiry B&amp;B Casa Angelica">
+                    Send email
+                </a>
+</div>
+</div>
+</section>
+<!-- Location & Map Section -->
+<section class="py-20 bg-warm-white">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex flex-col lg:flex-row gap-12 items-center">
+<div class="w-full lg:w-1/2 fade-in-up">
+<h2 class="text-3xl font-serif text-lake-blue font-bold mb-4" data-i18n="location_title">Location</h2>
+<p class="text-gray-600 mb-6 text-lg" data-i18n="location_text">
+                        A peaceful location in Valbrona, surrounded by nature and well positioned for discovering Lake Como and Bellagio.
+                    </p>
+<div class="flex items-start space-x-3 text-gray-700 mb-8 bg-white p-4 rounded-xl border border-stone-light">
+<svg class="w-6 h-6 text-olive-green shrink-0 mt-1" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<div>
+<span class="font-semibold block">B&amp;B Casa Angelica</span>
+                            Via Maiago n.9<br/>
+                            22039 Valbrona (CO), Italy
+                        </div>
+</div>
+<a class="inline-flex items-center text-lake-blue font-semibold hover:text-olive-green transition" data-i18n="location_maps" href="https://maps.google.com/?q=Via+Maiago+9,Valbrona,Italy" rel="noopener noreferrer" target="_blank">
+                        Open in Google Maps
+                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</a>
+</div>
+<div class="w-full lg:w-1/2 h-80 md:h-96 rounded-2xl overflow-hidden shadow-premium fade-in-up">
+<iframe allowfullscreen="" height="100%" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2780.893264426574!2d9.2974913!3d45.8734346!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47841f3b0c5e718d%3A0x6b4a8e2b83c778c!2sVia%20Maiago%2C%209%2C%2022039%20Valbrona%20CO%2C%20Italy!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus" style="border:0;" width="100%">
+</iframe>
+</div>
+</div>
+</div>
+</section>
+<!-- FAQ Section -->
+<section class="py-20 bg-white border-t border-stone-light">
+<div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+<h2 class="text-3xl font-serif text-center text-lake-blue font-bold mb-10" data-i18n="faq_title">Frequently Asked Questions</h2>
+<div class="space-y-4">
+<!-- FAQ Item -->
+<div class="border border-stone-light rounded-xl overflow-hidden fade-in-up">
+<button class="w-full text-left px-6 py-4 bg-warm-white font-semibold text-gray-800 flex justify-between items-center focus:outline-none" onclick="toggleFaq(this)">
+<span data-i18n="faq_1_q">How can I book? Is direct booking available?</span>
+<svg class="w-5 h-5 text-gray-500 transform transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<div class="px-6 py-0 max-h-0 overflow-hidden transition-all duration-300 bg-white faq-content">
+<p class="py-4 text-gray-600" data-i18n="faq_1_a">Yes! We highly recommend direct booking via WhatsApp or email for the best rates and fastest replies. No complicated forms, just direct communication.</p>
+</div>
+</div>
+<!-- FAQ Item -->
+<div class="border border-stone-light rounded-xl overflow-hidden fade-in-up">
+<button class="w-full text-left px-6 py-4 bg-warm-white font-semibold text-gray-800 flex justify-between items-center focus:outline-none" onclick="toggleFaq(this)">
+<span data-i18n="faq_2_q">How far is the accommodation from Lake Como?</span>
+<svg class="w-5 h-5 text-gray-500 transform transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<div class="px-6 py-0 max-h-0 overflow-hidden transition-all duration-300 bg-white faq-content">
+<p class="py-4 text-gray-600" data-i18n="faq_2_a">We are located in Valbrona, which is just a short drive from the shores of Lake Como. It's a perfect, quiet base to explore Bellagio and surrounding towns by car or local transport.</p>
+</div>
+</div>
+<!-- FAQ Item -->
+<div class="border border-stone-light rounded-xl overflow-hidden fade-in-up">
+<button class="w-full text-left px-6 py-4 bg-warm-white font-semibold text-gray-800 flex justify-between items-center focus:outline-none" onclick="toggleFaq(this)">
+<span data-i18n="faq_3_q">Is it suitable for couples and families?</span>
+<svg class="w-5 h-5 text-gray-500 transform transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<div class="px-6 py-0 max-h-0 overflow-hidden transition-all duration-300 bg-white faq-content">
+<p class="py-4 text-gray-600" data-i18n="faq_3_a">Absolutely. The peaceful environment is very romantic for couples, and the space is comfortable and safe for families looking for a relaxing holiday home.</p>
+</div>
+</div>
+<!-- FAQ Item -->
+<div class="border border-stone-light rounded-xl overflow-hidden fade-in-up">
+<button class="w-full text-left px-6 py-4 bg-warm-white font-semibold text-gray-800 flex justify-between items-center focus:outline-none" onclick="toggleFaq(this)">
+<span data-i18n="faq_4_q">Which languages do you speak?</span>
+<svg class="w-5 h-5 text-gray-500 transform transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<div class="px-6 py-0 max-h-0 overflow-hidden transition-all duration-300 bg-white faq-content">
+<p class="py-4 text-gray-600" data-i18n="faq_4_a">We speak Italian and English natively, and we can easily assist guests from all over the world through written communication on WhatsApp.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Credibility & Official Details -->
+<section class="py-12 bg-stone-light/50">
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center fade-in-up">
+<h3 class="text-sm font-bold text-gray-500 uppercase tracking-widest mb-4" data-i18n="official_title">Official accommodation details</h3>
+<p class="text-xs text-gray-400 mb-6" data-i18n="official_text">For transparency and guest confidence, the official accommodation identification details are displayed below.</p>
+<div class="flex flex-wrap justify-center gap-4 text-sm text-gray-700">
+<div class="bg-white px-4 py-2 rounded-lg border border-stone-light shadow-sm">
+<span class="font-semibold text-lake-blue" data-i18n="official_codice">Codice Struttura:</span> H00530
+                </div>
+<div class="bg-white px-4 py-2 rounded-lg border border-stone-light shadow-sm">
+<span class="font-semibold text-lake-blue" data-i18n="official_cir">CIR:</span> 013229-BEB-00005
+                </div>
+<div class="bg-white px-4 py-2 rounded-lg border border-stone-light shadow-sm">
+<span class="font-semibold text-lake-blue" data-i18n="official_cin">CIN:</span> IT013229C1ZF51OMG7
+                </div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-lake-blue text-gray-300 py-12 border-t border-lake-blue-light pb-32 sm:pb-12">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex flex-col md:flex-row justify-between items-center md:items-start gap-8">
+<div class="text-center md:text-left"><div class="flex flex-col md:flex-row items-center md:items-start gap-4 md:gap-5"><img alt="B&amp;B Casa Angelica logo" class="footer-logo-img" decoding="async" loading="lazy" src="logo.png"/><div class="text-center md:text-left"><span class="font-serif text-2xl md:text-3xl text-white font-semibold tracking-wide block mb-2">B&amp;B Casa Angelica</span><p class="text-sm md:text-base">Via Maiago n.9, 22039 Valbrona (CO), Italy</p></div></div></div>
+<div class="flex flex-col items-center md:items-end space-y-2 text-sm">
+<a class="hover:text-white transition flex items-center" data-i18n="footer_whatsapp" href="https://wa.me/+393806388652">
+<svg class="w-4 h-4 mr-2" fill="currentColor" viewbox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg>
+                        WhatsApp: +393806388652
+                    </a>
+<a class="hover:text-white transition flex items-center" href="mailto:[ADD REAL EMAIL]">
+<svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                        [ADD REAL EMAIL]
+                    </a>
+</div>
+</div>
+<div class="mt-8 pt-8 border-t border-lake-blue-light flex flex-col sm:flex-row justify-between items-center text-xs text-gray-400">
+<p>© <span id="year"></span><span data-i18n="footer_rights">B&amp;B Casa Angelica. All rights reserved.</span></p>
+<div class="flex space-x-4 mt-4 sm:mt-0">
+<a class="hover:text-white transition" data-i18n="privacy" href="#">Privacy Policy</a>
+<a class="hover:text-white transition" data-i18n="cookies" href="#">Cookie Policy</a>
+</div>
+</div>
+</div>
+</footer>
+<!-- Mobile Sticky WhatsApp Button (Visible only on small screens) -->
+<div class="fixed bottom-0 left-0 w-full p-4 bg-white/90 backdrop-blur-md border-t border-stone-light z-40 sm:hidden flex justify-center shadow-[0_-10px_20px_rgba(0,0,0,0.05)]">
+<a class="btn-whatsapp-pulse w-full flex items-center justify-center px-6 py-3.5 bg-[#25D366] text-white rounded-full font-bold text-[17px] shadow-lg" href="https://wa.me/+393806388652" rel="noopener noreferrer" target="_blank">
+<svg class="w-6 h-6 mr-2" fill="currentColor" viewbox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg>
+<span data-i18n="mobile_sticky_whatsapp">Book on WhatsApp</span>
+</a>
+</div>
+<script>
+        // Set copyright year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // 1. Intersection Observer for Fade-In Animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-up').forEach(el => {
+            observer.observe(el);
+        });
+
+        // 2. Header Scroll Effect
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('shadow-md', 'py-1');
+            } else {
+                header.classList.remove('shadow-md', 'py-1');
+            }
+        });
+
+        // 3. Slider Dot Indicators Logic
+        const slider = document.getElementById('apartment-slider');
+        const dots = document.getElementById('slider-dots').children;
+
+        function updateSliderDots() {
+            if (dots.length === 0) return;
+            const scrollLeft = slider.scrollLeft;
+            const slideWidth = slider.firstElementChild.clientWidth + parseInt(window.getComputedStyle(slider).gap || 0); // Include gap
+            
+            // Calculate active index based on scroll position
+            let activeIndex = Math.round(scrollLeft / slideWidth);
+            
+            // Safety bounds
+            if(activeIndex < 0) activeIndex = 0;
+            if(activeIndex >= dots.length) activeIndex = dots.length - 1;
+
+            // Update dots
+            Array.from(dots).forEach((dot, index) => {
+                if (index === activeIndex) {
+                    dot.classList.remove('bg-gray-300');
+                    dot.classList.add('bg-lake-blue', 'w-4');
+                } else {
+                    dot.classList.add('bg-gray-300');
+                    dot.classList.remove('bg-lake-blue', 'w-4');
+                }
+            });
+        }
+
+        slider.addEventListener('scroll', updateSliderDots);
+        window.addEventListener('resize', updateSliderDots); // Update on resize
+
+        // Initialize first dot
+        if(dots.length > 0) {
+            dots[0].classList.remove('bg-gray-300');
+            dots[0].classList.add('bg-lake-blue', 'w-4');
+        }
+
+        // 4. FAQ Accordion Logic
+        function toggleFaq(btn) {
+            const content = btn.nextElementSibling;
+            const icon = btn.querySelector('svg');
+            if (!content) return;
+
+            // Close all other FAQ answers
+            document.querySelectorAll('.faq-content').forEach(el => {
+                if (el !== content) {
+                    el.style.maxHeight = null;
+                    const otherIcon = el.previousElementSibling?.querySelector('svg');
+                    if (otherIcon) otherIcon.classList.remove('rotate-180');
+                }
+            });
+
+            const isOpen = content.style.maxHeight && content.style.maxHeight !== '0px';
+            if (isOpen) {
+                content.style.maxHeight = null;
+                if (icon) icon.classList.remove('rotate-180');
+            } else {
+                content.style.maxHeight = content.scrollHeight + 'px';
+                if (icon) icon.classList.add('rotate-180');
+            }
+        }
+
+        // 5. Lightbox Logic
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+
+        function openLightbox(src) {
+            lightboxImg.src = src;
+            lightbox.classList.remove('hidden');
+        }
+
+        function closeLightbox() {
+            lightbox.classList.add('hidden');
+            setTimeout(() => lightboxImg.src = '', 300); // Clear after fade out
+        }
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === "Escape" && !lightbox.classList.contains('hidden')) {
+                closeLightbox();
+            }
+        });
+
+
+
+        // 6. Complete Language Switcher
+        const translations = {
+            "en": {
+                        "label": "EN",
+                        "title": "B&B Casa Angelica | Premium Stay near Lake Como",
+                        "meta_description": "Relax in Valbrona, a quiet Italian village near Bellagio and Lake Como. Direct booking, fast replies, and authentic Italian atmosphere.",
+                        "brand_subtitle": "Lake Como · Valbrona",
+                        "hero_eyebrow": "Welcome to Valbrona",
+                        "hero_title": "Your peaceful stay near Bellagio & Lake Como",
+                        "hero_subtitle": "Relax in Valbrona, a quiet Italian village surrounded by mountains, nature and the magic of Lake Como — just a short trip from Bellagio.",
+                        "hero_btn_whatsapp": "Book directly on WhatsApp",
+                        "hero_btn_email": "Send an email",
+                        "hero_benefits": "Best price by direct booking • Fast reply • Ideal for couples & families",
+                        "slider_title": "Inside Casa Angelica",
+                        "slider_subtitle": "Swipe to explore your home away from home.",
+                        "slide_1": "Living Area",
+                        "slide_1_desc": "Perfect after a day at Lake Como",
+                        "slide_2": "Cozy Bedroom",
+                        "slide_2_desc": "Italian comfort and peaceful nights",
+                        "slide_3": "Modern Kitchen",
+                        "slide_3_desc": "Prepare local Italian ingredients",
+                        "slide_4": "Modern Bathroom",
+                        "slide_4_desc": "Clean and fully equipped",
+                        "btn_gallery": "View apartment gallery",
+                        "about_eyebrow": "About the accommodation",
+                        "about_title": "Your relaxing escape in Valbrona",
+                        "about_text": "Located in Valbrona, in the province of Como, our accommodation offers a calm and comfortable base for discovering Lake Como, Bellagio and the surrounding mountains. It is ideal for guests who want to enjoy the beauty of the lake during the day and return to a peaceful place in the evening.",
+                        "adv_1": "Quiet location",
+                        "adv_2": "Close to Lake Como",
+                        "adv_3": "Great base for Bellagio",
+                        "adv_4": "Ideal for couples & families",
+                        "adv_5": "Authentic Italian atmosphere",
+                        "adv_6": "WhatsApp fast reply",
+                        "area_eyebrow": "Explore the surroundings",
+                        "area_title": "Discover the beauty of Lake Como",
+                        "area_text": "Lake Como is one of the most beautiful destinations in Northern Italy, famous for its deep blue water, mountain views, romantic villages, elegant villas and unforgettable boat trips. From Valbrona, guests can explore the charm of Bellagio, the lakefront towns, scenic viewpoints and peaceful natural landscapes.",
+                        "card_bellagio_title": "Bellagio",
+                        "card_bellagio_text": "The Pearl of Lake Como — romantic streets, lake views, gardens, restaurants and boat connections.",
+                        "card_como_title": "Lake Como Trips",
+                        "card_como_text": "Boat tours, panoramic views, historic villas, lakeside walks and unforgettable sunsets.",
+                        "card_varenna_title": "Varenna",
+                        "card_varenna_text": "A charming lakeside village with colorful houses, romantic alleys and beautiful views.",
+                        "what_to_see": "What to see nearby",
+                        "see_1": "Villa Melzi Gardens",
+                        "see_2": "Villa del Balbianello",
+                        "see_3": "Villa Carlotta",
+                        "see_4": "Como city center & Cathedral",
+                        "see_5": "Brunate viewpoint (Funicular)",
+                        "see_6": "Menaggio lakeside promenade",
+                        "see_7": "Local mountain hiking trails",
+                        "see_8": "Romantic lakeside restaurants",
+                        "see_9": "Scenic drives & viewpoints",
+                        "gallery_title": "Full Gallery",
+                        "gallery_subtitle": "Take a closer look at our spaces and surroundings.",
+                        "cta_title": "Book directly and get a fast reply",
+                        "cta_text": "Have questions about availability, prices or your stay? Contact us directly on WhatsApp or by email. We reply as quickly as possible and help you plan your stay near Lake Como.",
+                        "cta_btn_whatsapp": "WhatsApp us now",
+                        "cta_btn_email": "Send email",
+                        "location_title": "Location",
+                        "location_text": "A peaceful location in Valbrona, surrounded by nature and well positioned for discovering Lake Como and Bellagio.",
+                        "location_maps": "Open in Google Maps",
+                        "faq_title": "Frequently Asked Questions",
+                        "faq_1_q": "How can I book? Is direct booking available?",
+                        "faq_1_a": "Yes! We highly recommend direct booking via WhatsApp or email for the best rates and fastest replies. No complicated forms, just direct communication.",
+                        "faq_2_q": "How far is the accommodation from Lake Como?",
+                        "faq_2_a": "We are located in Valbrona, just a short drive from the shores of Lake Como. It is a perfect, quiet base to explore Bellagio and the surrounding towns by car or local transport.",
+                        "faq_3_q": "Is it suitable for couples and families?",
+                        "faq_3_a": "Absolutely. The peaceful environment is very romantic for couples, and the space is comfortable and safe for families looking for a relaxing holiday home.",
+                        "faq_4_q": "Which languages do you speak?",
+                        "faq_4_a": "We speak Italian and English, and we can easily assist guests from all over the world through written communication on WhatsApp.",
+                        "official_title": "Official accommodation details",
+                        "official_text": "For transparency and guest confidence, the official accommodation identification details are displayed below.",
+                        "official_codice": "Codice Struttura:",
+                        "official_cir": "CIR:",
+                        "official_cin": "CIN:",
+                        "footer_whatsapp": "WhatsApp: +393806388652",
+                        "privacy": "Privacy Policy",
+                        "cookies": "Cookie Policy",
+                        "footer_rights": "B&B Casa Angelica. All rights reserved.",
+                        "mobile_sticky_whatsapp": "Book on WhatsApp"
+            },
+            "it": {
+                        "label": "IT",
+                        "title": "B&B Casa Angelica | Soggiorno vicino al Lago di Como",
+                        "meta_description": "Rilassati a Valbrona, un tranquillo borgo italiano vicino a Bellagio e al Lago di Como. Prenotazione diretta, risposte rapide e atmosfera autentica italiana.",
+                        "brand_subtitle": "Lago di Como · Valbrona",
+                        "hero_eyebrow": "Benvenuti a Valbrona",
+                        "hero_title": "Il tuo soggiorno tranquillo vicino a Bellagio e al Lago di Como",
+                        "hero_subtitle": "Rilassati a Valbrona, un tranquillo villaggio italiano circondato da montagne, natura e dalla magia del Lago di Como — a breve distanza da Bellagio.",
+                        "hero_btn_whatsapp": "Prenota direttamente su WhatsApp",
+                        "hero_btn_email": "Invia un’email",
+                        "hero_benefits": "Miglior prezzo con prenotazione diretta • Risposta rapida • Ideale per coppie e famiglie",
+                        "slider_title": "Dentro Casa Angelica",
+                        "slider_subtitle": "Scorri le foto e scopri la tua casa lontano da casa.",
+                        "slide_1": "Zona giorno",
+                        "slide_1_desc": "Perfetta dopo una giornata sul Lago di Como",
+                        "slide_2": "Camera accogliente",
+                        "slide_2_desc": "Comfort italiano e notti tranquille",
+                        "slide_3": "Cucina moderna",
+                        "slide_3_desc": "Prepara ingredienti italiani locali",
+                        "slide_4": "Bagno moderno",
+                        "slide_4_desc": "Pulito e completamente attrezzato",
+                        "btn_gallery": "Vedi la galleria dell’appartamento",
+                        "about_eyebrow": "La struttura",
+                        "about_title": "La tua fuga rilassante a Valbrona",
+                        "about_text": "Situata a Valbrona, in provincia di Como, la nostra struttura offre una base calma e confortevole per scoprire il Lago di Como, Bellagio e le montagne circostanti. È ideale per gli ospiti che desiderano vivere la bellezza del lago durante il giorno e tornare la sera in un luogo tranquillo.",
+                        "adv_1": "Posizione tranquilla",
+                        "adv_2": "Vicino al Lago di Como",
+                        "adv_3": "Ottima base per Bellagio",
+                        "adv_4": "Ideale per coppie e famiglie",
+                        "adv_5": "Atmosfera italiana autentica",
+                        "adv_6": "Risposta rapida su WhatsApp",
+                        "area_eyebrow": "Esplora i dintorni",
+                        "area_title": "Scopri la bellezza del Lago di Como",
+                        "area_text": "Il Lago di Como è una delle destinazioni più belle del Nord Italia, famoso per le sue acque blu, i panorami montani, i borghi romantici, le ville eleganti e le indimenticabili gite in barca. Da Valbrona puoi esplorare il fascino di Bellagio, i paesi sul lago, i punti panoramici e paesaggi naturali rilassanti.",
+                        "card_bellagio_title": "Bellagio",
+                        "card_bellagio_text": "La Perla del Lago di Como — vicoli romantici, viste sul lago, giardini, ristoranti e collegamenti in barca.",
+                        "card_como_title": "Gite sul Lago di Como",
+                        "card_como_text": "Tour in barca, panorami, ville storiche, passeggiate sul lungolago e tramonti indimenticabili.",
+                        "card_varenna_title": "Varenna",
+                        "card_varenna_text": "Un affascinante borgo sul lago con case colorate, vicoli romantici e splendide viste.",
+                        "what_to_see": "Cosa vedere nelle vicinanze",
+                        "see_1": "Giardini di Villa Melzi",
+                        "see_2": "Villa del Balbianello",
+                        "see_3": "Villa Carlotta",
+                        "see_4": "Centro storico e Duomo di Como",
+                        "see_5": "Belvedere di Brunate (Funicolare)",
+                        "see_6": "Lungolago di Menaggio",
+                        "see_7": "Sentieri di montagna locali",
+                        "see_8": "Ristoranti romantici sul lago",
+                        "see_9": "Strade panoramiche e belvedere",
+                        "gallery_title": "Galleria completa",
+                        "gallery_subtitle": "Guarda più da vicino i nostri spazi e i dintorni.",
+                        "cta_title": "Prenota direttamente e ricevi una risposta rapida",
+                        "cta_text": "Hai domande su disponibilità, prezzi o soggiorno? Contattaci direttamente su WhatsApp o via email. Rispondiamo il prima possibile e ti aiutiamo a pianificare il tuo soggiorno vicino al Lago di Como.",
+                        "cta_btn_whatsapp": "Scrivici su WhatsApp",
+                        "cta_btn_email": "Invia email",
+                        "location_title": "Posizione",
+                        "location_text": "Una posizione tranquilla a Valbrona, circondata dalla natura e ideale per scoprire il Lago di Como e Bellagio.",
+                        "location_maps": "Apri in Google Maps",
+                        "faq_title": "Domande frequenti",
+                        "faq_1_q": "Come posso prenotare? È disponibile la prenotazione diretta?",
+                        "faq_1_a": "Sì. Consigliamo la prenotazione diretta tramite WhatsApp o email per ottenere le migliori condizioni e una risposta più rapida. Nessun modulo complicato, solo comunicazione diretta.",
+                        "faq_2_q": "Quanto dista la struttura dal Lago di Como?",
+                        "faq_2_a": "Siamo a Valbrona, a breve distanza in auto dalle sponde del Lago di Como. È una base tranquilla e perfetta per esplorare Bellagio e i paesi vicini in auto o con i mezzi locali.",
+                        "faq_3_q": "È adatta a coppie e famiglie?",
+                        "faq_3_a": "Assolutamente sì. L’ambiente tranquillo è molto romantico per le coppie e lo spazio è comodo e sicuro per le famiglie che cercano una casa vacanza rilassante.",
+                        "faq_4_q": "Quali lingue parlate?",
+                        "faq_4_a": "Parliamo italiano e inglese e possiamo assistere facilmente ospiti internazionali tramite comunicazione scritta su WhatsApp.",
+                        "official_title": "Dettagli ufficiali della struttura",
+                        "official_text": "Per trasparenza e fiducia degli ospiti, i dati identificativi ufficiali della struttura sono riportati qui sotto.",
+                        "official_codice": "Codice Struttura:",
+                        "official_cir": "CIR:",
+                        "official_cin": "CIN:",
+                        "footer_whatsapp": "WhatsApp: +393806388652",
+                        "privacy": "Privacy Policy",
+                        "cookies": "Cookie Policy",
+                        "footer_rights": "B&B Casa Angelica. Tutti i diritti riservati.",
+                        "mobile_sticky_whatsapp": "Prenota su WhatsApp"
+            },
+            "de": {
+                        "label": "DE",
+                        "title": "B&B Casa Angelica | Aufenthalt nahe Comer See",
+                        "meta_description": "Entspannen Sie in Valbrona, einem ruhigen italienischen Dorf nahe Bellagio und Comer See. Direktbuchung, schnelle Antworten und authentische italienische Atmosphäre.",
+                        "brand_subtitle": "Comer See · Valbrona",
+                        "hero_eyebrow": "Willkommen in Valbrona",
+                        "hero_title": "Ihr ruhiger Aufenthalt nahe Bellagio & Comer See",
+                        "hero_subtitle": "Entspannen Sie in Valbrona, einem ruhigen italienischen Dorf, umgeben von Bergen, Natur und der Magie des Comer Sees — nur eine kurze Fahrt von Bellagio entfernt.",
+                        "hero_btn_whatsapp": "Direkt über WhatsApp buchen",
+                        "hero_btn_email": "E-Mail senden",
+                        "hero_benefits": "Bester Preis bei Direktbuchung • Schnelle Antwort • Ideal für Paare & Familien",
+                        "slider_title": "Einblick in Casa Angelica",
+                        "slider_subtitle": "Wischen Sie durch die Fotos und entdecken Sie Ihr Zuhause auf Zeit.",
+                        "slide_1": "Wohnbereich",
+                        "slide_1_desc": "Perfekt nach einem Tag am Comer See",
+                        "slide_2": "Gemütliches Schlafzimmer",
+                        "slide_2_desc": "Italienischer Komfort und ruhige Nächte",
+                        "slide_3": "Moderne Küche",
+                        "slide_3_desc": "Bereiten Sie lokale italienische Zutaten zu",
+                        "slide_4": "Modernes Bad",
+                        "slide_4_desc": "Sauber und vollständig ausgestattet",
+                        "btn_gallery": "Apartment-Galerie ansehen",
+                        "about_eyebrow": "Über die Unterkunft",
+                        "about_title": "Ihre entspannte Auszeit in Valbrona",
+                        "about_text": "Unsere Unterkunft befindet sich in Valbrona in der Provinz Como und bietet eine ruhige, komfortable Basis, um den Comer See, Bellagio und die umliegenden Berge zu entdecken. Ideal für Gäste, die tagsüber die Schönheit des Sees genießen und abends an einen friedlichen Ort zurückkehren möchten.",
+                        "adv_1": "Ruhige Lage",
+                        "adv_2": "Nahe am Comer See",
+                        "adv_3": "Sehr gute Basis für Bellagio",
+                        "adv_4": "Ideal für Paare & Familien",
+                        "adv_5": "Authentische italienische Atmosphäre",
+                        "adv_6": "Schnelle WhatsApp-Antwort",
+                        "area_eyebrow": "Umgebung entdecken",
+                        "area_title": "Entdecken Sie die Schönheit des Comer Sees",
+                        "area_text": "Der Comer See gehört zu den schönsten Reisezielen Norditaliens und ist bekannt für tiefblaues Wasser, Bergpanoramen, romantische Orte, elegante Villen und unvergessliche Bootstouren. Von Valbrona aus entdecken Sie Bellagio, Orte am See, Aussichtspunkte und ruhige Naturlandschaften.",
+                        "card_bellagio_title": "Bellagio",
+                        "card_bellagio_text": "Die Perle des Comer Sees — romantische Gassen, Seeblicke, Gärten, Restaurants und Bootsverbindungen.",
+                        "card_como_title": "Ausflüge am Comer See",
+                        "card_como_text": "Bootstouren, Panoramablicke, historische Villen, Spaziergänge am See und unvergessliche Sonnenuntergänge.",
+                        "card_varenna_title": "Varenna",
+                        "card_varenna_text": "Ein charmantes Dorf am See mit bunten Häusern, romantischen Gassen und wunderschönen Ausblicken.",
+                        "what_to_see": "Sehenswertes in der Nähe",
+                        "see_1": "Gärten der Villa Melzi",
+                        "see_2": "Villa del Balbianello",
+                        "see_3": "Villa Carlotta",
+                        "see_4": "Altstadt & Dom von Como",
+                        "see_5": "Aussichtspunkt Brunate (Standseilbahn)",
+                        "see_6": "Seepromenade von Menaggio",
+                        "see_7": "Lokale Bergwanderwege",
+                        "see_8": "Romantische Restaurants am See",
+                        "see_9": "Panoramastraßen & Aussichtspunkte",
+                        "gallery_title": "Komplette Galerie",
+                        "gallery_subtitle": "Werfen Sie einen genaueren Blick auf unsere Räume und die Umgebung.",
+                        "cta_title": "Direkt buchen und schnell Antwort erhalten",
+                        "cta_text": "Haben Sie Fragen zu Verfügbarkeit, Preisen oder Ihrem Aufenthalt? Kontaktieren Sie uns direkt über WhatsApp oder E-Mail. Wir antworten so schnell wie möglich und helfen Ihnen bei der Planung Ihres Aufenthalts am Comer See.",
+                        "cta_btn_whatsapp": "Jetzt über WhatsApp schreiben",
+                        "cta_btn_email": "E-Mail senden",
+                        "location_title": "Lage",
+                        "location_text": "Eine ruhige Lage in Valbrona, umgeben von Natur und gut positioniert, um den Comer See und Bellagio zu entdecken.",
+                        "location_maps": "In Google Maps öffnen",
+                        "faq_title": "Häufige Fragen",
+                        "faq_1_q": "Wie kann ich buchen? Ist Direktbuchung möglich?",
+                        "faq_1_a": "Ja. Wir empfehlen die Direktbuchung über WhatsApp oder E-Mail für die besten Konditionen und die schnellste Antwort. Keine komplizierten Formulare, nur direkte Kommunikation.",
+                        "faq_2_q": "Wie weit ist die Unterkunft vom Comer See entfernt?",
+                        "faq_2_a": "Wir befinden uns in Valbrona, nur eine kurze Fahrt vom Comer See entfernt. Es ist eine ruhige und perfekte Basis, um Bellagio und umliegende Orte mit dem Auto oder lokalen Verkehrsmitteln zu entdecken.",
+                        "faq_3_q": "Ist die Unterkunft für Paare und Familien geeignet?",
+                        "faq_3_a": "Ja. Die ruhige Umgebung ist sehr romantisch für Paare, und der Raum ist komfortabel und sicher für Familien, die ein entspannendes Ferienhaus suchen.",
+                        "faq_4_q": "Welche Sprachen sprechen Sie?",
+                        "faq_4_a": "Wir sprechen Italienisch und Englisch und können internationale Gäste problemlos schriftlich über WhatsApp unterstützen.",
+                        "official_title": "Offizielle Unterkunftsdaten",
+                        "official_text": "Für Transparenz und Vertrauen der Gäste werden die offiziellen Identifikationsdaten der Unterkunft unten angezeigt.",
+                        "official_codice": "Codice Struttura:",
+                        "official_cir": "CIR:",
+                        "official_cin": "CIN:",
+                        "footer_whatsapp": "WhatsApp: +393806388652",
+                        "privacy": "Datenschutzerklärung",
+                        "cookies": "Cookie-Richtlinie",
+                        "footer_rights": "B&B Casa Angelica. Alle Rechte vorbehalten.",
+                        "mobile_sticky_whatsapp": "Über WhatsApp buchen"
+            },
+            "fr": {
+                        "label": "FR",
+                        "title": "B&B Casa Angelica | Séjour près du Lac de Côme",
+                        "meta_description": "Détendez-vous à Valbrona, un village italien paisible près de Bellagio et du Lac de Côme. Réservation directe, réponses rapides et atmosphère italienne authentique.",
+                        "brand_subtitle": "Lac de Côme · Valbrona",
+                        "hero_eyebrow": "Bienvenue à Valbrona",
+                        "hero_title": "Votre séjour paisible près de Bellagio et du Lac de Côme",
+                        "hero_subtitle": "Détendez-vous à Valbrona, un village italien paisible entouré de montagnes, de nature et de la magie du Lac de Côme — à quelques minutes de Bellagio.",
+                        "hero_btn_whatsapp": "Réserver directement sur WhatsApp",
+                        "hero_btn_email": "Envoyer un e-mail",
+                        "hero_benefits": "Meilleur prix en direct • Réponse rapide • Idéal pour couples et familles",
+                        "slider_title": "À l’intérieur de Casa Angelica",
+                        "slider_subtitle": "Faites défiler les photos et découvrez votre maison loin de chez vous.",
+                        "slide_1": "Espace de vie",
+                        "slide_1_desc": "Parfait après une journée au Lac de Côme",
+                        "slide_2": "Chambre chaleureuse",
+                        "slide_2_desc": "Confort italien et nuits paisibles",
+                        "slide_3": "Cuisine moderne",
+                        "slide_3_desc": "Préparez des produits italiens locaux",
+                        "slide_4": "Salle de bain moderne",
+                        "slide_4_desc": "Propre et entièrement équipée",
+                        "btn_gallery": "Voir la galerie de l’appartement",
+                        "about_eyebrow": "À propos du logement",
+                        "about_title": "Votre escapade relaxante à Valbrona",
+                        "about_text": "Situé à Valbrona, dans la province de Côme, notre logement offre une base calme et confortable pour découvrir le Lac de Côme, Bellagio et les montagnes environnantes. Il est idéal pour les voyageurs qui souhaitent profiter de la beauté du lac pendant la journée et retrouver un lieu paisible le soir.",
+                        "adv_1": "Emplacement calme",
+                        "adv_2": "Près du Lac de Côme",
+                        "adv_3": "Excellente base pour Bellagio",
+                        "adv_4": "Idéal pour couples et familles",
+                        "adv_5": "Atmosphère italienne authentique",
+                        "adv_6": "Réponse rapide sur WhatsApp",
+                        "area_eyebrow": "Explorez les environs",
+                        "area_title": "Découvrez la beauté du Lac de Côme",
+                        "area_text": "Le Lac de Côme est l’une des plus belles destinations du nord de l’Italie, célèbre pour ses eaux bleues, ses vues sur les montagnes, ses villages romantiques, ses villas élégantes et ses excursions en bateau inoubliables. Depuis Valbrona, vous pouvez explorer Bellagio, les villages du lac, les points de vue et des paysages naturels paisibles.",
+                        "card_bellagio_title": "Bellagio",
+                        "card_bellagio_text": "La Perle du Lac de Côme — ruelles romantiques, vues sur le lac, jardins, restaurants et liaisons en bateau.",
+                        "card_como_title": "Excursions sur le Lac de Côme",
+                        "card_como_text": "Tours en bateau, vues panoramiques, villas historiques, promenades au bord du lac et couchers de soleil inoubliables.",
+                        "card_varenna_title": "Varenna",
+                        "card_varenna_text": "Un charmant village au bord du lac avec maisons colorées, ruelles romantiques et magnifiques vues.",
+                        "what_to_see": "À voir à proximité",
+                        "see_1": "Jardins de la Villa Melzi",
+                        "see_2": "Villa del Balbianello",
+                        "see_3": "Villa Carlotta",
+                        "see_4": "Centre historique et cathédrale de Côme",
+                        "see_5": "Point de vue de Brunate (Funiculaire)",
+                        "see_6": "Promenade au bord du lac à Menaggio",
+                        "see_7": "Sentiers de montagne locaux",
+                        "see_8": "Restaurants romantiques au bord du lac",
+                        "see_9": "Routes panoramiques et points de vue",
+                        "gallery_title": "Galerie complète",
+                        "gallery_subtitle": "Découvrez de plus près nos espaces et les environs.",
+                        "cta_title": "Réservez directement et recevez une réponse rapide",
+                        "cta_text": "Vous avez des questions sur les disponibilités, les prix ou votre séjour ? Contactez-nous directement sur WhatsApp ou par e-mail. Nous répondons le plus rapidement possible et vous aidons à organiser votre séjour près du Lac de Côme.",
+                        "cta_btn_whatsapp": "Écrivez-nous sur WhatsApp",
+                        "cta_btn_email": "Envoyer un e-mail",
+                        "location_title": "Emplacement",
+                        "location_text": "Un emplacement paisible à Valbrona, entouré de nature et bien situé pour découvrir le Lac de Côme et Bellagio.",
+                        "location_maps": "Ouvrir dans Google Maps",
+                        "faq_title": "Questions fréquentes",
+                        "faq_1_q": "Comment puis-je réserver ? La réservation directe est-elle disponible ?",
+                        "faq_1_a": "Oui. Nous recommandons la réservation directe via WhatsApp ou e-mail pour obtenir les meilleures conditions et une réponse rapide. Pas de formulaires compliqués, seulement une communication directe.",
+                        "faq_2_q": "À quelle distance se trouve le logement du Lac de Côme ?",
+                        "faq_2_a": "Nous sommes situés à Valbrona, à quelques minutes en voiture des rives du Lac de Côme. C’est une base calme et idéale pour explorer Bellagio et les villages alentours en voiture ou en transport local.",
+                        "faq_3_q": "Est-ce adapté aux couples et aux familles ?",
+                        "faq_3_a": "Absolument. L’environnement paisible est très romantique pour les couples, et l’espace est confortable et sûr pour les familles recherchant une maison de vacances relaxante.",
+                        "faq_4_q": "Quelles langues parlez-vous ?",
+                        "faq_4_a": "Nous parlons italien et anglais et pouvons facilement aider les voyageurs internationaux par écrit sur WhatsApp.",
+                        "official_title": "Informations officielles du logement",
+                        "official_text": "Pour la transparence et la confiance des voyageurs, les données officielles d’identification du logement sont affichées ci-dessous.",
+                        "official_codice": "Codice Struttura :",
+                        "official_cir": "CIR :",
+                        "official_cin": "CIN :",
+                        "footer_whatsapp": "WhatsApp : +393806388652",
+                        "privacy": "Politique de confidentialité",
+                        "cookies": "Politique de cookies",
+                        "footer_rights": "B&B Casa Angelica. Tous droits réservés.",
+                        "mobile_sticky_whatsapp": "Réserver sur WhatsApp"
+            },
+            "ar": {
+                        "label": "AR",
+                        "title": "B&B Casa Angelica | إقامة راقية قرب بحيرة كومو",
+                        "meta_description": "استمتع بإقامة هادئة في فالبرونا، قرية إيطالية قريبة من بيلاجيو وبحيرة كومو. حجز مباشر، رد سريع وأجواء إيطالية أصيلة.",
+                        "brand_subtitle": "بحيرة كومو · فالبرونا",
+                        "hero_eyebrow": "مرحباً بكم في فالبرونا",
+                        "hero_title": "إقامة هادئة بالقرب من بيلاجيو وبحيرة كومو",
+                        "hero_subtitle": "استرخِ في فالبرونا، قرية إيطالية هادئة تحيط بها الجبال والطبيعة وسحر بحيرة كومو — على بُعد رحلة قصيرة من بيلاجيو.",
+                        "hero_btn_whatsapp": "احجز مباشرة عبر واتساب",
+                        "hero_btn_email": "إرسال بريد إلكتروني",
+                        "hero_benefits": "أفضل سعر بالحجز المباشر • رد سريع • مثالي للأزواج والعائلات",
+                        "slider_title": "داخل كازا أنجليكا",
+                        "slider_subtitle": "اسحب الصور لاكتشاف منزلك الهادئ في إيطاليا.",
+                        "slide_1": "منطقة المعيشة",
+                        "slide_1_desc": "مثالية بعد يوم جميل على بحيرة كومو",
+                        "slide_2": "غرفة نوم مريحة",
+                        "slide_2_desc": "راحة إيطالية وليالٍ هادئة",
+                        "slide_3": "مطبخ حديث",
+                        "slide_3_desc": "حضّر مكونات إيطالية محلية",
+                        "slide_4": "حمّام حديث",
+                        "slide_4_desc": "نظيف ومجهز بالكامل",
+                        "btn_gallery": "عرض معرض صور الشقة",
+                        "about_eyebrow": "عن مكان الإقامة",
+                        "about_title": "ملاذك الهادئ في فالبرونا",
+                        "about_text": "يقع مكان الإقامة في فالبرونا ضمن مقاطعة كومو، ويوفر قاعدة هادئة ومريحة لاكتشاف بحيرة كومو وبيلاجيو والجبال المحيطة. إنه مثالي للضيوف الذين يرغبون في الاستمتاع بجمال البحيرة نهاراً والعودة مساءً إلى مكان هادئ ومريح.",
+                        "adv_1": "موقع هادئ",
+                        "adv_2": "قريب من بحيرة كومو",
+                        "adv_3": "قاعدة ممتازة لزيارة بيلاجيو",
+                        "adv_4": "مثالي للأزواج والعائلات",
+                        "adv_5": "أجواء إيطالية أصيلة",
+                        "adv_6": "رد سريع عبر واتساب",
+                        "area_eyebrow": "استكشف المنطقة",
+                        "area_title": "اكتشف جمال بحيرة كومو",
+                        "area_text": "تُعد بحيرة كومو من أجمل الوجهات في شمال إيطاليا، وتشتهر بمياهها الزرقاء العميقة، وإطلالاتها الجبلية، وقراها الرومانسية، وفيلاتها الأنيقة ورحلات القوارب التي لا تُنسى. من فالبرونا يمكن للضيوف اكتشاف بيلاجيو والبلدات المطلة على البحيرة ونقاط المشاهدة والمناظر الطبيعية الهادئة.",
+                        "card_bellagio_title": "بيلاجيو",
+                        "card_bellagio_text": "لؤلؤة بحيرة كومو — شوارع رومانسية، إطلالات على البحيرة، حدائق، مطاعم ورحلات بالقارب.",
+                        "card_como_title": "رحلات بحيرة كومو",
+                        "card_como_text": "جولات بالقارب، مناظر بانورامية، فيلات تاريخية، نزهات على ضفاف البحيرة وغروب لا يُنسى.",
+                        "card_varenna_title": "فارينا",
+                        "card_varenna_text": "قرية ساحرة على البحيرة بمنازل ملونة، أزقة رومانسية وإطلالات جميلة.",
+                        "what_to_see": "ماذا يمكنك زيارة بالقرب منا",
+                        "see_1": "حدائق فيلا ميلزي",
+                        "see_2": "فيلا ديل بالبيانيلو",
+                        "see_3": "فيلا كارلوتا",
+                        "see_4": "مركز كومو التاريخي والكاتدرائية",
+                        "see_5": "إطلالة بروناته (القطار الجبلي)",
+                        "see_6": "ممشى ميناجيو على البحيرة",
+                        "see_7": "مسارات جبلية محلية",
+                        "see_8": "مطاعم رومانسية على البحيرة",
+                        "see_9": "طرق بانورامية ونقاط مشاهدة",
+                        "gallery_title": "معرض الصور الكامل",
+                        "gallery_subtitle": "ألقِ نظرة أقرب على المساحات والمناطق المحيطة.",
+                        "cta_title": "احجز مباشرة واحصل على رد سريع",
+                        "cta_text": "هل لديك أسئلة عن التوفر أو الأسعار أو إقامتك؟ تواصل معنا مباشرة عبر واتساب أو البريد الإلكتروني. نرد في أسرع وقت ونساعدك في التخطيط لإقامتك قرب بحيرة كومو.",
+                        "cta_btn_whatsapp": "راسلنا الآن على واتساب",
+                        "cta_btn_email": "إرسال بريد إلكتروني",
+                        "location_title": "الموقع",
+                        "location_text": "موقع هادئ في فالبرونا، محاط بالطبيعة ومناسب لاكتشاف بحيرة كومو وبيلاجيو.",
+                        "location_maps": "افتح في خرائط جوجل",
+                        "faq_title": "الأسئلة الشائعة",
+                        "faq_1_q": "كيف يمكنني الحجز؟ هل يتوفر الحجز المباشر؟",
+                        "faq_1_a": "نعم. ننصح بالحجز المباشر عبر واتساب أو البريد الإلكتروني للحصول على أفضل الشروط وأسرع رد. لا توجد نماذج معقدة، فقط تواصل مباشر.",
+                        "faq_2_q": "كم يبعد مكان الإقامة عن بحيرة كومو؟",
+                        "faq_2_a": "نحن في فالبرونا، على بُعد رحلة قصيرة بالسيارة من ضفاف بحيرة كومو. الموقع قاعدة هادئة ومناسبة لاستكشاف بيلاجيو والبلدات المجاورة بالسيارة أو بوسائل النقل المحلية.",
+                        "faq_3_q": "هل المكان مناسب للأزواج والعائلات؟",
+                        "faq_3_a": "بالتأكيد. الأجواء الهادئة رومانسية جداً للأزواج، والمساحة مريحة وآمنة للعائلات التي تبحث عن إقامة عطلة مريحة.",
+                        "faq_4_q": "ما اللغات المتاحة للتواصل؟",
+                        "faq_4_a": "نتحدث الإيطالية والإنجليزية، ويمكننا مساعدة الضيوف الدوليين بسهولة عبر الرسائل المكتوبة على واتساب.",
+                        "official_title": "بيانات الإقامة الرسمية",
+                        "official_text": "لضمان الشفافية وثقة الضيوف، يتم عرض بيانات التعريف الرسمية لمكان الإقامة أدناه.",
+                        "official_codice": "رمز المنشأة:",
+                        "official_cir": "CIR:",
+                        "official_cin": "CIN:",
+                        "footer_whatsapp": "واتساب: +393806388652",
+                        "privacy": "سياسة الخصوصية",
+                        "cookies": "سياسة ملفات تعريف الارتباط",
+                        "footer_rights": "B&B Casa Angelica. جميع الحقوق محفوظة.",
+                        "mobile_sticky_whatsapp": "احجز عبر واتساب"
+            }
+};
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('selectedLanguage') || 'en';
+            setLanguage(savedLang, false);
+        });
+
+        function setLanguage(langCode, save = true) {
+            if (!translations[langCode]) langCode = 'en';
+            if (save) localStorage.setItem('selectedLanguage', langCode);
+
+            const t = translations[langCode];
+            document.getElementById('current-lang-label').innerText = t.label;
+            document.documentElement.setAttribute('dir', langCode === 'ar' ? 'rtl' : 'ltr');
+            document.documentElement.lang = langCode;
+            document.body.classList.toggle('text-right', langCode === 'ar');
+
+            if (t.title) document.title = t.title;
+            const metaDescription = document.querySelector('meta[name="description"]');
+            if (metaDescription && t.meta_description) metaDescription.setAttribute('content', t.meta_description);
+            const ogTitle = document.querySelector('meta[property="og:title"]');
+            if (ogTitle && t.title) ogTitle.setAttribute('content', t.title);
+            const ogDescription = document.querySelector('meta[property="og:description"]');
+            if (ogDescription && t.meta_description) ogDescription.setAttribute('content', t.meta_description);
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (!t[key]) return;
+
+                // Do not translate wrapper elements that contain other translated elements.
+                // This prevents FAQ buttons/answers from losing their inner <span>, <p> and SVG icon.
+                if (el.querySelector('[data-i18n]')) return;
+
+                // Preserve icons/SVGs inside buttons and links while updating only the visible text.
+                const hasIcon = el.querySelector('svg');
+                if (hasIcon) {
+                    Array.from(el.childNodes).forEach(node => {
+                        if (node.nodeType === Node.TEXT_NODE) node.remove();
+                    });
+                    el.appendChild(document.createTextNode(' ' + t[key]));
+                } else {
+                    el.innerText = t[key];
+                }
+            });
+        }
+</script>
+</body>
+</html>
