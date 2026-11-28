@@ -3,7 +3,7 @@
 <html class="scroll-smooth" dir="ltr" lang="en">
 <head>
 <meta charset="utf-8"/>
-<!-- Zoom allowed again (accessibility: users with low vision must be able to pinch-zoom) -->
+<!-- Zoom allowed (accessibility: users with low vision must be able to pinch-zoom) -->
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <!-- First hero slide preloaded at high priority (responsive), so the first view paints fast (LCP) -->
 <link href="https://images.unsplash.com" rel="preconnect"/>
@@ -17,42 +17,110 @@
             } catch (e) { d.classList.add('no-intro'); }
         })();
     </script>
-<title>B&amp;B Casa Angelica | Premium Stay near Lake Como</title>
-<meta content="Relax in Valbrona, a quiet Italian village near Bellagio and Lake Como. Direct booking, fast replies, and authentic Italian atmosphere." name="description"/>
-<!-- Open Graph for WhatsApp/Facebook sharing -->
-<meta content="B&amp;B Casa Angelica | Premium Stay near Lake Como" property="og:title"/>
-<meta content="Relax in Valbrona, a quiet Italian village near Bellagio and Lake Como. Direct booking available." property="og:description"/>
-<meta content="https://images.unsplash.com/photo-1582150050076-52baeeba4a74?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=80" property="og:image"/>
+
+<!-- ============================================================
+     SEO
+     ============================================================ -->
+<title>B&amp;B Casa Angelica – Bed &amp; Breakfast in Valbrona near Bellagio, Lake Como</title>
+<meta content="Quiet B&amp;B in Valbrona (CO), a short drive from Bellagio and Lake Como. A comfortable apartment for couples and families. Book directly on WhatsApp for the best price." name="description"/>
+<link href="https://casaangelica.it/" rel="canonical"/>
+<meta content="index, follow, max-image-preview:large" name="robots"/>
+<meta content="#1e3a47" name="theme-color"/>
+<!-- Icons -->
+<link href="/favicon.ico" rel="icon" sizes="32x32"/>
+<link href="/favicon-48.png" rel="icon" sizes="48x48" type="image/png"/>
+<link href="/apple-touch-icon.png" rel="apple-touch-icon"/>
+<!-- Open Graph (WhatsApp / Facebook / Instagram link previews) -->
 <meta content="website" property="og:type"/>
-<!-- Fonts: Inter (sans), Playfair Display (section headings) + Cormorant Garamond (thin display serif for hero, header, menu) -->
+<meta content="B&amp;B Casa Angelica" property="og:site_name"/>
+<meta content="https://casaangelica.it/" property="og:url"/>
+<meta content="B&amp;B Casa Angelica – Bed &amp; Breakfast in Valbrona near Bellagio, Lake Como" property="og:title"/>
+<meta content="Quiet B&amp;B in Valbrona, a short drive from Bellagio and Lake Como. Book directly on WhatsApp for the best price." property="og:description"/>
+<meta content="https://casaangelica.it/img/og.jpg" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="Stone loggia overlooking Lake Como" property="og:image:alt"/>
+<meta content="en_GB" property="og:locale"/>
+<meta content="it_IT" property="og:locale:alternate"/>
+<meta content="de_DE" property="og:locale:alternate"/>
+<meta content="fr_FR" property="og:locale:alternate"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<!-- Google Search Console: the DNS (TXT record at Aruba) method needs nothing here.
+     If you choose the "HTML tag" method instead, paste Google's tag on the next line. -->
+
+<!-- Structured data: tells Google this is a B&B, where it is and how to contact it -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BedAndBreakfast",
+  "@id": "https://casaangelica.it/#bnb",
+  "name": "B&B Casa Angelica",
+  "url": "https://casaangelica.it/",
+  "description": "Quiet B&B in Valbrona (CO), a short drive from Bellagio and Lake Como. A comfortable apartment for couples and families.",
+  "logo": "https://casaangelica.it/img/logo.jpg",
+  "image": [
+    "https://casaangelica.it/img/og.jpg",
+    "https://casaangelica.it/12.jpeg",
+    "https://casaangelica.it/6.jpeg",
+    "https://casaangelica.it/9.jpeg",
+    "https://casaangelica.it/7.jpeg",
+    "https://casaangelica.it/view1.jpeg"
+  ],
+  "telephone": "+393806388652",
+  "email": "contact@casaangelica.it",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Via Maiago 9",
+    "postalCode": "22039",
+    "addressLocality": "Valbrona",
+    "addressRegion": "CO",
+    "addressCountry": "IT"
+  },
+  "geo": { "@type": "GeoCoordinates", "latitude": 45.8734346, "longitude": 9.2974913 },
+  "hasMap": "https://maps.google.com/?q=Via+Maiago+9,Valbrona,Italy",
+  "availableLanguage": ["Italian", "English"],
+  "identifier": [
+    { "@type": "PropertyValue", "name": "CIN", "value": "IT013229C1ZF51OMG7" },
+    { "@type": "PropertyValue", "name": "CIR", "value": "013229-BEB-00005" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "How can I book? Is direct booking available?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes! We highly recommend direct booking via WhatsApp or email for the best rates and fastest replies. No complicated forms, just direct communication." } },
+    { "@type": "Question", "name": "How far is the accommodation from Lake Como?",
+      "acceptedAnswer": { "@type": "Answer", "text": "We are located in Valbrona, which is just a short drive from the shores of Lake Como. It's a perfect, quiet base to explore Bellagio and surrounding towns by car or local transport." } },
+    { "@type": "Question", "name": "Is it suitable for couples and families?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Absolutely. The peaceful environment is very romantic for couples, and the space is comfortable and safe for families looking for a relaxing holiday home." } },
+    { "@type": "Question", "name": "Which languages do you speak?",
+      "acceptedAnswer": { "@type": "Answer", "text": "We speak Italian and English natively, and we can easily assist guests from all over the world through written communication on WhatsApp." } }
+  ]
+}
+</script>
+
+<!-- ============================================================
+     ANALYTICS — paste your IDs here (leave empty to disable).
+     Nothing loads until the visitor accepts cookies in the banner.
+       ga4:       Google Analytics 4 "Measurement ID", looks like G-XXXXXXXXXX
+       metaPixel: Meta (Facebook) Pixel ID, a number like 123456789012345
+     ============================================================ -->
+<script>
+        window.CA_ANALYTICS = {
+            ga4: 'G-R0V187S7V4',
+            metaPixel: ''
+        };
+    </script>
+
+<!-- Fonts: Cormorant Garamond (display serif) + Inter (text). Loaded without blocking the first paint. -->
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&amp;family=Inter:wght@300;400;500;600&amp;family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet"/>
-<!-- Tailwind CSS -->
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'lake-blue': '#1e3a47',    /* Deep elegant blue */
-                        'lake-blue-light': '#2a4d5e',
-                        'olive-green': '#6b7a62',  /* Mediterranean green */
-                        'warm-white': '#fdfcf9',   /* Soft background */
-                        'stone-light': '#e8e5df',  /* Borders and cards */
-                        'gold-accent': '#c9a875',  /* Elegant touches */
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        serif: ['Playfair Display', 'serif'],
-                    },
-                    boxShadow: {
-                        'premium': '0 10px 30px -10px rgba(0, 0, 0, 0.08)',
-                    }
-                }
-            }
-        }
-    </script>
+<link as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="preload"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&amp;family=Inter:wght@300;400;500;600&amp;display=swap" media="print" onload="this.media='all'" rel="stylesheet"/>
+<noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/></noscript>
 <style>
         /* Base styles */
         body {
@@ -494,7 +562,7 @@
         /* ============================================================
            ABOUT — statement that fills in word by word while scrolling
            ============================================================ */
-        .statement .fw { opacity: 0.18; transition: opacity 0.4s ease; }
+        .statement .fw { opacity: 0.28; transition: opacity 0.4s ease; }
         .statement .fw.on { opacity: 1; }
         .amenity {
             display: flex; flex-direction: column; align-items: center; gap: 0.9rem;
@@ -635,6 +703,34 @@
         .gal-toggle:focus-visible { outline: 2px solid #c9a875; outline-offset: 3px; }
 
         /* ============================================================
+           COOKIE CONSENT — quiet card, both choices equally prominent (Garante / GDPR)
+           ============================================================ */
+        .consent {
+            position: fixed; z-index: 70;
+            left: 12px; right: 12px; bottom: 96px;              /* above the mobile WhatsApp bar */
+            max-width: 560px;
+            background: #fdfbf7; color: #1e3a47;
+            border: 1px solid rgba(30, 58, 71, 0.12);
+            box-shadow: 0 20px 50px -20px rgba(8, 18, 24, 0.35);
+            padding: 1.25rem 1.25rem 1.1rem;
+            opacity: 0; transform: translateY(16px);
+            transition: opacity 0.4s ease, transform 0.6s var(--ease-out);
+        }
+        .consent.is-in { opacity: 1; transform: none; }
+        @media (min-width: 640px) { .consent { left: 24px; right: auto; bottom: 24px; } }
+        .consent-text { font-size: 0.9rem; line-height: 1.55; margin-bottom: 1rem; }
+        .consent-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+        .consent-link { font-size: 0.8rem; text-decoration: underline; text-underline-offset: 3px; margin-inline-end: auto; }
+        .consent-btn {
+            min-height: 44px; padding: 0 1.4rem;
+            border: 1px solid #1e3a47; border-radius: 999px;
+            font-size: 0.85rem; font-weight: 500;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .consent-btn:hover { background: #1e3a47; color: #fff; }
+        .consent-btn:focus-visible, .consent-link:focus-visible { outline: 2px solid #c9a875; outline-offset: 3px; }
+
+        /* ============================================================
            GALLERY + LIGHTBOX
            ============================================================ */
         .g-item { position: relative; display: block; overflow: hidden; aspect-ratio: 3 / 4; background: #e8e5df; cursor: zoom-in; }
@@ -730,10 +826,14 @@
             }
         }
 </style>
+<!-- Tailwind, pre-built and minified (see tailwind.config.js for the rebuild command).
+     Loaded after the <style> above, like the old CDN, so utility classes (e.g. `hidden`) still win.
+     Change ?v= after every rebuild so returning visitors get the new file despite the 30-day cache. -->
+<link href="assets/site.css?v=20261128" rel="stylesheet"/>
 </head>
 <body class="font-sans antialiased" id="top">
 <!-- Intro curtain: ivory screen with the logo, lifts once per visit (skipped on repeat visits / reduced motion) -->
-<div aria-hidden="true" id="intro"><img alt="" decoding="async" src="logo.png"/></div>
+<div aria-hidden="true" id="intro"><img alt="" decoding="async" src="img/logo.jpg"/></div>
 <!-- Header: transparent over the hero (Menu · wordmark · Language + Book), ivory and compact after scrolling -->
 <header class="fixed w-full top-0 z-50" id="header">
 <div class="relative h-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 grid grid-cols-[1fr_auto_1fr] items-center gap-4">
@@ -746,7 +846,7 @@
 </button>
 </div>
 <!-- Wordmark (the logo image has an ivory background, so a typographic mark is used over the photo) -->
-<a aria-label="B&amp;B Casa Angelica" class="brand-mark font-display" href="#top"><small>B&amp;B</small><span>Casa Angelica</span></a>
+<a class="brand-mark font-display" href="#top"><small>B&amp;B</small><span>Casa Angelica</span></a>
 <!-- Language selector + Book -->
 <div class="flex items-center justify-end gap-3 sm:gap-6">
 <div class="relative group">
@@ -836,7 +936,7 @@
             </p>
 <!-- CTAs: WhatsApp stays the primary action; email becomes a quieter editorial link -->
 <div class="hero-in flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-8" style="--d: 850ms;">
-<a class="hero-btn btn-whatsapp-pulse inline-flex items-center justify-center px-7 py-3.5 bg-[#25D366] text-white rounded-full font-medium text-base shadow-lg hover:bg-[#20bd5a]" href="https://wa.me/393806388652" rel="noopener noreferrer" target="_blank">
+<a class="hero-btn btn-whatsapp-pulse inline-flex items-center justify-center px-7 py-3.5 bg-[#25D366] text-[#06301c] rounded-full font-medium text-base shadow-lg hover:bg-[#20bd5a]" href="https://wa.me/393806388652" rel="noopener noreferrer" target="_blank">
 <svg aria-hidden="true" class="w-5 h-5 mr-2" fill="currentColor" viewbox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg>
 <span data-i18n="hero_btn_whatsapp">Book directly on WhatsApp</span>
 </a>
@@ -868,16 +968,16 @@
 <div class="sc-layout">
 <div aria-roledescription="carousel" class="sc-viewport" data-i18n-aria="slider_title" id="sc-viewport" role="region" tabindex="0">
 <div class="sc-track" dir="ltr" id="sc-track">
-<figure class="sc-card" data-desc="slide_1_desc" data-title="slide_1"><div class="sc-img"><img alt="Living area with dining table and sofa bed" decoding="async" draggable="false" src="12.jpeg"/></div></figure>
-<figure class="sc-card" data-desc="slide_1_desc" data-title="slide_1"><div class="sc-img"><img alt="Living area with sofa bed and TV" decoding="async" draggable="false" loading="lazy" src="10.jpeg"/></div></figure>
-<figure class="sc-card" data-desc="slide_2_desc" data-title="slide_2"><div class="sc-img"><img alt="Bedroom with double bed and mirrored wardrobe" decoding="async" draggable="false" loading="lazy" src="6.jpeg"/></div></figure>
-<figure class="sc-card" data-desc="slide_2_desc" data-title="slide_2"><div class="sc-img"><img alt="Bedroom with double bed and TV" decoding="async" draggable="false" loading="lazy" src="4.jpeg"/></div></figure>
-<figure class="sc-card" data-desc="slide_2_desc" data-title="slide_2"><div class="sc-img"><img alt="Bedroom with child bed and TV" decoding="async" draggable="false" loading="lazy" src="5.jpeg"/></div></figure>
-<figure class="sc-card" data-desc="slide_3_desc" data-title="slide_3"><div class="sc-img"><img alt="Kitchen with dining table" decoding="async" draggable="false" loading="lazy" src="9.jpeg"/></div></figure>
-<figure class="sc-card" data-desc="slide_4_desc" data-title="slide_4"><div class="sc-img"><img alt="Bathroom with vanity unit and shower" decoding="async" draggable="false" loading="lazy" src="7.jpeg"/></div></figure>
-<figure class="sc-card" data-desc="slide_4_desc" data-title="slide_4"><div class="sc-img"><img alt="Bathroom with walk-in shower" decoding="async" draggable="false" loading="lazy" src="8.jpeg"/></div></figure>
-<figure class="sc-card" data-desc="slide_5_desc" data-title="slide_5"><div class="sc-img"><img alt="Balcony door with a view of the mountains" decoding="async" draggable="false" loading="lazy" src="13.jpeg"/></div></figure>
-<figure class="sc-card" data-desc="slide_5_desc" data-title="slide_5"><div class="sc-img"><img alt="View of Valbrona and the mountains from the balcony" decoding="async" draggable="false" loading="lazy" src="view1.jpeg"/></div></figure>
+<figure class="sc-card" data-desc="slide_1_desc" data-title="slide_1"><div class="sc-img"><img alt="Living area with dining table and sofa bed" decoding="async" draggable="false" sizes="(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 78vw" src="12.jpeg" srcset="img/w/12.jpg 675w, 12.jpeg 1200w"/></div></figure>
+<figure class="sc-card" data-desc="slide_1_desc" data-title="slide_1"><div class="sc-img"><img alt="Living area with sofa bed and TV" decoding="async" draggable="false" loading="lazy" sizes="(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 78vw" src="10.jpeg" srcset="img/w/10.jpg 675w, 10.jpeg 1200w"/></div></figure>
+<figure class="sc-card" data-desc="slide_2_desc" data-title="slide_2"><div class="sc-img"><img alt="Bedroom with double bed and mirrored wardrobe" decoding="async" draggable="false" loading="lazy" sizes="(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 78vw" src="6.jpeg" srcset="img/w/6.jpg 675w, 6.jpeg 1200w"/></div></figure>
+<figure class="sc-card" data-desc="slide_2_desc" data-title="slide_2"><div class="sc-img"><img alt="Bedroom with double bed and TV" decoding="async" draggable="false" loading="lazy" sizes="(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 78vw" src="4.jpeg" srcset="img/w/4.jpg 675w, 4.jpeg 1200w"/></div></figure>
+<figure class="sc-card" data-desc="slide_2_desc" data-title="slide_2"><div class="sc-img"><img alt="Bedroom with child bed and TV" decoding="async" draggable="false" loading="lazy" sizes="(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 78vw" src="5.jpeg" srcset="img/w/5.jpg 675w, 5.jpeg 1200w"/></div></figure>
+<figure class="sc-card" data-desc="slide_3_desc" data-title="slide_3"><div class="sc-img"><img alt="Kitchen with dining table" decoding="async" draggable="false" loading="lazy" sizes="(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 78vw" src="9.jpeg" srcset="img/w/9.jpg 675w, 9.jpeg 1200w"/></div></figure>
+<figure class="sc-card" data-desc="slide_4_desc" data-title="slide_4"><div class="sc-img"><img alt="Bathroom with vanity unit and shower" decoding="async" draggable="false" loading="lazy" sizes="(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 78vw" src="7.jpeg" srcset="img/w/7.jpg 675w, 7.jpeg 1200w"/></div></figure>
+<figure class="sc-card" data-desc="slide_4_desc" data-title="slide_4"><div class="sc-img"><img alt="Bathroom with walk-in shower" decoding="async" draggable="false" loading="lazy" sizes="(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 78vw" src="8.jpeg" srcset="img/w/8.jpg 675w, 8.jpeg 1200w"/></div></figure>
+<figure class="sc-card" data-desc="slide_5_desc" data-title="slide_5"><div class="sc-img"><img alt="Balcony door with a view of the mountains" decoding="async" draggable="false" loading="lazy" sizes="(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 78vw" src="13.jpeg" srcset="img/w/13.jpg 675w, 13.jpeg 1200w"/></div></figure>
+<figure class="sc-card" data-desc="slide_5_desc" data-title="slide_5"><div class="sc-img"><img alt="View of Valbrona and the mountains from the balcony" decoding="async" draggable="false" loading="lazy" sizes="(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 78vw" src="view1.jpeg" srcset="img/w/view1.jpg 675w, view1.jpeg 1200w"/></div></figure>
 </div>
 <!-- custom drag cursor (mouse only) -->
 <div aria-hidden="true" class="sc-cursor" id="sc-cursor"><svg fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2"></path></svg></div>
@@ -920,11 +1020,11 @@
 </div>
 <!-- Collage: five of the owner's own photos; each is uncovered by an ivory curtain, then drifts at its own speed -->
 <div class="collage max-w-6xl mx-auto px-5 sm:px-8 mt-20 sm:mt-28">
-<figure class="tile t1" data-parallax="-0.05"><img alt="Mountains rising above the lake" decoding="async" loading="lazy" src="prs12.jpeg"/></figure>
-<figure class="tile t2" data-parallax="0.07"><img alt="Sunset over the lake" decoding="async" loading="lazy" src="prs13.jpeg"/></figure>
-<figure class="tile t3" data-parallax="-0.1"><img alt="Narrow street in a lakeside village" decoding="async" loading="lazy" src="prs6.jpeg"/></figure>
-<figure class="tile t4" data-parallax="0.04"><img alt="Lakeside promenade" decoding="async" loading="lazy" src="prs4.jpeg"/></figure>
-<figure class="tile t5" data-parallax="-0.03"><img alt="Lake shore with mountains and a yellow house" decoding="async" loading="lazy" src="prs14.jpeg"/></figure>
+<figure class="tile t1" data-parallax="-0.05"><img alt="Mountains rising above the lake" decoding="async" loading="lazy" sizes="(min-width: 768px) 40vw, 60vw" src="prs12.jpeg" srcset="img/w/prs12.jpg 675w, prs12.jpeg 1200w"/></figure>
+<figure class="tile t2" data-parallax="0.07"><img alt="Sunset over the lake" decoding="async" loading="lazy" sizes="(min-width: 768px) 40vw, 60vw" src="prs13.jpeg" srcset="img/w/prs13.jpg 506w, prs13.jpeg 900w"/></figure>
+<figure class="tile t3" data-parallax="-0.1"><img alt="Narrow street in a lakeside village" decoding="async" loading="lazy" sizes="(min-width: 768px) 40vw, 60vw" src="prs6.jpeg" srcset="img/w/prs6.jpg 675w, prs6.jpeg 1200w"/></figure>
+<figure class="tile t4" data-parallax="0.04"><img alt="Lakeside promenade" decoding="async" loading="lazy" sizes="(min-width: 768px) 40vw, 60vw" src="prs4.jpeg" srcset="img/w/prs4.jpg 675w, prs4.jpeg 1200w"/></figure>
+<figure class="tile t5" data-parallax="-0.03"><img alt="Lake shore with mountains and a yellow house" decoding="async" loading="lazy" sizes="(min-width: 768px) 40vw, 60vw" src="prs14.jpeg" srcset="img/w/prs14.jpg 675w, prs14.jpeg 1200w"/></figure>
 </div>
 </section>
 <!-- Discover Area: on desktop the section pins and vertical scroll moves a journey of photos sideways;
@@ -945,26 +1045,26 @@
 <p class="text-white/70 text-lg leading-relaxed" data-i18n="area_text">Lake Como is one of the most beautiful destinations in Northern Italy, famous for its deep blue water, mountain views, romantic villages, elegant villas and unforgettable boat trips. From Valbrona, guests can explore the charm of Bellagio, the lakefront towns, scenic viewpoints and peaceful natural landscapes.</p>
 </div>
 <article class="ap ap-tall">
-<div class="ap-frame"><img alt="Cobblestone street in Bellagio" decoding="async" loading="lazy" src="img/bellagio-street.jpg"/></div>
+<div class="ap-frame"><img alt="Cobblestone street in Bellagio" decoding="async" loading="lazy" sizes="(min-width: 1024px) 30vw, 86vw" src="img/bellagio-street.jpg" srcset="img/w/bellagio-street.jpg 598w, img/bellagio-street.jpg 1197w"/></div>
 <h3 class="font-display text-3xl lg:text-4xl font-light mt-5" data-i18n="card_bellagio_title">Bellagio</h3>
 <p class="ap-text" data-i18n="card_bellagio_text">The Pearl of Lake Como — romantic streets, lake views, gardens, restaurants and boat connections.</p>
 </article>
-<figure class="ap ap-small ap-up"><div class="ap-frame"><img alt="Narrow street with flowers in a lakeside village" decoding="async" loading="lazy" src="prs5.jpeg"/></div></figure>
+<figure class="ap ap-small ap-up"><div class="ap-frame"><img alt="Narrow street with flowers in a lakeside village" decoding="async" loading="lazy" sizes="(min-width: 1024px) 30vw, 86vw" src="prs5.jpeg" srcset="img/w/prs5.jpg 675w, prs5.jpeg 1200w"/></div></figure>
 <article class="ap ap-wide">
-<div class="ap-frame"><img alt="Boats moored on Lake Como seen from a bridge" decoding="async" loading="lazy" src="img/lake-boats.jpg"/></div>
+<div class="ap-frame"><img alt="Boats moored on Lake Como seen from a bridge" decoding="async" loading="lazy" sizes="(min-width: 1024px) 30vw, 86vw" src="img/lake-boats.jpg" srcset="img/w/lake-boats.jpg 900w, img/lake-boats.jpg 1800w"/></div>
 <h3 class="font-display text-3xl lg:text-4xl font-light mt-5" data-i18n="card_como_title">Lake Como Trips</h3>
 <p class="ap-text" data-i18n="card_como_text">Boat tours, panoramic views, historic villas, lakeside walks and unforgettable sunsets.</p>
 </article>
-<figure class="ap ap-small ap-down"><div class="ap-frame"><img alt="Lake view with mountains" decoding="async" loading="lazy" src="prs3.jpeg"/></div></figure>
+<figure class="ap ap-small ap-down"><div class="ap-frame"><img alt="Lake view with mountains" decoding="async" loading="lazy" sizes="(min-width: 1024px) 30vw, 86vw" src="prs3.jpeg" srcset="img/w/prs3.jpg 675w, prs3.jpeg 1200w"/></div></figure>
 <article class="ap ap-tall">
-<div class="ap-frame"><img alt="Varenna's houses rising from the lake" decoding="async" loading="lazy" src="img/varenna-lake.jpg"/></div>
+<div class="ap-frame"><img alt="Varenna's houses rising from the lake" decoding="async" loading="lazy" sizes="(min-width: 1024px) 30vw, 86vw" src="img/varenna-lake.jpg" srcset="img/w/varenna-lake.jpg 599w, img/varenna-lake.jpg 1198w"/></div>
 <h3 class="font-display text-3xl lg:text-4xl font-light mt-5" data-i18n="card_varenna_title">Varenna</h3>
 <p class="ap-text" data-i18n="card_varenna_text">A charming lakeside village with colorful houses, romantic alleys and beautiful views.</p>
 </article>
-<figure class="ap ap-small ap-up"><div class="ap-frame"><img alt="Narrow alley in Varenna opening onto the lake" decoding="async" loading="lazy" src="img/varenna-alley.jpg"/></div></figure>
-<figure class="ap ap-mid ap-down"><div class="ap-frame"><img alt="Bench by the lake in Varenna with snowy mountains" decoding="async" loading="lazy" src="img/varenna-bench.jpg"/></div></figure>
-<figure class="ap ap-mid"><div class="ap-frame"><img alt="Colourful houses on a hillside above the water" decoding="async" loading="lazy" src="img/lake-houses.jpg"/></div></figure>
-<figure class="ap ap-small ap-up"><div class="ap-frame"><img alt="Old stone church tower" decoding="async" loading="lazy" src="prs8.jpeg"/></div></figure>
+<figure class="ap ap-small ap-up"><div class="ap-frame"><img alt="Narrow alley in Varenna opening onto the lake" decoding="async" loading="lazy" sizes="(min-width: 1024px) 30vw, 86vw" src="img/varenna-alley.jpg" srcset="img/w/varenna-alley.jpg 600w, img/varenna-alley.jpg 1200w"/></div></figure>
+<figure class="ap ap-mid ap-down"><div class="ap-frame"><img alt="Bench by the lake in Varenna with snowy mountains" decoding="async" loading="lazy" sizes="(min-width: 1024px) 30vw, 86vw" src="img/varenna-bench.jpg" srcset="img/w/varenna-bench.jpg 600w, img/varenna-bench.jpg 1200w"/></div></figure>
+<figure class="ap ap-mid"><div class="ap-frame"><img alt="Colourful houses on a hillside above the water" decoding="async" loading="lazy" sizes="(min-width: 1024px) 30vw, 86vw" src="img/lake-houses.jpg" srcset="img/w/lake-houses.jpg 600w, img/lake-houses.jpg 1200w"/></div></figure>
+<figure class="ap ap-small ap-up"><div class="ap-frame"><img alt="Old stone church tower" decoding="async" loading="lazy" sizes="(min-width: 1024px) 30vw, 86vw" src="prs8.jpeg" srcset="img/w/prs8.jpg 675w, prs8.jpeg 1200w"/></div></figure>
 </div>
 <!-- journey progress (desktop) -->
 <span aria-hidden="true" class="area-progress hidden lg:block"><i id="area-bar"></i></span>
@@ -1063,7 +1163,7 @@
                 Have questions about availability, prices or your stay? Contact us directly on WhatsApp or by email. We reply as quickly as possible and help you plan your stay near Lake Como.
             </p>
 <div class="flex flex-col sm:flex-row justify-center items-center gap-5 sm:gap-8">
-<a class="hero-btn inline-flex items-center justify-center px-8 py-4 bg-[#25D366] text-white rounded-full font-medium text-base shadow-xl hover:bg-[#20bd5a]" data-i18n="cta_btn_whatsapp" href="https://wa.me/393806388652?text=Hello,%20I%20would%20like%20to%20ask%20about%20availability%20for%20your%20accommodation%20in%20Valbrona,%20Lake%20Como." rel="noopener noreferrer" target="_blank">
+<a class="hero-btn inline-flex items-center justify-center px-8 py-4 bg-[#25D366] text-[#06301c] rounded-full font-medium text-base shadow-xl hover:bg-[#20bd5a]" data-i18n="cta_btn_whatsapp" href="https://wa.me/393806388652?text=Hello,%20I%20would%20like%20to%20ask%20about%20availability%20for%20your%20accommodation%20in%20Valbrona,%20Lake%20Como." rel="noopener noreferrer" target="_blank">
 <svg aria-hidden="true" class="w-5 h-5 mr-2" fill="currentColor" viewbox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg>
                     WhatsApp us now
                 </a>
@@ -1166,7 +1266,7 @@
 <footer class="bg-lake-blue text-gray-300 py-12 border-t border-lake-blue-light pb-32 sm:pb-12">
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 <div class="flex flex-col md:flex-row justify-between items-center md:items-start gap-8">
-<div class="text-center md:text-left"><div class="flex flex-col md:flex-row items-center md:items-start gap-4 md:gap-5"><img alt="B&amp;B Casa Angelica logo" class="footer-logo-img" decoding="async" loading="lazy" src="logo.png"/><div class="text-center md:text-left"><span class="font-serif text-2xl md:text-3xl text-white font-semibold tracking-wide block mb-2">B&amp;B Casa Angelica</span><p class="text-sm md:text-base">Via Maiago n.9, 22039 Valbrona (CO), Italy</p></div></div></div>
+<div class="text-center md:text-left"><div class="flex flex-col md:flex-row items-center md:items-start gap-4 md:gap-5"><img alt="B&amp;B Casa Angelica logo" class="footer-logo-img" decoding="async" loading="lazy" src="img/logo.jpg"/><div class="text-center md:text-left"><span class="font-serif text-2xl md:text-3xl text-white font-semibold tracking-wide block mb-2">B&amp;B Casa Angelica</span><p class="text-sm md:text-base">Via Maiago n.9, 22039 Valbrona (CO), Italy</p></div></div></div>
 <div class="flex flex-col items-center md:items-end space-y-2 text-sm">
 <a class="hover:text-white transition flex items-center" data-i18n="footer_whatsapp" href="https://wa.me/393806388652">
 <svg class="w-4 h-4 mr-2" fill="currentColor" viewbox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg>
@@ -1179,17 +1279,28 @@
 </div>
 </div>
 <div class="mt-8 pt-8 border-t border-lake-blue-light flex flex-col sm:flex-row justify-between items-center text-xs text-gray-400">
-<p>© <span id="year"></span><span data-i18n="footer_rights">B&amp;B Casa Angelica. All rights reserved.</span></p>
+<p>© <span id="year"></span> <span data-i18n="footer_rights">B&amp;B Casa Angelica. All rights reserved.</span></p>
 <div class="flex space-x-4 mt-4 sm:mt-0">
 <a class="hover:text-white transition" data-i18n="privacy" href="#">Privacy Policy</a>
 <a class="hover:text-white transition" data-i18n="cookies" href="#">Cookie Policy</a>
+<!-- lets visitors change their cookie choice at any time (GDPR); hidden when no tracking is configured -->
+<button class="hover:text-white transition hidden" data-i18n="cookie_settings" id="cookie-settings" type="button">Cookie settings</button>
 </div>
 </div>
 </div>
 </footer>
+<!-- Cookie consent (shown only when a GA4 or Meta Pixel ID is configured; nothing is tracked before "Accept") -->
+<div aria-labelledby="consent-text" class="consent" hidden="" id="consent" role="dialog">
+<p class="consent-text" data-i18n="cookie_text" id="consent-text">We use cookies for statistics (Google Analytics) and to measure our ads (Meta). They are only set if you accept.</p>
+<div class="consent-actions">
+<a class="consent-link" data-i18n="cookies" href="#">Cookie Policy</a>
+<button class="consent-btn" data-i18n="cookie_reject" id="consent-reject" type="button">Decline</button>
+<button class="consent-btn" data-i18n="cookie_accept" id="consent-accept" type="button">Accept</button>
+</div>
+</div>
 <!-- Mobile Sticky WhatsApp Button (Visible only on small screens) -->
 <div class="fixed bottom-0 left-0 w-full p-4 bg-white/90 backdrop-blur-md border-t border-stone-light z-40 sm:hidden flex justify-center shadow-[0_-10px_20px_rgba(0,0,0,0.05)]">
-<a class="btn-whatsapp-pulse w-full flex items-center justify-center px-6 py-3.5 bg-[#25D366] text-white rounded-full font-bold text-[17px] shadow-lg" href="https://wa.me/393806388652" rel="noopener noreferrer" target="_blank">
+<a class="btn-whatsapp-pulse w-full flex items-center justify-center px-6 py-3.5 bg-[#25D366] text-[#06301c] rounded-full font-bold text-[17px] shadow-lg" href="https://wa.me/393806388652" rel="noopener noreferrer" target="_blank">
 <svg class="w-6 h-6 mr-2" fill="currentColor" viewbox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg>
 <span data-i18n="mobile_sticky_whatsapp">Book on WhatsApp</span>
 </a>
@@ -1244,6 +1355,7 @@
             if (root.classList.contains('is-ready')) heroTitle.classList.add('split-in');
             sectionHeadings.forEach(h => splitWords(h));
             splitFill();                 // about statement
+            localizeContactLinks();      // WhatsApp message + email subject in the visitor's language
             scCaption(false);            // showcase caption in the new language
         }
 
@@ -1721,6 +1833,86 @@
         document.addEventListener('DOMContentLoaded', () => { areaLayout(); stripMeasure(); });
         window.addEventListener('load', () => { areaLayout(); stripMeasure(); });
 
+        // 8d. Contact links: pre-filled WhatsApp message and email subject in the current language.
+        //     A ready-to-send message removes one step for the guest.
+        function localizeContactLinks() {
+            const t = translations[root.lang] || translations.en;
+            document.querySelectorAll('a[href*="wa.me/393806388652"]').forEach(a => {
+                a.href = 'https://wa.me/393806388652?text=' + encodeURIComponent(t.wa_msg || translations.en.wa_msg);
+            });
+            document.querySelectorAll('a[href^="mailto:contact@casaangelica.it"]').forEach(a => {
+                const hasSubject = a.closest('#hero, #contact');
+                a.href = 'mailto:contact@casaangelica.it' + (hasSubject ? '?subject=' + encodeURIComponent(t.mail_subject || translations.en.mail_subject) : '');
+            });
+        }
+
+        // 8e. Analytics: GA4 + Meta Pixel load ONLY after the visitor accepts cookies.
+        //     IDs are set in window.CA_ANALYTICS in the <head>.
+        const analyticsCfg = window.CA_ANALYTICS || {};
+        const trackingConfigured = !!(analyticsCfg.ga4 || analyticsCfg.metaPixel);
+        const consentEl = document.getElementById('consent');
+        const cookieSettingsBtn = document.getElementById('cookie-settings');
+        let analyticsLoaded = false;
+
+        function readConsent() { try { return localStorage.getItem('ca_consent'); } catch (e) { return null; } }
+        function saveConsent(v) { try { localStorage.setItem('ca_consent', v); } catch (e) {} }
+
+        function loadAnalytics() {
+            if (analyticsLoaded) return;
+            analyticsLoaded = true;
+            if (analyticsCfg.ga4) {
+                window.dataLayer = window.dataLayer || [];
+                window.gtag = function () { dataLayer.push(arguments); };
+                gtag('js', new Date());
+                gtag('config', analyticsCfg.ga4);
+                const s = document.createElement('script');
+                s.async = true;
+                s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(analyticsCfg.ga4);
+                document.head.appendChild(s);
+            }
+            if (analyticsCfg.metaPixel) {
+                /* Meta Pixel base code (official snippet) */
+                !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+                n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+                n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+                t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+                document,'script','https://connect.facebook.net/en_US/fbevents.js');
+                fbq('init', analyticsCfg.metaPixel);
+                fbq('track', 'PageView');
+            }
+        }
+        function showConsent() { consentEl.hidden = false; requestAnimationFrame(() => consentEl.classList.add('is-in')); }
+        function hideConsent() { consentEl.classList.remove('is-in'); setTimeout(() => { consentEl.hidden = true; }, 400); }
+        document.getElementById('consent-accept').addEventListener('click', () => { saveConsent('granted'); hideConsent(); loadAnalytics(); });
+        document.getElementById('consent-reject').addEventListener('click', () => {
+            const wasGranted = readConsent() === 'granted';
+            saveConsent('denied');
+            hideConsent();
+            if (wasGranted) location.reload();                               // stop scripts that were already running
+        });
+        cookieSettingsBtn.addEventListener('click', showConsent);
+        if (trackingConfigured) {
+            cookieSettingsBtn.classList.remove('hidden');
+            const c = readConsent();
+            if (c === 'granted') loadAnalytics();
+            else if (c !== 'denied') setTimeout(showConsent, root.classList.contains('no-intro') ? 600 : 2200);   // after the intro
+        }
+
+        // Conversion events: WhatsApp / email / map clicks, with where on the page they happened.
+        // GA4: whatsapp_click, email_click, map_click  ·  Meta: standard "Contact" event for WhatsApp + email
+        function track(name, params) {
+            if (window.gtag && analyticsCfg.ga4) gtag('event', name, params);
+            if (window.fbq && analyticsCfg.metaPixel && (name === 'whatsapp_click' || name === 'email_click')) fbq('track', 'Contact', { method: name === 'whatsapp_click' ? 'whatsapp' : 'email' });
+        }
+        document.addEventListener('click', e => {
+            const a = e.target.closest('a[href]');
+            if (!a) return;
+            const where = a.closest('#site-menu') ? 'menu' : a.closest('header') ? 'header' : a.closest('footer') ? 'footer' : a.closest('.sm\\:hidden.fixed') ? 'sticky_bar' : (a.closest('section') || {}).id || 'page';
+            if (a.href.includes('wa.me/')) track('whatsapp_click', { link_location: where });
+            else if (a.href.startsWith('mailto:')) track('email_click', { link_location: where });
+            else if (a.href.includes('maps.google')) track('map_click', { link_location: where });
+        });
+
         // 9. FAQ accordion (one open at a time, aria-expanded drives the + -> x icon)
         function toggleFaq(btn) {
             const content = btn.nextElementSibling;
@@ -1796,8 +1988,8 @@
         const translations = {
             "en": {
                         "label": "EN",
-                        "title": "B&B Casa Angelica | Premium Stay near Lake Como",
-                        "meta_description": "Relax in Valbrona, a quiet Italian village near Bellagio and Lake Como. Direct booking, fast replies, and authentic Italian atmosphere.",
+                        "title": "B&B Casa Angelica – Bed & Breakfast in Valbrona near Bellagio, Lake Como",
+                        "meta_description": "Quiet B&B in Valbrona (CO), a short drive from Bellagio and Lake Como. A comfortable apartment for couples and families. Book directly on WhatsApp for the best price.",
                         "brand_subtitle": "Lake Como · Valbrona",
                         "hero_eyebrow": "Welcome to Valbrona",
                         "hero_title": "Your peaceful stay near Bellagio & Lake Como",
@@ -1890,11 +2082,17 @@
                         "sc_prev": "Previous photo",
                         "sc_next": "Next photo",
                         "gal_pause": "Pause gallery",
-                        "gal_play": "Play gallery"
+                        "gal_play": "Play gallery",
+                        "wa_msg": "Hello! I'd like to ask about availability at B&B Casa Angelica in Valbrona.",
+                        "mail_subject": "Booking enquiry – B&B Casa Angelica",
+                        "cookie_text": "We use cookies for statistics (Google Analytics) and to measure our ads (Meta). They are only set if you accept.",
+                        "cookie_accept": "Accept",
+                        "cookie_reject": "Decline",
+                        "cookie_settings": "Cookie settings"
             },
             "it": {
                         "label": "IT",
-                        "title": "B&B Casa Angelica | Soggiorno vicino al Lago di Como",
+                        "title": "B&B Casa Angelica – Bed & Breakfast a Valbrona vicino a Bellagio, Lago di Como",
                         "meta_description": "Rilassati a Valbrona, un tranquillo borgo italiano vicino a Bellagio e al Lago di Como. Prenotazione diretta, risposte rapide e atmosfera autentica italiana.",
                         "brand_subtitle": "Lago di Como · Valbrona",
                         "hero_eyebrow": "Benvenuti a Valbrona",
@@ -1988,7 +2186,13 @@
                         "sc_prev": "Foto precedente",
                         "sc_next": "Foto successiva",
                         "gal_pause": "Metti in pausa la galleria",
-                        "gal_play": "Avvia la galleria"
+                        "gal_play": "Avvia la galleria",
+                        "wa_msg": "Buongiorno! Vorrei chiedere la disponibilità al B&B Casa Angelica a Valbrona.",
+                        "mail_subject": "Richiesta di prenotazione – B&B Casa Angelica",
+                        "cookie_text": "Usiamo i cookie per le statistiche (Google Analytics) e per misurare i nostri annunci (Meta). Vengono attivati solo se accetti.",
+                        "cookie_accept": "Accetta",
+                        "cookie_reject": "Rifiuta",
+                        "cookie_settings": "Impostazioni cookie"
             },
             "de": {
                         "label": "DE",
@@ -2086,7 +2290,13 @@
                         "sc_prev": "Vorheriges Foto",
                         "sc_next": "Nächstes Foto",
                         "gal_pause": "Galerie pausieren",
-                        "gal_play": "Galerie abspielen"
+                        "gal_play": "Galerie abspielen",
+                        "wa_msg": "Hallo! Ich möchte nach der Verfügbarkeit im B&B Casa Angelica in Valbrona fragen.",
+                        "mail_subject": "Buchungsanfrage – B&B Casa Angelica",
+                        "cookie_text": "Wir verwenden Cookies für Statistiken (Google Analytics) und zur Messung unserer Anzeigen (Meta). Sie werden nur gesetzt, wenn Sie zustimmen.",
+                        "cookie_accept": "Akzeptieren",
+                        "cookie_reject": "Ablehnen",
+                        "cookie_settings": "Cookie-Einstellungen"
             },
             "fr": {
                         "label": "FR",
@@ -2184,7 +2394,13 @@
                         "sc_prev": "Photo précédente",
                         "sc_next": "Photo suivante",
                         "gal_pause": "Mettre la galerie en pause",
-                        "gal_play": "Lire la galerie"
+                        "gal_play": "Lire la galerie",
+                        "wa_msg": "Bonjour ! Je voudrais connaître les disponibilités du B&B Casa Angelica à Valbrona.",
+                        "mail_subject": "Demande de réservation – B&B Casa Angelica",
+                        "cookie_text": "Nous utilisons des cookies pour les statistiques (Google Analytics) et pour mesurer nos publicités (Meta). Ils ne sont activés que si vous acceptez.",
+                        "cookie_accept": "Accepter",
+                        "cookie_reject": "Refuser",
+                        "cookie_settings": "Paramètres des cookies"
             },
             "ar": {
                         "label": "AR",
@@ -2282,7 +2498,13 @@
                         "sc_prev": "الصورة السابقة",
                         "sc_next": "الصورة التالية",
                         "gal_pause": "إيقاف المعرض مؤقتاً",
-                        "gal_play": "تشغيل المعرض"
+                        "gal_play": "تشغيل المعرض",
+                        "wa_msg": "مرحباً! أود الاستفسار عن التوفر في B&B Casa Angelica في فالبرونا.",
+                        "mail_subject": "استفسار عن الحجز – B&B Casa Angelica",
+                        "cookie_text": "نستخدم ملفات تعريف الارتباط للإحصاءات (Google Analytics) ولقياس إعلاناتنا (Meta). لا يتم تفعيلها إلا إذا وافقت.",
+                        "cookie_accept": "موافق",
+                        "cookie_reject": "رفض",
+                        "cookie_settings": "إعدادات ملفات تعريف الارتباط"
             }
 };
 

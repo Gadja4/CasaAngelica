@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://casaangelica.it/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <!-- main photos, so they can appear in Google Images -->
+    <image:image><image:loc>https://casaangelica.it/img/og.jpg</image:loc></image:image>
+    <image:image><image:loc>https://casaangelica.it/12.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://casaangelica.it/10.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://casaangelica.it/6.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://casaangelica.it/4.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://casaangelica.it/5.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://casaangelica.it/9.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://casaangelica.it/7.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://casaangelica.it/8.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://casaangelica.it/13.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://casaangelica.it/view1.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://casaangelica.it/prs12.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://casaangelica.it/prs13.jpeg</image:loc></image:image>
+    <image:image><image:loc>https://casaangelica.it/img/bellagio-street.jpg</image:loc></image:image>
+    <image:image><image:loc>https://casaangelica.it/img/varenna-lake.jpg</image:loc></image:image>
+  </url>
+</urlset>

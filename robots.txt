@@ -1,0 +1,7 @@
+# B&B Casa Angelica — https://casaangelica.it
+User-agent: *
+Allow: /
+# build sources, not pages
+Disallow: /src/
+
+Sitemap: https://casaangelica.it/sitemap.xml
