@@ -1,0 +1,11 @@
+# Full-size Unsplash originals (2–10 MB each); the site uses the resized copies in img/
+*-unsplash.jpg
+
+# Owner photos not used on the site
+prs1.jpeg
+prs7.jpeg
+prs9.jpeg
+prs10.jpeg
+
+# Local tooling
+.claude/

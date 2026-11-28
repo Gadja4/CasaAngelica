@@ -3,18 +3,31 @@
 <html class="scroll-smooth" dir="ltr" lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<!-- Zoom allowed again (accessibility: users with low vision must be able to pinch-zoom) -->
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<!-- First hero slide preloaded at high priority (responsive), so the first view paints fast (LCP) -->
+<link href="https://images.unsplash.com" rel="preconnect"/>
+<link as="image" fetchpriority="high" imagesizes="100vw" imagesrcset="https://images.unsplash.com/photo-1582150050076-52baeeba4a74?auto=format&amp;fit=crop&amp;q=75&amp;w=828 828w, https://images.unsplash.com/photo-1582150050076-52baeeba4a74?auto=format&amp;fit=crop&amp;q=75&amp;w=1280 1280w, https://images.unsplash.com/photo-1582150050076-52baeeba4a74?auto=format&amp;fit=crop&amp;q=75&amp;w=1920 1920w, https://images.unsplash.com/photo-1582150050076-52baeeba4a74?auto=format&amp;fit=crop&amp;q=72&amp;w=2560 2560w" rel="preload"/>
+<!-- Intro curtain plays once per visit; skipped for repeat views and for reduced-motion users -->
+<script>
+        (function () {
+            var d = document.documentElement;
+            try {
+                if (sessionStorage.getItem('ca_intro') || window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('no-intro');
+            } catch (e) { d.classList.add('no-intro'); }
+        })();
+    </script>
 <title>B&amp;B Casa Angelica | Premium Stay near Lake Como</title>
 <meta content="Relax in Valbrona, a quiet Italian village near Bellagio and Lake Como. Direct booking, fast replies, and authentic Italian atmosphere." name="description"/>
 <!-- Open Graph for WhatsApp/Facebook sharing -->
 <meta content="B&amp;B Casa Angelica | Premium Stay near Lake Como" property="og:title"/>
 <meta content="Relax in Valbrona, a quiet Italian village near Bellagio and Lake Como. Direct booking available." property="og:description"/>
-<meta content="https://images.unsplash.com/photo-1559144490-8404b8a24085?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" property="og:image"/>
+<meta content="https://images.unsplash.com/photo-1582150050076-52baeeba4a74?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=80" property="og:image"/>
 <meta content="website" property="og:type"/>
-<!-- Fonts: Inter (Sans) and Playfair Display (Serif) -->
+<!-- Fonts: Inter (sans), Playfair Display (section headings) + Cormorant Garamond (thin display serif for hero, header, menu) -->
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&amp;family=Inter:wght@300;400;500;600&amp;family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet"/>
 <!-- Tailwind CSS -->
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
@@ -62,25 +75,607 @@
             scroll-snap-align: center;
         }
 
-        /* Animations */
-        .fade-in-up {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-        }
-        .fade-in-up.visible {
-            opacity: 1;
-            transform: translateY(0);
+        /* ============================================================
+           MOTION TOKENS — one rhythm for the whole site
+           ============================================================ */
+        :root {
+            --ease-out: cubic-bezier(0.22, 1, 0.36, 1);      /* arriving: fast start, long soft landing */
+            --ease-inout: cubic-bezier(0.76, 0, 0.24, 1);    /* curtains / panels */
+            --dur-reveal: 1s;
+            --header-h: 88px;
+            --header-h-compact: 68px;
+            --slide-time: 7s;                                /* hero slideshow interval (kept in sync with JS) */
         }
 
-        /* Pulse glow for main WhatsApp CTA */
-        @keyframes pulse-glow {
-            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
-            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        /* Display serif (Cormorant Garamond): thin, editorial, luxury-hotel feel */
+        .font-display { font-family: 'Cormorant Garamond', 'Playfair Display', serif; }
+
+        /* ---------- Scroll reveal (existing .fade-in-up, refined) ---------- */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out);
         }
-        .btn-whatsapp-pulse {
-            animation: pulse-glow 2s infinite;
+        .fade-in-up.visible { opacity: 1; transform: none; }
+
+        /* Images inside cards/slides: slow "settle" zoom when they enter the screen (transform only) */
+        .reveal-zoom { transform: scale(1.14); transition: transform 1.6s var(--ease-out); }
+        .reveal-zoom.visible { transform: scale(1); }
+        /* keep the existing hover zoom working once revealed */
+        .group\/slide:hover .reveal-zoom.visible { transform: scale(1.05); transition-duration: 0.9s; }
+
+        /* ---------- Word-by-word mask reveal (hero title + section headings) ---------- */
+        .split-word {
+            display: inline-block;
+            overflow: hidden;
+            vertical-align: top;
+            padding-bottom: 0.08em;          /* room for descenders inside the mask */
+            margin-bottom: -0.08em;
+        }
+        .split-word > span {
+            display: inline-block;
+            transform: translateY(110%);
+            transition: transform 1.1s var(--ease-out);
+            transition-delay: calc(var(--i, 0) * 70ms + var(--base-delay, 0ms));
+        }
+        .split-in .split-word > span { transform: none; }
+
+        /* ---------- WhatsApp CTA ring (from previous pass) ---------- */
+        .btn-whatsapp-pulse { position: relative; isolation: isolate; }
+        .btn-whatsapp-pulse::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            border: 2px solid rgba(37, 211, 102, 0.75);
+            opacity: 0;
+            z-index: -1;
+            pointer-events: none;
+            animation: cta-ring 2.4s var(--ease-out) 3.2s 3;
+        }
+        @keyframes cta-ring {
+            0%   { opacity: 0.8; transform: scale(1); }
+            100% { opacity: 0;   transform: scale(1.15, 1.45); }
+        }
+
+        /* ============================================================
+           INTRO CURTAIN — ivory screen with the logo, lifts once per visit
+           ============================================================ */
+        #intro {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            background: #fdfbf7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 1.1s var(--ease-inout);
+            /* safety net: if JS never runs, the curtain still leaves after 3s */
+            animation: intro-failsafe 0.01s linear 3s forwards;
+        }
+        #intro img {
+            width: 168px;
+            height: 168px;
+            object-fit: contain;
+            opacity: 0;
+            transform: translateY(12px);
+            animation: intro-logo 0.9s var(--ease-out) 0.1s forwards;
+        }
+        #intro.is-leaving { transform: translateY(-100%); }
+        #intro.is-leaving img { opacity: 0; transition: opacity 0.4s ease; }
+        @keyframes intro-logo { to { opacity: 1; transform: none; } }
+        @keyframes intro-failsafe { to { visibility: hidden; } }
+        html.no-intro #intro { display: none; }
+
+        /* ============================================================
+           HEADER — transparent over the hero, ivory once you scroll
+           ============================================================ */
+        #header {
+            height: var(--header-h);
+            color: #fff;
+            transition: height 0.5s var(--ease-out), background-color 0.5s ease, color 0.5s ease, box-shadow 0.5s ease, transform 0.5s var(--ease-out);
+        }
+        /* soft top shade keeps white header text readable over any photo */
+        #header::before {
+            content: "";
+            position: absolute;
+            inset: 0 0 -40px 0;
+            background: linear-gradient(180deg, rgba(8, 18, 24, 0.45), transparent);
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+            z-index: -1;
+        }
+        #header.is-scrolled {
+            height: var(--header-h-compact);
+            background: rgba(253, 252, 249, 0.94);
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+            color: #1e3a47;
+            box-shadow: 0 1px 0 rgba(30, 58, 71, 0.08);
+        }
+        #header.is-scrolled::before { opacity: 0; }
+        /* hide while scrolling down, come back on scroll up (more room for content) */
+        #header.is-hidden { transform: translateY(-100%); }
+
+        .header-link {
+            position: relative;
+            font-size: 0.78rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            padding: 0.6rem 0;
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+        /* thin underline that grows from the left on hover */
+        .header-link .u {
+            position: absolute;
+            left: 0; right: 0; bottom: 8px;
+            height: 1px;
+            background: currentColor;
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.5s var(--ease-out);
+        }
+        .header-link:hover .u, .header-link:focus-visible .u { transform: scaleX(1); transform-origin: left; }
+
+        /* two-line "menu" icon; lines slide on hover */
+        .menu-icon { width: 26px; height: 10px; position: relative; display: inline-block; }
+        .menu-icon i {
+            position: absolute; left: 0; height: 1px; background: currentColor;
+            transition: transform 0.5s var(--ease-out);
+        }
+        .menu-icon i:first-child { top: 0; width: 26px; }
+        .menu-icon i:last-child  { bottom: 0; width: 18px; }
+        .header-link:hover .menu-icon i:first-child { transform: translateX(4px) scaleX(0.85); }
+        .header-link:hover .menu-icon i:last-child  { transform: scaleX(1.45); transform-origin: left; }
+
+        .brand-mark { line-height: 1; text-align: center; }
+        .brand-mark small { display: block; font-size: 0.62rem; letter-spacing: 0.42em; margin-bottom: 0.35rem; opacity: 0.85; }
+        .brand-mark span { font-size: 1.75rem; letter-spacing: 0.04em; font-weight: 400; white-space: nowrap; }
+        #header.is-scrolled .brand-mark span { font-size: 1.5rem; }
+        @media (max-width: 420px) { .brand-mark span { font-size: 1.4rem; } }
+
+        :where(#header, #site-menu) :focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
+
+        /* ============================================================
+           FULL-SCREEN MENU — ivory, two columns, thin serif
+           ============================================================ */
+        #site-menu {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            background: #fdfbf7;
+            color: #1e3a47;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            visibility: hidden;
+            opacity: 0;
+            transition: opacity 0.6s var(--ease-out), visibility 0s linear 0.6s;
+        }
+        #site-menu.is-open {
+            visibility: visible;
+            opacity: 1;
+            transition: opacity 0.6s var(--ease-out), visibility 0s;
+        }
+        /* each menu line rises out of a mask, one after another */
+        .menu-line { overflow: hidden; display: block; }
+        .menu-line > * {
+            display: inline-block;
+            transform: translateY(105%);
+            transition: transform 0.9s var(--ease-out);
+            transition-delay: calc(var(--i, 0) * 55ms + 150ms);
+        }
+        #site-menu.is-open .menu-line > * { transform: none; }
+        .menu-divider {
+            transform: scaleY(0);
+            transform-origin: top;
+            transition: transform 1.2s var(--ease-inout) 0.2s;
+        }
+        #site-menu.is-open .menu-divider { transform: scaleY(1); }
+        .menu-fade { opacity: 0; transition: opacity 0.8s ease 0.6s; }
+        #site-menu.is-open .menu-fade { opacity: 1; }
+
+        .menu-link {
+            position: relative;
+            font-size: clamp(1.55rem, 2.6vw, 2.1rem);
+            line-height: 1.35;
+            font-weight: 300;
+            transition: color 0.4s ease, font-style 0s;
+        }
+        .menu-link::after {
+            content: "";
+            position: absolute;
+            left: 50%; bottom: 0.18em;
+            width: 5px; height: 5px;
+            margin-left: -2.5px;
+            border-radius: 50%;
+            background: #c9a875;
+            opacity: 0;
+            transform: translateY(6px);
+            transition: opacity 0.4s ease, transform 0.5s var(--ease-out);
+        }
+        .menu-link:hover, .menu-link:focus-visible { color: #6b7a62; font-style: italic; }
+        .menu-link:hover::after, .menu-link:focus-visible::after { opacity: 1; transform: translateY(14px); }
+
+        .lang-btn { letter-spacing: 0.18em; font-size: 0.75rem; padding: 0.5rem 0.35rem; min-height: 44px; opacity: 0.55; transition: opacity 0.3s ease; }
+        .lang-btn:hover, .lang-btn[aria-current="true"] { opacity: 1; }
+
+        html.menu-open, html.menu-open body { overflow: hidden; }
+
+        /* ============================================================
+           HERO — full-screen crossfading slideshow
+           ============================================================ */
+        .hero-screen { height: 100vh; height: 100svh; min-height: 620px; }
+
+        .hero-parallax { position: absolute; inset: -6% 0; will-change: transform; }
+
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 1.8s ease;
+        }
+        .hero-slide.is-active { opacity: 1; }
+        .hero-slide img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transform: scale(1.12);
+            /* when a slide leaves, hold its zoom until it has faded out, then reset invisibly */
+            transition: transform 0s linear 1.9s;
+        }
+        .hero-slide.is-active img {
+            transform: scale(1);
+            transition: transform 9s cubic-bezier(0.25, 0.1, 0.25, 1);
+        }
+
+        /* overlay: dark at the top (header) and bottom-left (text), photo stays luminous in the middle */
+        .hero-overlay {
+            background:
+                linear-gradient(180deg, rgba(8, 18, 24, 0.35) 0%, rgba(8, 18, 24, 0) 28%),
+                linear-gradient(0deg, rgba(8, 18, 24, 0.82) 0%, rgba(8, 18, 24, 0.35) 38%, rgba(8, 18, 24, 0) 62%),
+                radial-gradient(ellipse 80% 70% at 0% 100%, rgba(8, 18, 24, 0.45), transparent 70%);
+        }
+
+        /* hero text: hidden until the page is ready (after the intro curtain), then staggered in */
+        .hero-in { opacity: 0; transform: translateY(20px); transition: opacity 1.1s var(--ease-out), transform 1.1s var(--ease-out); transition-delay: var(--d, 0ms); }
+        html.is-ready .hero-in { opacity: 1; transform: none; }
+
+        .hero-title {
+            font-weight: 300;
+            letter-spacing: -0.01em;
+            line-height: 1.02;
+            text-shadow: 0 2px 30px rgba(0, 0, 0, 0.25);
+            text-wrap: balance;
+        }
+        .hero-eyebrow { display: inline-flex; align-items: center; gap: 0.9rem; }
+        .hero-eyebrow::before {
+            content: "";
+            width: 2.5rem; height: 1px;
+            background: #c9a875;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 1.2s var(--ease-out) 0.4s;
+        }
+        html.is-ready .hero-eyebrow::before { transform: scaleX(1); }
+
+        /* editorial text link with animated underline (email CTA) */
+        .text-cta { position: relative; padding: 0.35rem 0; min-height: 44px; display: inline-flex; align-items: center; gap: 0.6rem; }
+        .text-cta::after {
+            content: "";
+            position: absolute; left: 0; right: 0; bottom: 6px; height: 1px;
+            background: currentColor;
+            transform-origin: right;
+            transition: transform 0.6s var(--ease-out);
+        }
+        .text-cta:hover::after { transform: scaleX(0); }
+        .text-cta svg { transition: transform 0.5s var(--ease-out); }
+        .text-cta:hover svg { transform: translateX(4px); }
+        html[dir="rtl"] .text-cta:hover svg { transform: translateX(-4px) scaleX(-1); }
+        html[dir="rtl"] .text-cta svg { transform: scaleX(-1); }
+
+        .hero-btn { transition: transform 0.4s var(--ease-out), background-color 0.3s ease, box-shadow 0.4s var(--ease-out); touch-action: manipulation; }
+        .hero-btn:hover { transform: translateY(-2px); box-shadow: 0 16px 34px -14px rgba(0, 0, 0, 0.55); }
+        .hero-btn:active { transform: scale(0.98); }
+        .hero-btn:focus-visible, .text-cta:focus-visible { outline: 2px solid #c9a875; outline-offset: 4px; }
+
+        /* slideshow counter + progress line + pause */
+        .slide-progress { width: 72px; height: 1px; background: rgba(255, 255, 255, 0.3); overflow: hidden; }
+        .slide-progress i { display: block; height: 100%; background: #fff; transform: scaleX(0); transform-origin: left; }
+        .slide-progress i.run { animation: slide-progress var(--slide-time) linear forwards; }
+        .slides-paused .slide-progress i.run { animation-play-state: paused; }
+        @keyframes slide-progress { to { transform: scaleX(1); } }
+        .slide-ctrl { width: 44px; height: 44px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.35); display: inline-flex; align-items: center; justify-content: center; transition: border-color 0.3s ease, background-color 0.3s ease; }
+        .slide-ctrl:hover { border-color: #fff; background: rgba(255, 255, 255, 0.08); }
+        .slide-ctrl:focus-visible { outline: 2px solid #c9a875; outline-offset: 3px; }
+
+        /* scroll cue: thin line with a light travelling down it */
+        .scroll-line { width: 1px; height: 64px; background: rgba(255, 255, 255, 0.25); position: relative; overflow: hidden; }
+        .scroll-line::after {
+            content: ""; position: absolute; left: 0; top: 0; width: 1px; height: 24px; background: #fff;
+            animation: scroll-line 2.4s var(--ease-inout) 2.5s infinite;
+            transform: translateY(-24px);
+        }
+        @keyframes scroll-line { to { transform: translateY(64px); } }
+
+        /* ============================================================
+           INTERIOR SHOWCASE — centred carousel, neighbours peek in, drag / swipe
+           ============================================================ */
+        /* phones: photos first, caption below; desktop: caption column left, photos run to the right edge */
+        .sc-layout { display: flex; flex-direction: column; gap: 2rem; }
+        .sc-info { padding: 0 1.25rem; display: flex; flex-direction: column; }
+        @media (min-width: 640px) { .sc-info { padding: 0 2rem; } }
+        @media (min-width: 1024px) {
+            .sc-layout { display: grid; grid-template-columns: minmax(320px, 30%) 1fr; align-items: end; gap: 0; }
+            .sc-info { order: -1; padding: 0 3rem 0.5rem; }
+            .sc-viewport { overflow: hidden; padding: 1.5rem 0; }
+        }
+        .sc-viewport { position: relative; outline: none; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+        .sc-viewport:focus-visible { outline: 1px solid rgba(201, 168, 117, 0.7); outline-offset: 8px; }
+        .sc-track {
+            display: flex;
+            gap: 4vw;
+            width: max-content;
+            will-change: transform;
+            transition: transform 1s var(--ease-out);
+        }
+        .sc-track.is-dragging { transition: none; }
+        .sc-card {
+            position: relative;
+            flex: 0 0 auto;
+            width: min(78vw, 46svh);
+            aspect-ratio: 3 / 4;
+            margin: 0;
+            overflow: hidden;
+            cursor: pointer;
+            transform: scale(0.86);
+            transform-origin: left center;
+            opacity: 0.35;
+            transition: transform 1s var(--ease-out), opacity 1s var(--ease-out);
+        }
+        @media (min-width: 640px) { .sc-card { width: min(48vw, 54vh); } .sc-track { gap: 2.5vw; } }
+        @media (min-width: 1024px) { .sc-card { width: min(32vw, 54vh); } .sc-track { gap: 2vw; } }
+        html[dir="rtl"] .sc-card { transform-origin: left center; }
+        .sc-card.is-active { transform: none; opacity: 1; }
+        .sc-card.is-near { opacity: 0.55; }
+        /* image is wider than its card and slides inside it -> depth/parallax while the track moves */
+        .sc-img { position: absolute; inset: 0 -12%; }
+        .sc-img img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            pointer-events: none;
+            transform: translateX(var(--px, 0%)) scale(1.04);
+            transition: transform 1.1s var(--ease-out);
+        }
+        .sc-track.is-dragging .sc-img img { transition: none; }
+        /* fine hairline frame on the active photo */
+        .sc-card::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08); pointer-events: none; }
+
+        /* caption: old text slides up and out, new text rises in */
+        .sc-title, .sc-desc { overflow: hidden; }
+        .sc-title span, .sc-desc span { display: inline-block; transition: transform 0.7s var(--ease-out), opacity 0.7s ease; }
+        .sc-swap-out span { transform: translateY(-105%); opacity: 0; transition-duration: 0.3s; }
+        .sc-swap-in span  { transform: translateY(105%); opacity: 0; transition: none; }
+
+        .sc-btn {
+            width: 52px; height: 52px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            display: inline-flex; align-items: center; justify-content: center;
+            transition: background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease, transform 0.4s var(--ease-out);
+        }
+        .sc-btn:hover { background: #fff; color: #0f1f27; border-color: #fff; }
+        .sc-btn:active { transform: scale(0.94); }
+        .sc-btn:focus-visible { outline: 2px solid #c9a875; outline-offset: 3px; }
+        .sc-progress { width: 96px; height: 1px; background: rgba(255, 255, 255, 0.2); overflow: hidden; }
+        .sc-progress i { display: block; height: 100%; background: #c9a875; transform-origin: left; transform: scaleX(0.11); transition: transform 0.9s var(--ease-out); }
+
+        /* custom circular "drag" cursor (fine pointers only) */
+        .sc-cursor {
+            position: absolute; left: 0; top: 0;
+            width: 84px; height: 84px; margin: -42px 0 0 -42px;
+            border-radius: 999px;
+            background: rgba(253, 251, 247, 0.92);
+            color: #1e3a47;
+            display: flex; align-items: center; justify-content: center;
+            pointer-events: none;
+            opacity: 0;
+            transform: translate3d(var(--cx, 0), var(--cy, 0), 0) scale(0.4);
+            transition: opacity 0.35s ease, transform 0.35s var(--ease-out);
+            z-index: 5;
+        }
+        .sc-cursor svg { width: 26px; height: 26px; }
+        .sc-cursor.is-on { opacity: 1; transform: translate3d(var(--cx, 0), var(--cy, 0), 0) scale(1); }
+        .sc-cursor.is-down { transform: translate3d(var(--cx, 0), var(--cy, 0), 0) scale(0.82); }
+        @media (hover: hover) and (pointer: fine) { .sc-viewport.has-cursor, .sc-viewport.has-cursor .sc-card { cursor: none; } }
+
+        /* ============================================================
+           ABOUT — statement that fills in word by word while scrolling
+           ============================================================ */
+        .statement .fw { opacity: 0.18; transition: opacity 0.4s ease; }
+        .statement .fw.on { opacity: 1; }
+        .amenity {
+            display: flex; flex-direction: column; align-items: center; gap: 0.9rem;
+            text-align: center;
+            padding: 2rem 0.75rem;
+            color: #1e3a47;
+            font-size: 0.8rem;
+            letter-spacing: 0.04em;
+            line-height: 1.35;
+        }
+        .amenity svg { width: 34px; height: 34px; stroke-width: 1; color: #6b7a62; transition: transform 0.6s var(--ease-out); }
+        .amenity:hover svg { transform: translateY(-4px); }
+
+        /* ============================================================
+           AREA — tall photo cards, text slides up on hover
+           ============================================================ */
+        .area-card { position: relative; overflow: hidden; aspect-ratio: 4 / 5; isolation: isolate; }
+        @media (max-width: 767px) { .area-card { aspect-ratio: 4 / 3.4; } }
+        .area-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); transition: transform 1.4s var(--ease-out); z-index: -1; }
+        .area-card::before { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(8, 18, 24, 0.85) 0%, rgba(8, 18, 24, 0.15) 55%, transparent 100%); z-index: -1; }
+        .area-card:hover .area-img { transform: scale(1.12); }
+        .area-body { position: absolute; left: 0; right: 0; bottom: 0; padding: 1.75rem; }
+        .area-num { display: block; font-size: 0.7rem; letter-spacing: 0.3em; color: #c9a875; margin-bottom: 0.6rem; }
+        .area-text { color: rgba(255, 255, 255, 0.78); font-size: 0.9rem; line-height: 1.55; margin-top: 0.6rem; max-width: 28ch; }
+        @media (hover: hover) and (min-width: 768px) {
+            .area-body { transform: translateY(3.2rem); transition: transform 0.8s var(--ease-out); }
+            .area-text { opacity: 0; transition: opacity 0.6s ease; }
+            .area-card:hover .area-body, .area-card:focus-within .area-body { transform: none; }
+            .area-card:hover .area-text, .area-card:focus-within .area-text { opacity: 1; transition-delay: 0.1s; }
+        }
+        .see-list li { display: flex; gap: 1.25rem; align-items: baseline; padding: 1.1rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.12); transition: padding 0.5s var(--ease-out), color 0.4s ease; }
+        .see-list li span:first-child { font-size: 0.7rem; letter-spacing: 0.2em; color: #c9a875; min-width: 1.6rem; }
+        .see-list li:hover { color: #fff; padding-left: 0.5rem; }
+        html[dir="rtl"] .see-list li:hover { padding-left: 0; padding-right: 0.5rem; }
+
+        /* ============================================================
+           CURTAIN REVEAL — a panel the colour of the section lifts off each photo,
+           the photo settles from a slight zoom (transform only)
+           ============================================================ */
+        .tile, .ap-frame { position: relative; overflow: hidden; margin: 0; }
+        .tile img, .ap-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+        .tile img { transform: scale(1.22); transition: transform 1.8s var(--ease-out); }
+        .tile::after, .ap-frame::after {
+            content: ""; position: absolute; inset: -1px;              /* -1px: no hairline of photo around the curtain */
+            background: var(--curtain, #fdfcf9);
+            transform-origin: top;
+            transition: transform 1.25s var(--ease-inout);
+            transition-delay: var(--rd, 0ms);
+            pointer-events: none;
+        }
+        .tile.visible img { transform: scale(1); }
+        .tile.visible::after, .ap.visible .ap-frame::after { transform: scaleY(0); }
+
+        /* ABOUT collage: asymmetric 12-column composition on desktop, two columns on phones */
+        .collage { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        .t1 { grid-column: 1 / 3; aspect-ratio: 4 / 5; }
+        .t2 { aspect-ratio: 3 / 4; }
+        .t3 { aspect-ratio: 3 / 4; margin-top: 3rem; }
+        .t4 { grid-column: 1 / 3; aspect-ratio: 4 / 3; }
+        .t5 { display: none; }
+        @media (min-width: 768px) {
+            .collage { grid-template-columns: repeat(12, 1fr); grid-auto-rows: 44px; gap: 20px; }
+            .collage .tile { aspect-ratio: auto; margin: 0; display: block; }
+            .t1 { grid-column: 1 / 6;  grid-row: 1 / 11; }
+            .t2 { grid-column: 7 / 10; grid-row: 3 / 12; --rd: 120ms; }
+            .t3 { grid-column: 10 / 13; grid-row: 7 / 16; --rd: 240ms; }
+            .t4 { grid-column: 2 / 7;  grid-row: 13 / 19; --rd: 80ms; }
+            .t5 { grid-column: 7 / 10; grid-row: 14 / 22; --rd: 200ms; }
+        }
+
+        /* ============================================================
+           SURROUNDINGS — horizontal journey (pinned on desktop, swipe on phones)
+           ============================================================ */
+        #area { --curtain: #1e3a47; }
+        .area-track {
+            display: flex; align-items: flex-start; gap: 16px;
+            overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+            padding: 0 20px 8px;
+        }
+        .area-track::-webkit-scrollbar { display: none; }
+        .ap { flex: 0 0 auto; width: 72vw; scroll-snap-align: start; scroll-margin-left: 20px; }
+        .ap-frame { aspect-ratio: 3 / 4; }
+        .ap-wide .ap-frame { aspect-ratio: 4 / 3; }
+        .ap-wide { width: 86vw; }
+        .ap-text { color: rgba(255, 255, 255, 0.7); font-size: 0.95rem; line-height: 1.6; margin-top: 0.6rem; max-width: 32ch; }
+        /* photo is a bit wider than its frame and slides inside it while the strip moves */
+        .ap-frame img { width: 118%; max-width: none; margin-left: -9%; transform: translate3d(var(--sx, 0px), 0, 0); }
+        @media (min-width: 1024px) {
+            .area-sticky { position: relative; }
+            .area-track { overflow: visible; scroll-snap-type: none; align-items: center; gap: 5vw; padding: 0 10vw 0 6vw; width: max-content; will-change: transform; }
+            .area-intro { flex: 0 0 auto; width: min(36vw, 560px); flex-direction: column; justify-content: center; }
+            .ap, .ap-wide { width: auto; }
+            .ap-tall .ap-frame  { height: 60vh; aspect-ratio: 2 / 3; }
+            .ap-wide .ap-frame  { height: 44vh; aspect-ratio: 3 / 2; }
+            .ap-mid .ap-frame   { height: 50vh; aspect-ratio: 2 / 3; }
+            .ap-small .ap-frame { height: 32vh; aspect-ratio: 3 / 4; }
+            .ap-up   { align-self: flex-start; margin-top: 14vh; }
+            .ap-down { align-self: flex-end; margin-bottom: 14vh; }
+            .area-progress { position: absolute; left: 6vw; bottom: 7vh; width: 180px; height: 1px; background: rgba(255, 255, 255, 0.2); overflow: hidden; }
+            .area-progress i { display: block; height: 100%; background: #c9a875; transform-origin: left; transform: scaleX(0); }
+        }
+        /* the pin itself only when motion is welcome; JS sets the pin height */
+        @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+            .area-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; align-items: center; }
+        }
+        @media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+            .area-track { overflow-x: auto; width: auto; padding-top: 6rem; padding-bottom: 2rem; }
+        }
+        .see-list li { justify-content: flex-start; }
+
+        /* ============================================================
+           GALLERY FILM STRIPS
+           ============================================================ */
+        .strip { overflow: hidden; touch-action: pan-y; }
+        .strip.is-static { overflow-x: auto; scrollbar-width: none; }
+        .strip-track { display: flex; gap: 12px; width: max-content; will-change: transform; }
+        @media (min-width: 768px) { .strip-track { gap: 16px; } }
+        .strip-item {
+            position: relative; flex: 0 0 auto;
+            height: clamp(190px, 24vw, 340px);
+            aspect-ratio: 3 / 4;
+            overflow: hidden; border-radius: 2px;
+            background: #e8e5df;
+            cursor: zoom-in;
+        }
+        .strip-item.is-land { aspect-ratio: 4 / 3; }
+        .strip-item.is-tall { aspect-ratio: 9 / 16; }
+        .strip-item img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; transition: transform 1.2s var(--ease-out), opacity 0.6s ease, filter 0.6s ease; }
+        /* hovering a strip quiets the others and brings one photo forward */
+        @media (hover: hover) {
+            .strip:hover .strip-item img { opacity: 0.45; filter: saturate(0.5); }
+            .strip:hover .strip-item:hover img { opacity: 1; filter: none; transform: scale(1.07); }
+        }
+        .strip-item:focus-visible { outline: 2px solid #c9a875; outline-offset: -2px; }
+        .strip-item:focus-visible img { transform: scale(1.07); }
+        .gal-toggle { width: 48px; height: 48px; border-radius: 999px; border: 1px solid rgba(30, 58, 71, 0.3); color: #1e3a47; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; transition: background-color 0.3s ease, color 0.3s ease; }
+        .gal-toggle:hover { background: #1e3a47; color: #fff; }
+        .gal-toggle:focus-visible { outline: 2px solid #c9a875; outline-offset: 3px; }
+
+        /* ============================================================
+           GALLERY + LIGHTBOX
+           ============================================================ */
+        .g-item { position: relative; display: block; overflow: hidden; aspect-ratio: 3 / 4; background: #e8e5df; cursor: zoom-in; }
+        .g-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out), opacity 0.4s ease; }
+        .g-item:hover img { transform: scale(1.07); }
+        .g-item:focus-visible { outline: 2px solid #c9a875; outline-offset: 3px; }
+        .lb-btn { width: 52px; height: 52px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.3); color: #fff; display: inline-flex; align-items: center; justify-content: center; transition: background-color 0.3s ease, color 0.3s ease; }
+        .lb-btn:hover { background: #fff; color: #0b161c; }
+        .lb-img { transition: opacity 0.35s ease, transform 0.5s var(--ease-out); touch-action: pan-y; }
+        .lb-img.is-swapping { opacity: 0; transform: scale(0.97); }
+
+        /* ============================================================
+           FAQ — hairline accordion
+           ============================================================ */
+        .faq-item { border-bottom: 1px solid rgba(30, 58, 71, 0.15); }
+        .faq-q { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding: 1.6rem 0; text-align: start; font-family: 'Cormorant Garamond', serif; font-size: clamp(1.3rem, 2.4vw, 1.7rem); color: #1e3a47; transition: color 0.3s ease; }
+        .faq-q:hover { color: #6b7a62; }
+        .faq-q:focus-visible { outline: 2px solid #c9a875; outline-offset: 4px; }
+        .faq-icon { width: 22px; height: 22px; flex-shrink: 0; transition: transform 0.6s var(--ease-out); }
+        .faq-q[aria-expanded="true"] .faq-icon { transform: rotate(45deg); }
+
+        /* ============================================================
+           REDUCED MOTION — content visible at once, nothing moves
+           ============================================================ */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                animation-delay: 0ms !important;
+                transition-duration: 0.01ms !important;
+                transition-delay: 0ms !important;
+                scroll-behavior: auto !important;
+            }
+            #intro { display: none; }
+            .fade-in-up, .hero-in, .reveal-zoom, .split-word > span, .menu-line > * { opacity: 1 !important; transform: none !important; }
+            .hero-slide img { transform: none !important; }
+            .statement .fw { opacity: 1 !important; }
+            .tile::after, .ap-frame::after { display: none; }
+            .tile img { transform: none !important; }
+            .sc-cursor { display: none; }
+            .btn-whatsapp-pulse::after, .scroll-line::after { display: none; }
         }
 
         /* RTL specific tweaks for Arabic */
@@ -136,363 +731,414 @@
         }
 </style>
 </head>
-<body class="font-sans antialiased">
-<!-- Header -->
-<header class="fixed w-full top-0 z-50 bg-warm-white/90 backdrop-blur-md border-b border-stone-light transition-all duration-300" id="header">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-24 sm:h-28 lg:h-32 flex items-center justify-between gap-4">
-<!-- Logo -->
-<a class="flex items-center gap-2 sm:gap-4 group min-w-0" href="#"><img alt="B&amp;B Casa Angelica logo" class="brand-logo-img transition-transform duration-300 group-hover:scale-105" decoding="async" loading="eager" src="logo.png"/><div class="brand-wordmark flex flex-col min-w-0"><span class="brand-wordmark-main font-serif text-lg sm:text-2xl lg:text-3xl text-lake-blue font-semibold tracking-wide whitespace-nowrap">B&amp;B Casa Angelica</span><span class="brand-wordmark-sub text-[9px] sm:text-[11px] uppercase tracking-[0.22em] text-olive-green whitespace-nowrap" data-i18n="brand_subtitle">Lake Como · Valbrona</span></div></a>
-<!-- Language Selector -->
-<div class="relative group">
-<button class="flex items-center space-x-1 text-sm font-medium text-gray-700 hover:text-lake-blue px-3 py-2 rounded-full border border-stone-light bg-white shadow-sm transition">
-<svg class="w-4 h-4 mr-1 rtl-flip" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
-<span id="current-lang-label">EN</span>
-<svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<body class="font-sans antialiased" id="top">
+<!-- Intro curtain: ivory screen with the logo, lifts once per visit (skipped on repeat visits / reduced motion) -->
+<div aria-hidden="true" id="intro"><img alt="" decoding="async" src="logo.png"/></div>
+<!-- Header: transparent over the hero (Menu · wordmark · Language + Book), ivory and compact after scrolling -->
+<header class="fixed w-full top-0 z-50" id="header">
+<div class="relative h-full max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 grid grid-cols-[1fr_auto_1fr] items-center gap-4">
+<!-- Menu button (opens the full-screen menu) -->
+<div class="flex items-center">
+<button aria-controls="site-menu" aria-expanded="false" class="header-link" id="menu-open" type="button">
+<span aria-hidden="true" class="menu-icon"><i></i><i></i></span>
+<span class="hidden sm:inline" data-i18n="nav_menu">Menu</span><span class="u hidden sm:block"></span>
+<span class="sr-only sm:hidden" data-i18n="nav_menu">Menu</span>
 </button>
-<!-- Dropdown -->
-<div class="absolute right-0 mt-2 w-32 bg-white border border-stone-light rounded-xl shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 overflow-hidden">
-<ul class="py-1 text-sm text-gray-700">
-<li><button class="block w-full text-left px-4 py-2 hover:bg-stone-light transition" onclick="setLanguage('it')">🇮🇹 IT - Italiano</button></li>
-<li><button class="block w-full text-left px-4 py-2 hover:bg-stone-light transition" onclick="setLanguage('en')">🇬🇧 EN - English</button></li>
-<li><button class="block w-full text-left px-4 py-2 hover:bg-stone-light transition" onclick="setLanguage('de')">🇩🇪 DE - Deutsch</button></li>
-<li><button class="block w-full text-left px-4 py-2 hover:bg-stone-light transition" onclick="setLanguage('fr')">🇫🇷 FR - Français</button></li>
-<li><button class="block w-full text-left px-4 py-2 hover:bg-stone-light transition text-right" dir="rtl" onclick="setLanguage('ar')">🇦🇪 AR - العربية</button></li>
+</div>
+<!-- Wordmark (the logo image has an ivory background, so a typographic mark is used over the photo) -->
+<a aria-label="B&amp;B Casa Angelica" class="brand-mark font-display" href="#top"><small>B&amp;B</small><span>Casa Angelica</span></a>
+<!-- Language selector + Book -->
+<div class="flex items-center justify-end gap-3 sm:gap-6">
+<div class="relative group">
+<button aria-haspopup="true" class="header-link" type="button">
+<svg aria-hidden="true" class="w-4 h-4 rtl-flip" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>
+<span id="current-lang-label">EN</span>
+</button>
+<!-- Dropdown: now also opens on keyboard focus / tap (focus-within), not only on mouse hover -->
+<div class="absolute right-0 rtl:right-auto rtl:left-0 mt-1 w-40 bg-white text-gray-700 border border-stone-light rounded-xl shadow-lg opacity-0 invisible translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 transition-all duration-300 overflow-hidden">
+<ul class="py-1 text-sm">
+<li><button class="block w-full text-left px-4 py-2.5 hover:bg-stone-light transition" onclick="setLanguage('it')" type="button">IT · Italiano</button></li>
+<li><button class="block w-full text-left px-4 py-2.5 hover:bg-stone-light transition" onclick="setLanguage('en')" type="button">EN · English</button></li>
+<li><button class="block w-full text-left px-4 py-2.5 hover:bg-stone-light transition" onclick="setLanguage('de')" type="button">DE · Deutsch</button></li>
+<li><button class="block w-full text-left px-4 py-2.5 hover:bg-stone-light transition" onclick="setLanguage('fr')" type="button">FR · Français</button></li>
+<li><button class="block w-full text-left px-4 py-2.5 hover:bg-stone-light transition text-right" dir="rtl" onclick="setLanguage('ar')" type="button">AR · العربية</button></li>
 </ul>
 </div>
 </div>
+<a class="header-link hidden sm:inline-flex" href="https://wa.me/393806388652" rel="noopener noreferrer" target="_blank"><span data-i18n="nav_book">Book</span><span class="u"></span></a>
+</div>
 </div>
 </header>
-<!-- Hero Section -->
-<section class="relative h-[90vh] min-h-[600px] flex items-center justify-center overflow-hidden mt-24 sm:mt-28 md:mt-0">
-<!-- Background Image (Replace with actual Lake Como / Bellagio view) -->
-<div class="absolute inset-0 z-0">
-<img alt="Lake Como View" class="w-full h-full object-cover object-center transform scale-105" id="hero-bg" src="como1.jpg"/>
-<div class="absolute inset-0 bg-gradient-to-b from-lake-blue/60 via-lake-blue/40 to-black/70"></div>
+<!-- Full-screen menu (inspired by luxury-hotel navigation: ivory, two columns, thin serif) -->
+<div aria-label="Menu" aria-modal="true" class="font-display" id="site-menu" role="dialog">
+<div class="h-[88px] shrink-0 px-4 sm:px-8 lg:px-12 grid grid-cols-[1fr_auto_1fr] items-center gap-4 font-sans">
+<div><button class="header-link" id="menu-close" type="button">
+<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-width="1.5"></path></svg>
+<span data-i18n="nav_close">Close</span><span class="u"></span></button></div>
+<a class="brand-mark font-display menu-fade hidden sm:block" href="#top" onclick="closeMenu(false)"><small>B&amp;B</small><span>Casa Angelica</span></a>
+<!-- quick language switch inside the menu -->
+<div class="flex justify-end gap-1 sm:gap-2 menu-fade" id="menu-langs">
+<button class="lang-btn" data-lang="it" onclick="setLanguage('it')" type="button">IT</button>
+<button class="lang-btn" data-lang="en" onclick="setLanguage('en')" type="button">EN</button>
+<button class="lang-btn" data-lang="de" onclick="setLanguage('de')" type="button">DE</button>
+<button class="lang-btn" data-lang="fr" onclick="setLanguage('fr')" type="button">FR</button>
+<button class="lang-btn" data-lang="ar" onclick="setLanguage('ar')" type="button">AR</button>
 </div>
-<div class="relative z-10 text-center px-4 max-w-4xl mx-auto flex flex-col items-center mt-10 md:mt-20">
-<span class="text-gold-accent text-sm md:text-md uppercase tracking-[0.3em] font-semibold mb-4 block fade-in-up" data-i18n="hero_eyebrow">Welcome to Valbrona</span>
-<h1 class="text-4xl md:text-6xl lg:text-7xl font-serif text-white font-bold leading-tight mb-6 fade-in-up" data-i18n="hero_title" style="transition-delay: 100ms;">
-                Your peaceful stay near Bellagio &amp; Lake Como
-            </h1>
-<p class="text-lg md:text-xl text-gray-200 mb-10 max-w-2xl font-light fade-in-up" data-i18n="hero_subtitle" style="transition-delay: 200ms;">
+</div>
+<nav class="flex-1 grid md:grid-cols-[1fr_1px_1fr] gap-10 md:gap-0 items-start content-center text-center px-6 py-10 md:py-6">
+<!-- Column 1: the house -->
+<div class="md:px-10">
+<p class="menu-line text-4xl md:text-5xl mb-6 leading-tight" style="--i:0"><span><em>Casa</em> Angelica</span></p>
+<ul class="space-y-1">
+<li class="menu-line" style="--i:1"><a class="menu-link" data-i18n="nav_apartment" href="#after-hero">The apartment</a></li>
+<li class="menu-line" style="--i:2"><a class="menu-link" data-i18n="nav_about" href="#about">About</a></li>
+<li class="menu-line" style="--i:3"><a class="menu-link" data-i18n="nav_gallery" href="#gallery">Gallery</a></li>
+<li class="menu-line" style="--i:4"><a class="menu-link" data-i18n="nav_faq" href="#faq">FAQ</a></li>
+</ul>
+</div>
+<span aria-hidden="true" class="menu-divider hidden md:block w-px self-stretch bg-lake-blue/20"></span>
+<!-- Column 2: the lake -->
+<div class="md:px-10">
+<p class="menu-line text-4xl md:text-5xl mb-6 leading-tight" style="--i:1"><em data-i18n="nav_col_lake">Lake Como</em></p>
+<ul class="space-y-1">
+<li class="menu-line" style="--i:2"><a class="menu-link" data-i18n="nav_area" href="#area">Surroundings</a></li>
+<li class="menu-line" style="--i:3"><a class="menu-link" data-i18n="nav_location" href="#location">Location</a></li>
+<li class="menu-line" style="--i:4"><a class="menu-link" data-i18n="nav_contact" href="#contact">Contact</a></li>
+</ul>
+</div>
+</nav>
+<!-- Contact strip -->
+<div class="menu-fade shrink-0 border-t border-lake-blue/10 px-6 py-6 font-sans text-sm text-lake-blue/80 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-x-10 gap-y-2 text-center">
+<a class="hover:text-olive-green transition" href="https://wa.me/393806388652" rel="noopener noreferrer" target="_blank">WhatsApp · +39 380 638 8652</a>
+<a class="hover:text-olive-green transition" href="mailto:contact@casaangelica.it">contact@casaangelica.it</a>
+<span>Via Maiago n.9, 22039 Valbrona (CO)</span>
+</div>
+</div>
+<!-- Hero Section: full-screen slideshow of Lake Como (Unsplash, free licence), text bottom-left -->
+<section class="hero-screen relative overflow-hidden bg-lake-blue text-white" id="hero">
+<div aria-hidden="true" class="absolute inset-0 z-0">
+<div class="hero-parallax" id="hero-parallax">
+<!-- Slide 1 loads immediately (high priority, responsive sizes); slides 2-4 load after the page is ready -->
+<div class="hero-slide is-active"><img alt="" decoding="async" fetchpriority="high" sizes="100vw" src="https://images.unsplash.com/photo-1582150050076-52baeeba4a74?auto=format&amp;fit=crop&amp;q=75&amp;w=1920" srcset="https://images.unsplash.com/photo-1582150050076-52baeeba4a74?auto=format&amp;fit=crop&amp;q=75&amp;w=828 828w, https://images.unsplash.com/photo-1582150050076-52baeeba4a74?auto=format&amp;fit=crop&amp;q=75&amp;w=1280 1280w, https://images.unsplash.com/photo-1582150050076-52baeeba4a74?auto=format&amp;fit=crop&amp;q=75&amp;w=1920 1920w, https://images.unsplash.com/photo-1582150050076-52baeeba4a74?auto=format&amp;fit=crop&amp;q=72&amp;w=2560 2560w"/></div>
+<div class="hero-slide"><img alt="" data-srcset="https://images.unsplash.com/photo-1775512732097-bc9a49bdc939?auto=format&amp;fit=crop&amp;q=75&amp;w=828 828w, https://images.unsplash.com/photo-1775512732097-bc9a49bdc939?auto=format&amp;fit=crop&amp;q=75&amp;w=1280 1280w, https://images.unsplash.com/photo-1775512732097-bc9a49bdc939?auto=format&amp;fit=crop&amp;q=75&amp;w=1920 1920w, https://images.unsplash.com/photo-1775512732097-bc9a49bdc939?auto=format&amp;fit=crop&amp;q=72&amp;w=2560 2560w" decoding="async" sizes="100vw"/></div>
+<div class="hero-slide"><img alt="" data-srcset="https://images.unsplash.com/photo-1654011905292-c342dd9fc433?auto=format&amp;fit=crop&amp;q=75&amp;w=828 828w, https://images.unsplash.com/photo-1654011905292-c342dd9fc433?auto=format&amp;fit=crop&amp;q=75&amp;w=1280 1280w, https://images.unsplash.com/photo-1654011905292-c342dd9fc433?auto=format&amp;fit=crop&amp;q=75&amp;w=1920 1920w, https://images.unsplash.com/photo-1654011905292-c342dd9fc433?auto=format&amp;fit=crop&amp;q=72&amp;w=2560 2560w" decoding="async" sizes="100vw"/></div>
+<div class="hero-slide"><img alt="" data-srcset="https://images.unsplash.com/photo-1683623210055-b76c134c21bd?auto=format&amp;fit=crop&amp;q=75&amp;w=828 828w, https://images.unsplash.com/photo-1683623210055-b76c134c21bd?auto=format&amp;fit=crop&amp;q=75&amp;w=1280 1280w, https://images.unsplash.com/photo-1683623210055-b76c134c21bd?auto=format&amp;fit=crop&amp;q=75&amp;w=1920 1920w, https://images.unsplash.com/photo-1683623210055-b76c134c21bd?auto=format&amp;fit=crop&amp;q=72&amp;w=2560 2560w" decoding="async" sizes="100vw"/></div>
+</div>
+<div class="hero-overlay absolute inset-0"></div>
+</div>
+<!-- Hero content: bottom-left, editorial -->
+<div class="relative z-10 h-full max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-12 flex flex-col justify-end pb-32 sm:pb-20 lg:pb-24">
+<div class="max-w-3xl">
+<span class="hero-eyebrow hero-in text-[0.72rem] sm:text-xs uppercase tracking-[0.32em] text-white/85 mb-6" data-i18n="hero_eyebrow" style="--d: 100ms;">Welcome to Valbrona</span>
+<h1 class="hero-title font-display text-[2.9rem] sm:text-6xl lg:text-[5.6rem] mb-6 sm:mb-8" data-split="" data-i18n="hero_title" id="hero-title">Your peaceful stay near Bellagio &amp; Lake Como</h1>
+<p class="hero-in text-base sm:text-lg text-white/85 font-light leading-relaxed max-w-xl mb-8 sm:mb-10" data-i18n="hero_subtitle" style="--d: 700ms;">
                 Relax in Valbrona, a quiet Italian village surrounded by mountains, nature and the magic of Lake Como — just a short trip from Bellagio.
             </p>
-<!-- CTAs -->
-<div class="flex flex-col sm:flex-row w-full sm:w-auto items-center space-y-4 sm:space-y-0 sm:space-x-4 fade-in-up" style="transition-delay: 300ms;">
-<!-- Main WhatsApp CTA -->
-<a class="btn-whatsapp-pulse w-full sm:w-auto flex items-center justify-center px-8 py-4 bg-[#25D366] text-white rounded-full font-semibold text-lg shadow-lg hover:bg-[#20bd5a] transition-all transform hover:-translate-y-1" href="https://wa.me/+393806388652" rel="noopener noreferrer" target="_blank">
-<svg class="w-6 h-6 mr-2" fill="currentColor" viewbox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg>
+<!-- CTAs: WhatsApp stays the primary action; email becomes a quieter editorial link -->
+<div class="hero-in flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-8" style="--d: 850ms;">
+<a class="hero-btn btn-whatsapp-pulse inline-flex items-center justify-center px-7 py-3.5 bg-[#25D366] text-white rounded-full font-medium text-base shadow-lg hover:bg-[#20bd5a]" href="https://wa.me/393806388652" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" class="w-5 h-5 mr-2" fill="currentColor" viewbox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg>
 <span data-i18n="hero_btn_whatsapp">Book directly on WhatsApp</span>
 </a>
-<!-- Email CTA -->
-<a class="w-full sm:w-auto flex items-center justify-center px-8 py-4 bg-white/10 backdrop-blur-sm text-white border border-white/30 rounded-full font-semibold text-lg hover:bg-white hover:text-lake-blue transition-all transform hover:-translate-y-1" data-i18n="hero_btn_email" href="mailto:[ADD REAL EMAIL]?subject=Booking Inquiry B&amp;B Casa Angelica">
-<svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<a class="text-cta text-white text-sm tracking-wide" href="mailto:contact@casaangelica.it?subject=Booking%20Inquiry%20B%26B%20Casa%20Angelica">
 <span data-i18n="hero_btn_email">Send an email</span>
+<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>
 </a>
 </div>
-<p class="mt-6 text-sm text-gray-300 font-medium fade-in-up" data-i18n="hero_benefits" style="transition-delay: 400ms;">
+<p class="hero-in mt-8 text-xs sm:text-sm text-white/70 tracking-wide" data-i18n="hero_benefits" style="--d: 1000ms;">
                 Best price by direct booking • Fast reply • Ideal for couples &amp; families
             </p>
 </div>
-</section>
-<!-- Apartment Slider Section -->
-<section class="py-16 bg-white overflow-hidden">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="text-center mb-8 fade-in-up">
-<h2 class="text-3xl md:text-4xl font-serif text-lake-blue font-bold mb-3" data-i18n="slider_title">Inside Casa Angelica</h2>
-<p class="text-gray-600 max-w-2xl mx-auto" data-i18n="slider_subtitle">Swipe to explore your home away from home.</p>
 </div>
-<!-- Slider Container -->
-<div class="relative w-full group">
-<div class="flex overflow-x-auto snap-x-mandatory gap-6 pb-8 scroll-smooth hide-scrollbar" id="apartment-slider">
-<!-- Slide 1: Living/Dining -->
-<div class="snap-center shrink-0 w-[85vw] sm:w-[60vw] md:w-[45vw] lg:w-[calc(25%-1.125rem)] relative rounded-2xl overflow-hidden shadow-premium group/slide">
-<img alt="Living Area with Sofa Bed" class="w-full h-[60vh] sm:h-[450px] object-cover transition-transform duration-700 group-hover/slide:scale-105" decoding="async" loading="lazy" src="12.jpeg"/>
-<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-6">
-<h3 class="text-white text-xl font-serif font-semibold" data-i18n="slide_1">Living Area</h3>
-<p class="text-gray-200 text-sm mt-1" data-i18n="slide_1_desc">Perfect after a day at Lake Como</p>
-</div>
-</div>
-<!-- Slide 2: Bedroom -->
-<div class="snap-center shrink-0 w-[85vw] sm:w-[60vw] md:w-[45vw] lg:w-[calc(25%-1.125rem)] relative rounded-2xl overflow-hidden shadow-premium group/slide">
-<img alt="Cozy bedroom" class="w-full h-[60vh] sm:h-[450px] object-cover transition-transform duration-700 group-hover/slide:scale-105" decoding="async" loading="lazy" src="4.jpeg"/>
-<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-6">
-<h3 class="text-white text-xl font-serif font-semibold" data-i18n="slide_2">Cozy Bedroom</h3>
-<p class="text-gray-200 text-sm mt-1" data-i18n="slide_2_desc">Italian comfort and peaceful nights</p>
-</div>
-</div>
-<!-- Slide 3: Kitchen -->
-<div class="snap-center shrink-0 w-[85vw] sm:w-[60vw] md:w-[45vw] lg:w-[calc(25%-1.125rem)] relative rounded-2xl overflow-hidden shadow-premium group/slide">
-<img alt="Fully equipped kitchen" class="w-full h-[60vh] sm:h-[450px] object-cover transition-transform duration-700 group-hover/slide:scale-105" decoding="async" loading="lazy" src="9.jpeg"/>
-<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-6">
-<h3 class="text-white text-xl font-serif font-semibold" data-i18n="slide_3">Modern Kitchen</h3>
-<p class="text-gray-200 text-sm mt-1" data-i18n="slide_3_desc">Prepare local Italian ingredients</p>
-</div>
-</div>
-<!-- Slide 4: Bathroom -->
-<div class="snap-center shrink-0 w-[85vw] sm:w-[60vw] md:w-[45vw] lg:w-[calc(25%-1.125rem)] relative rounded-2xl overflow-hidden shadow-premium group/slide">
-<img alt="Modern Bathroom" class="w-full h-[60vh] sm:h-[450px] object-cover transition-transform duration-700 group-hover/slide:scale-105" decoding="async" loading="lazy" src="7.jpeg"/>
-<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-6">
-<h3 class="text-white text-xl font-serif font-semibold" data-i18n="slide_4">Modern Bathroom</h3>
-<p class="text-gray-200 text-sm mt-1" data-i18n="slide_4_desc">Clean and fully equipped</p>
-</div>
-</div>
-</div>
-<!-- Scroll indicators -->
-<div class="flex justify-center mt-2 space-x-2 pb-4 lg:hidden" id="slider-dots">
-<div class="w-2 h-2 rounded-full bg-lake-blue transition-all duration-300"></div>
-<div class="w-2 h-2 rounded-full bg-gray-300 transition-all duration-300"></div>
-<div class="w-2 h-2 rounded-full bg-gray-300 transition-all duration-300"></div>
-<div class="w-2 h-2 rounded-full bg-gray-300 transition-all duration-300"></div>
-</div>
-</div>
-<div class="text-center mt-4">
-<a class="inline-block px-6 py-2 border-2 border-lake-blue text-lake-blue rounded-full font-medium hover:bg-lake-blue hover:text-white transition-colors" data-i18n="btn_gallery" href="#gallery">View apartment gallery</a>
-</div>
-</div>
-</section>
-<!-- About & Why Us Section -->
-<section class="py-20 bg-warm-white">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="flex flex-col lg:flex-row gap-16 items-center">
-<!-- Text Content -->
-<div class="w-full lg:w-1/2 fade-in-up">
-<span class="text-olive-green font-semibold tracking-wider uppercase text-sm mb-2 block" data-i18n="about_eyebrow">About the accommodation</span>
-<h2 class="text-3xl md:text-4xl font-serif text-lake-blue font-bold mb-6 leading-tight" data-i18n="about_title">Your relaxing escape in Valbrona</h2>
-<p class="text-gray-600 mb-6 text-lg leading-relaxed" data-i18n="about_text">
-                        Located in Valbrona, in the province of Como, our accommodation offers a calm and comfortable base for discovering Lake Como, Bellagio and the surrounding mountains. It is ideal for guests who want to enjoy the beauty of the lake during the day and return to a peaceful place in the evening.
-                    </p>
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8">
-<div class="flex items-center space-x-3 bg-white p-4 rounded-xl shadow-sm border border-stone-light">
-<div class="flex-shrink-0 w-10 h-10 rounded-full bg-stone-light flex items-center justify-center text-olive-green">
-<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
-</div>
-<span class="font-medium text-gray-800" data-i18n="adv_1">Quiet location</span>
-</div>
-<div class="flex items-center space-x-3 bg-white p-4 rounded-xl shadow-sm border border-stone-light">
-<div class="flex-shrink-0 w-10 h-10 rounded-full bg-stone-light flex items-center justify-center text-olive-green">
-<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
-</div>
-<span class="font-medium text-gray-800" data-i18n="adv_2">Close to Lake Como</span>
-</div>
-<div class="flex items-center space-x-3 bg-white p-4 rounded-xl shadow-sm border border-stone-light">
-<div class="flex-shrink-0 w-10 h-10 rounded-full bg-stone-light flex items-center justify-center text-olive-green">
-<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
-</div>
-<span class="font-medium text-gray-800" data-i18n="adv_3">Great base for Bellagio</span>
-</div>
-<div class="flex items-center space-x-3 bg-white p-4 rounded-xl shadow-sm border border-stone-light">
-<div class="flex-shrink-0 w-10 h-10 rounded-full bg-stone-light flex items-center justify-center text-olive-green">
-<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
-</div>
-<span class="font-medium text-gray-800" data-i18n="adv_4">Ideal for couples &amp; families</span>
-</div>
-<div class="flex items-center space-x-3 bg-white p-4 rounded-xl shadow-sm border border-stone-light">
-<div class="flex-shrink-0 w-10 h-10 rounded-full bg-stone-light flex items-center justify-center text-olive-green">
-<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
-</div>
-<span class="font-medium text-gray-800" data-i18n="adv_5">Authentic Italian atmosphere</span>
-</div>
-<div class="flex items-center space-x-3 bg-white p-4 rounded-xl shadow-sm border border-stone-light">
-<div class="flex-shrink-0 w-10 h-10 rounded-full bg-[#25D366]/20 flex items-center justify-center text-[#25D366]">
-<svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg>
-</div>
-<span class="font-medium text-gray-800" data-i18n="adv_6">WhatsApp fast reply</span>
-</div>
-</div>
-</div>
-<!-- Image Grid -->
-<div class="w-full lg:w-1/2 grid grid-cols-2 gap-4 fade-in-up" style="transition-delay: 200ms;">
-<!-- Real apartment images highlighting space and family friendliness -->
-<img alt="Bright Hallway" class="rounded-2xl object-cover h-64 w-full shadow-lg mt-8" decoding="async" loading="lazy" src="blg1.jpg"/>
-<img alt="Family Bedroom with Child Bed" class="rounded-2xl object-cover h-64 w-full shadow-lg" decoding="async" loading="lazy" src="como1.jpg"/>
-</div>
-</div>
-</div>
-</section>
-<!-- Discover Area Section -->
-<section class="py-20 bg-lake-blue text-white">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="text-center max-w-3xl mx-auto mb-16 fade-in-up">
-<span class="text-gold-accent font-semibold tracking-wider uppercase text-sm mb-2 block" data-i18n="area_eyebrow">Explore the surroundings</span>
-<h2 class="text-3xl md:text-5xl font-serif font-bold mb-6" data-i18n="area_title">Discover the beauty of Lake Como</h2>
-<p class="text-gray-300 text-lg" data-i18n="area_text">
-                    Lake Como is one of the most beautiful destinations in Northern Italy, famous for its deep blue water, mountain views, romantic villages, elegant villas and unforgettable boat trips. From Valbrona, guests can explore the charm of Bellagio, the lakefront towns, scenic viewpoints and peaceful natural landscapes.
-                </p>
-</div>
-<!-- Area Cards -->
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-<!-- Card 1 -->
-<div class="bg-lake-blue-light rounded-2xl overflow-hidden shadow-xl hover:-translate-y-2 transition-transform duration-300 fade-in-up border border-white/10">
-<img alt="Bellagio" class="w-full h-48 object-cover" decoding="async" loading="lazy" src="bellagio.jpg"/>
-<div class="p-6">
-<h3 class="text-xl font-serif font-semibold text-white mb-2" data-i18n="card_bellagio_title">Bellagio</h3>
-<p class="text-gray-300 text-sm" data-i18n="card_bellagio_text">The Pearl of Lake Como — romantic streets, lake views, gardens, restaurants and boat connections.</p>
-</div>
-</div>
-<!-- Card 2 -->
-<div class="bg-lake-blue-light rounded-2xl overflow-hidden shadow-xl hover:-translate-y-2 transition-transform duration-300 fade-in-up border border-white/10" style="transition-delay: 100ms;">
-<img alt="Lake Como" class="w-full h-48 object-cover" decoding="async" loading="lazy" src="lakecomo.jpg"/>
-<div class="p-6">
-<h3 class="text-xl font-serif font-semibold text-white mb-2" data-i18n="card_como_title">Lake Como Trips</h3>
-<p class="text-gray-300 text-sm" data-i18n="card_como_text">Boat tours, panoramic views, historic villas, lakeside walks and unforgettable sunsets.</p>
-</div>
-</div>
-<!-- Card 3 -->
-<div class="bg-lake-blue-light rounded-2xl overflow-hidden shadow-xl hover:-translate-y-2 transition-transform duration-300 fade-in-up border border-white/10" style="transition-delay: 200ms;">
-<img alt="Varenna" class="w-full h-48 object-cover" decoding="async" loading="lazy" src="varena.jpg"/>
-<div class="p-6">
-<h3 class="text-xl font-serif font-semibold text-white mb-2" data-i18n="card_varenna_title">Varenna</h3>
-<p class="text-gray-300 text-sm" data-i18n="card_varenna_text">A charming lakeside village with colorful houses, romantic alleys and beautiful views.</p>
-</div>
-</div>
-</div>
-<!-- What to see list -->
-<div class="mt-20 fade-in-up">
-<h3 class="text-2xl font-serif font-semibold text-center mb-10 text-gold-accent" data-i18n="what_to_see">What to see nearby</h3>
-<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-y-4 gap-x-8 max-w-4xl mx-auto text-gray-200">
-<div class="flex items-center space-x-2"><span class="text-gold-accent">•</span> <span data-i18n="see_1">Villa Melzi Gardens</span></div>
-<div class="flex items-center space-x-2"><span class="text-gold-accent">•</span> <span data-i18n="see_2">Villa del Balbianello</span></div>
-<div class="flex items-center space-x-2"><span class="text-gold-accent">•</span> <span data-i18n="see_3">Villa Carlotta</span></div>
-<div class="flex items-center space-x-2"><span class="text-gold-accent">•</span> <span data-i18n="see_4">Como city center &amp; Cathedral</span></div>
-<div class="flex items-center space-x-2"><span class="text-gold-accent">•</span> <span data-i18n="see_5">Brunate viewpoint (Funicular)</span></div>
-<div class="flex items-center space-x-2"><span class="text-gold-accent">•</span> <span data-i18n="see_6">Menaggio lakeside promenade</span></div>
-<div class="flex items-center space-x-2"><span class="text-gold-accent">•</span> <span data-i18n="see_7">Local mountain hiking trails</span></div>
-<div class="flex items-center space-x-2"><span class="text-gold-accent">•</span> <span data-i18n="see_8">Romantic lakeside restaurants</span></div>
-<div class="flex items-center space-x-2"><span class="text-gold-accent">•</span> <span data-i18n="see_9">Scenic drives &amp; viewpoints</span></div>
-</div>
-</div>
-</div>
-</section>
-<!-- Photo Gallery -->
-<section class="py-20 bg-white" id="gallery">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="text-center mb-12 fade-in-up">
-<h2 class="text-3xl md:text-4xl font-serif text-lake-blue font-bold" data-i18n="gallery_title">Full Gallery</h2>
-<p class="text-gray-600 mt-2" data-i18n="gallery_subtitle">Take a closer look at our spaces and surroundings.</p>
-</div>
-<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-<!-- Using the provided real apartment photos -->
-<img alt="Dining Area" class="gallery-img w-full h-48 object-cover rounded-xl cursor-pointer hover:opacity-90 transition shadow-sm fade-in-up" decoding="async" loading="lazy" onclick="openLightbox(this.src)" src="1.jpeg"/>
-<img alt="Main Bedroom" class="gallery-img w-full h-48 object-cover rounded-xl cursor-pointer hover:opacity-90 transition shadow-sm fade-in-up" decoding="async" loading="lazy" onclick="openLightbox(this.src)" src="2.jpeg" style="transition-delay: 50ms;"/>
-<img alt="Modern Bathroom" class="gallery-img w-full h-48 object-cover rounded-xl cursor-pointer hover:opacity-90 transition shadow-sm fade-in-up" decoding="async" loading="lazy" onclick="openLightbox(this.src)" src="3.jpeg" style="transition-delay: 100ms;"/>
-<img alt="Kitchen Area" class="gallery-img w-full h-48 object-cover rounded-xl cursor-pointer hover:opacity-90 transition shadow-sm fade-in-up" decoding="async" loading="lazy" onclick="openLightbox(this.src)" src="4.jpeg" style="transition-delay: 150ms;"/>
-<img alt="Kitchen Counter Details" class="gallery-img w-full h-48 object-cover rounded-xl cursor-pointer hover:opacity-90 transition shadow-sm fade-in-up" decoding="async" loading="lazy" onclick="openLightbox(this.src)" src="5.jpeg" style="transition-delay: 200ms;"/>
-<img alt="Bedroom with Child Bed" class="gallery-img w-full h-48 object-cover rounded-xl cursor-pointer hover:opacity-90 transition shadow-sm fade-in-up" decoding="async" loading="lazy" onclick="openLightbox(this.src)" src="6.jpeg" style="transition-delay: 250ms;"/>
-<img alt="Shower Detail" class="gallery-img w-full h-48 object-cover rounded-xl cursor-pointer hover:opacity-90 transition shadow-sm fade-in-up" decoding="async" loading="lazy" onclick="openLightbox(this.src)" src="7.jpeg" style="transition-delay: 300ms;"/>
-<img alt="Apartment Door Casa Angelica" class="gallery-img w-full h-48 object-cover rounded-xl cursor-pointer hover:opacity-90 transition shadow-sm fade-in-up" decoding="async" loading="lazy" onclick="openLightbox(this.src)" src="8.jpeg" style="transition-delay: 350ms;"/>
-<img alt="Living Room Area with Sofa Bed" class="gallery-img w-full h-48 object-cover rounded-xl cursor-pointer hover:opacity-90 transition shadow-sm fade-in-up" decoding="async" loading="lazy" onclick="openLightbox(this.src)" src="9.jpeg" style="transition-delay: 400ms;"/>
-<img alt="View from the Living Room Window" class="gallery-img w-full h-48 object-cover rounded-xl cursor-pointer hover:opacity-90 transition shadow-sm fade-in-up" decoding="async" loading="lazy" onclick="openLightbox(this.src)" src="10.jpeg" style="transition-delay: 450ms;"/>
-<img alt="View from the Living Room Window" class="gallery-img w-full h-48 object-cover rounded-xl cursor-pointer hover:opacity-90 transition shadow-sm fade-in-up" decoding="async" loading="lazy" onclick="openLightbox(this.src)" src="11.jpeg" style="transition-delay: 450ms;"/>
-<img alt="View from the Living Room Window" class="gallery-img w-full h-48 object-cover rounded-xl cursor-pointer hover:opacity-90 transition shadow-sm fade-in-up" decoding="async" loading="lazy" onclick="openLightbox(this.src)" src="12.jpeg" style="transition-delay: 450ms;"/>
-<img alt="View from the Living Room Window" class="gallery-img w-full h-48 object-cover rounded-xl cursor-pointer hover:opacity-90 transition shadow-sm fade-in-up" decoding="async" loading="lazy" onclick="openLightbox(this.src)" src="13.jpeg" style="transition-delay: 450ms;"/>
-<img alt="B&amp;B Casa Angelica Official Plaque" class="gallery-img w-full h-48 object-cover rounded-xl cursor-pointer hover:opacity-90 transition shadow-sm fade-in-up" decoding="async" loading="lazy" onclick="openLightbox(this.src)" src="CA.jpeg" style="transition-delay: 500ms;"/>
-<img alt="Scenic View of Valbrona and Mountains" class="gallery-img w-full h-48 object-cover rounded-xl cursor-pointer hover:opacity-90 transition shadow-sm fade-in-up" decoding="async" loading="lazy" onclick="openLightbox(this.src)" src="view1.jpeg" style="transition-delay: 550ms;"/>
-<img alt="Street View from the Apartment" class="gallery-img w-full h-48 object-cover rounded-xl cursor-pointer hover:opacity-90 transition shadow-sm fade-in-up" decoding="async" loading="lazy" onclick="openLightbox(this.src)" src="view2.jpeg" style="transition-delay: 600ms;"/>
-<img alt="View of the Village and Surroundings" class="gallery-img w-full h-48 object-cover rounded-xl cursor-pointer hover:opacity-90 transition shadow-sm fade-in-up" decoding="async" loading="lazy" onclick="openLightbox(this.src)" src="view3.jpeg" style="transition-delay: 650ms;"/>
-</div>
-</div>
-</section>
-<!-- JS Lightbox Element -->
-<div class="fixed inset-0 z-[100] bg-black/90 hidden flex items-center justify-center p-4" id="lightbox" onclick="closeLightbox()">
-<button class="absolute top-6 right-6 text-white hover:text-gray-300 z-[101]" onclick="closeLightbox()">
-<svg class="w-10 h-10" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<!-- Slideshow controls: counter, progress line, pause/play (WCAG: moving content must be pausable) -->
+<div class="hero-in absolute z-10 right-4 sm:right-8 lg:right-12 top-[104px] sm:top-auto sm:bottom-20 lg:bottom-24 flex items-center gap-4 text-white/90 text-xs tracking-[0.2em]" id="slide-controls" style="--d: 1200ms;">
+<span aria-hidden="true" class="tabular-nums"><span id="slide-num">01</span> / 04</span>
+<span aria-hidden="true" class="slide-progress hidden sm:block"><i id="slide-bar"></i></span>
+<button aria-label="Pause slideshow" class="slide-ctrl" data-i18n-aria="hero_pause" id="slide-toggle" type="button">
+<svg aria-hidden="true" class="w-3.5 h-3.5" fill="currentColor" id="icon-pause" viewbox="0 0 24 24"><path d="M7 5h3v14H7zM14 5h3v14h-3z"></path></svg>
+<svg aria-hidden="true" class="w-3.5 h-3.5 hidden" fill="currentColor" id="icon-play" viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
 </button>
-<img alt="Enlarged view" class="max-w-full max-h-[90vh] object-contain rounded-lg shadow-2xl" decoding="async" id="lightbox-img" loading="lazy" onclick="event.stopPropagation()" src=""/>
 </div>
-<!-- Direct Booking Strong CTA -->
-<section class="py-24 bg-stone-light relative overflow-hidden">
-<!-- Decorative element -->
-<div class="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-gold-accent/10 blur-3xl"></div>
-<div class="absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-lake-blue/10 blur-3xl"></div>
-<div class="max-w-4xl mx-auto px-4 text-center relative z-10 fade-in-up">
-<h2 class="text-3xl md:text-5xl font-serif text-lake-blue font-bold mb-6" data-i18n="cta_title">Book directly and get a fast reply</h2>
-<p class="text-gray-700 text-lg md:text-xl mb-10 max-w-2xl mx-auto" data-i18n="cta_text">
+<!-- Scroll cue (desktop) -->
+<a aria-hidden="true" class="hero-in hidden lg:flex absolute z-10 bottom-0 left-1/2 -translate-x-1/2 flex-col items-center" href="#after-hero" style="--d: 1400ms;" tabindex="-1"><span class="scroll-line"></span></a>
+</section>
+<!-- Interior showcase: the apartment straight away, as a draggable/swipeable carousel (replaces "Inside Casa Angelica") -->
+<section class="showcase relative bg-[#0f1f27] text-white pt-24 pb-14 sm:pt-28 sm:pb-20 overflow-hidden scroll-mt-0" id="after-hero">
+<h2 class="sr-only" data-i18n="slider_title">Inside Casa Angelica</h2>
+<div class="sc-layout">
+<div aria-roledescription="carousel" class="sc-viewport" data-i18n-aria="slider_title" id="sc-viewport" role="region" tabindex="0">
+<div class="sc-track" dir="ltr" id="sc-track">
+<figure class="sc-card" data-desc="slide_1_desc" data-title="slide_1"><div class="sc-img"><img alt="Living area with dining table and sofa bed" decoding="async" draggable="false" src="12.jpeg"/></div></figure>
+<figure class="sc-card" data-desc="slide_1_desc" data-title="slide_1"><div class="sc-img"><img alt="Living area with sofa bed and TV" decoding="async" draggable="false" loading="lazy" src="10.jpeg"/></div></figure>
+<figure class="sc-card" data-desc="slide_2_desc" data-title="slide_2"><div class="sc-img"><img alt="Bedroom with double bed and mirrored wardrobe" decoding="async" draggable="false" loading="lazy" src="6.jpeg"/></div></figure>
+<figure class="sc-card" data-desc="slide_2_desc" data-title="slide_2"><div class="sc-img"><img alt="Bedroom with double bed and TV" decoding="async" draggable="false" loading="lazy" src="4.jpeg"/></div></figure>
+<figure class="sc-card" data-desc="slide_2_desc" data-title="slide_2"><div class="sc-img"><img alt="Bedroom with child bed and TV" decoding="async" draggable="false" loading="lazy" src="5.jpeg"/></div></figure>
+<figure class="sc-card" data-desc="slide_3_desc" data-title="slide_3"><div class="sc-img"><img alt="Kitchen with dining table" decoding="async" draggable="false" loading="lazy" src="9.jpeg"/></div></figure>
+<figure class="sc-card" data-desc="slide_4_desc" data-title="slide_4"><div class="sc-img"><img alt="Bathroom with vanity unit and shower" decoding="async" draggable="false" loading="lazy" src="7.jpeg"/></div></figure>
+<figure class="sc-card" data-desc="slide_4_desc" data-title="slide_4"><div class="sc-img"><img alt="Bathroom with walk-in shower" decoding="async" draggable="false" loading="lazy" src="8.jpeg"/></div></figure>
+<figure class="sc-card" data-desc="slide_5_desc" data-title="slide_5"><div class="sc-img"><img alt="Balcony door with a view of the mountains" decoding="async" draggable="false" loading="lazy" src="13.jpeg"/></div></figure>
+<figure class="sc-card" data-desc="slide_5_desc" data-title="slide_5"><div class="sc-img"><img alt="View of Valbrona and the mountains from the balcony" decoding="async" draggable="false" loading="lazy" src="view1.jpeg"/></div></figure>
+</div>
+<!-- custom drag cursor (mouse only) -->
+<div aria-hidden="true" class="sc-cursor" id="sc-cursor"><svg fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2"></path></svg></div>
+</div>
+<!-- Caption + controls (left column on desktop, under the photos on phones) -->
+<div class="sc-info">
+<div aria-live="polite" class="min-h-[6.5rem]">
+<p class="text-[0.7rem] tracking-[0.3em] text-gold-accent mb-3 tabular-nums"><span id="sc-num">01</span> / <span id="sc-total">09</span></p>
+<p class="sc-title font-display text-4xl sm:text-5xl lg:text-6xl font-light leading-none"><span id="sc-title">Living Area</span></p>
+<p class="sc-desc text-white/65 text-sm sm:text-base mt-3"><span id="sc-desc">Perfect after a day at Lake Como</span></p>
+</div>
+<div class="flex flex-wrap items-center gap-4 sm:gap-6 mt-4">
+<button aria-label="Previous photo" class="sc-btn" data-i18n-aria="sc_prev" id="sc-prev" type="button"><svg aria-hidden="true" class="w-5 h-5 rtl-flip" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3"></path></svg></button>
+<span aria-hidden="true" class="sc-progress"><i id="sc-bar"></i></span>
+<button aria-label="Next photo" class="sc-btn" data-i18n-aria="sc_next" id="sc-next" type="button"><svg aria-hidden="true" class="w-5 h-5 rtl-flip" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3"></path></svg></button>
+</div>
+<a class="text-cta self-start text-white/90 text-xs uppercase tracking-[0.2em] mt-6 lg:mt-10" data-i18n="btn_gallery" href="#gallery">View apartment gallery</a>
+</div>
+</div>
+</section>
+<!-- About: big statement that "fills in" as you scroll, amenity icons, parallax photo collage -->
+<section class="py-24 sm:py-32 bg-warm-white scroll-mt-16 overflow-hidden" id="about">
+<div class="max-w-6xl mx-auto px-5 sm:px-8">
+<div class="text-center fade-in-up">
+<span class="text-olive-green tracking-[0.3em] uppercase text-xs mb-5 block" data-i18n="about_eyebrow">About the accommodation</span>
+<h2 class="font-display text-4xl md:text-6xl text-lake-blue font-light mb-10 sm:mb-14 leading-tight" data-i18n="about_title">Your relaxing escape in Valbrona</h2>
+</div>
+<p class="statement font-display text-[1.6rem] leading-snug sm:text-4xl sm:leading-[1.3] text-lake-blue text-center max-w-5xl mx-auto" data-fill="" data-i18n="about_text" id="about-statement">
+                Located in Valbrona, in the province of Como, our accommodation offers a calm and comfortable base for discovering Lake Como, Bellagio and the surrounding mountains. It is ideal for guests who want to enjoy the beauty of the lake during the day and return to a peaceful place in the evening.
+            </p>
+<!-- Amenities as thin line icons -->
+<ul class="amenities mt-16 sm:mt-24 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 border-y border-lake-blue/10">
+<li class="amenity fade-in-up"><svg aria-hidden="true" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg><span data-i18n="adv_1">Quiet location</span></li>
+<li class="amenity fade-in-up" style="transition-delay: 60ms;"><svg aria-hidden="true" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path></svg><span data-i18n="adv_2">Close to Lake Como</span></li>
+<li class="amenity fade-in-up" style="transition-delay: 120ms;"><svg aria-hidden="true" fill="none" stroke="currentColor" viewbox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z"></path></svg><span data-i18n="adv_3">Great base for Bellagio</span></li>
+<li class="amenity fade-in-up" style="transition-delay: 180ms;"><svg aria-hidden="true" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></svg><span data-i18n="adv_4">Ideal for couples &amp; families</span></li>
+<li class="amenity fade-in-up" style="transition-delay: 240ms;"><svg aria-hidden="true" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M8 22h8M7 10h10M12 15v7M12 15a5 5 0 0 0 5-5c0-2-.5-4-2-8H9c-1.5 4-2 6-2 8a5 5 0 0 0 5 5Z"></path></svg><span data-i18n="adv_5">Authentic Italian atmosphere</span></li>
+<li class="amenity fade-in-up" style="transition-delay: 300ms;"><svg aria-hidden="true" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg><span data-i18n="adv_6">WhatsApp fast reply</span></li>
+</ul>
+</div>
+<!-- Collage: five of the owner's own photos; each is uncovered by an ivory curtain, then drifts at its own speed -->
+<div class="collage max-w-6xl mx-auto px-5 sm:px-8 mt-20 sm:mt-28">
+<figure class="tile t1" data-parallax="-0.05"><img alt="Mountains rising above the lake" decoding="async" loading="lazy" src="prs12.jpeg"/></figure>
+<figure class="tile t2" data-parallax="0.07"><img alt="Sunset over the lake" decoding="async" loading="lazy" src="prs13.jpeg"/></figure>
+<figure class="tile t3" data-parallax="-0.1"><img alt="Narrow street in a lakeside village" decoding="async" loading="lazy" src="prs6.jpeg"/></figure>
+<figure class="tile t4" data-parallax="0.04"><img alt="Lakeside promenade" decoding="async" loading="lazy" src="prs4.jpeg"/></figure>
+<figure class="tile t5" data-parallax="-0.03"><img alt="Lake shore with mountains and a yellow house" decoding="async" loading="lazy" src="prs14.jpeg"/></figure>
+</div>
+</section>
+<!-- Discover Area: on desktop the section pins and vertical scroll moves a journey of photos sideways;
+     on phones / reduced motion it is a horizontal swipe strip -->
+<section class="bg-lake-blue text-white scroll-mt-16" id="area">
+<!-- intro for phones (desktop shows the same text as the first panel of the moving strip) -->
+<div class="lg:hidden px-5 sm:px-8 pt-24 pb-10 fade-in-up">
+<span class="text-gold-accent tracking-[0.3em] uppercase text-xs mb-5 block" data-i18n="area_eyebrow">Explore the surroundings</span>
+<h2 class="font-display text-4xl sm:text-5xl font-light leading-tight mb-6" data-i18n="area_title">Discover the beauty of Lake Como</h2>
+<p class="text-white/70 text-base leading-relaxed max-w-xl" data-i18n="area_text">Lake Como is one of the most beautiful destinations in Northern Italy, famous for its deep blue water, mountain views, romantic villages, elegant villas and unforgettable boat trips. From Valbrona, guests can explore the charm of Bellagio, the lakefront towns, scenic viewpoints and peaceful natural landscapes.</p>
+</div>
+<div class="area-pin" id="area-pin">
+<div class="area-sticky">
+<div class="area-track" id="area-track">
+<div class="area-intro hidden lg:flex">
+<span class="text-gold-accent tracking-[0.3em] uppercase text-xs mb-6 block" data-i18n="area_eyebrow">Explore the surroundings</span>
+<h2 class="font-display text-6xl xl:text-7xl font-light leading-[1.02] mb-8" data-i18n="area_title">Discover the beauty of Lake Como</h2>
+<p class="text-white/70 text-lg leading-relaxed" data-i18n="area_text">Lake Como is one of the most beautiful destinations in Northern Italy, famous for its deep blue water, mountain views, romantic villages, elegant villas and unforgettable boat trips. From Valbrona, guests can explore the charm of Bellagio, the lakefront towns, scenic viewpoints and peaceful natural landscapes.</p>
+</div>
+<article class="ap ap-tall">
+<div class="ap-frame"><img alt="Cobblestone street in Bellagio" decoding="async" loading="lazy" src="img/bellagio-street.jpg"/></div>
+<h3 class="font-display text-3xl lg:text-4xl font-light mt-5" data-i18n="card_bellagio_title">Bellagio</h3>
+<p class="ap-text" data-i18n="card_bellagio_text">The Pearl of Lake Como — romantic streets, lake views, gardens, restaurants and boat connections.</p>
+</article>
+<figure class="ap ap-small ap-up"><div class="ap-frame"><img alt="Narrow street with flowers in a lakeside village" decoding="async" loading="lazy" src="prs5.jpeg"/></div></figure>
+<article class="ap ap-wide">
+<div class="ap-frame"><img alt="Boats moored on Lake Como seen from a bridge" decoding="async" loading="lazy" src="img/lake-boats.jpg"/></div>
+<h3 class="font-display text-3xl lg:text-4xl font-light mt-5" data-i18n="card_como_title">Lake Como Trips</h3>
+<p class="ap-text" data-i18n="card_como_text">Boat tours, panoramic views, historic villas, lakeside walks and unforgettable sunsets.</p>
+</article>
+<figure class="ap ap-small ap-down"><div class="ap-frame"><img alt="Lake view with mountains" decoding="async" loading="lazy" src="prs3.jpeg"/></div></figure>
+<article class="ap ap-tall">
+<div class="ap-frame"><img alt="Varenna's houses rising from the lake" decoding="async" loading="lazy" src="img/varenna-lake.jpg"/></div>
+<h3 class="font-display text-3xl lg:text-4xl font-light mt-5" data-i18n="card_varenna_title">Varenna</h3>
+<p class="ap-text" data-i18n="card_varenna_text">A charming lakeside village with colorful houses, romantic alleys and beautiful views.</p>
+</article>
+<figure class="ap ap-small ap-up"><div class="ap-frame"><img alt="Narrow alley in Varenna opening onto the lake" decoding="async" loading="lazy" src="img/varenna-alley.jpg"/></div></figure>
+<figure class="ap ap-mid ap-down"><div class="ap-frame"><img alt="Bench by the lake in Varenna with snowy mountains" decoding="async" loading="lazy" src="img/varenna-bench.jpg"/></div></figure>
+<figure class="ap ap-mid"><div class="ap-frame"><img alt="Colourful houses on a hillside above the water" decoding="async" loading="lazy" src="img/lake-houses.jpg"/></div></figure>
+<figure class="ap ap-small ap-up"><div class="ap-frame"><img alt="Old stone church tower" decoding="async" loading="lazy" src="prs8.jpeg"/></div></figure>
+</div>
+<!-- journey progress (desktop) -->
+<span aria-hidden="true" class="area-progress hidden lg:block"><i id="area-bar"></i></span>
+</div>
+</div>
+<!-- What to see nearby -->
+<div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-16 pb-24 sm:pb-32 fade-in-up">
+<h3 class="font-display text-3xl sm:text-4xl font-light text-gold-accent mb-8" data-i18n="what_to_see">What to see nearby</h3>
+<ul class="see-list grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 text-white/85">
+<li><span data-i18n="see_1">Villa Melzi Gardens</span></li>
+<li><span data-i18n="see_2">Villa del Balbianello</span></li>
+<li><span data-i18n="see_3">Villa Carlotta</span></li>
+<li><span data-i18n="see_4">Como city center &amp; Cathedral</span></li>
+<li><span data-i18n="see_5">Brunate viewpoint (Funicular)</span></li>
+<li><span data-i18n="see_6">Menaggio lakeside promenade</span></li>
+<li><span data-i18n="see_7">Local mountain hiking trails</span></li>
+<li><span data-i18n="see_8">Romantic lakeside restaurants</span></li>
+<li><span data-i18n="see_9">Scenic drives &amp; viewpoints</span></li>
+</ul>
+</div>
+</section>
+<!-- Photo Gallery: two slow, opposite-moving film strips (apartment / surroundings).
+     Hover or focus pauses a strip and brings one photo forward; click opens the full-size photo. -->
+<section class="py-24 sm:py-32 bg-warm-white scroll-mt-16 overflow-hidden" id="gallery">
+<div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 mb-12 sm:mb-16 flex flex-col sm:flex-row sm:items-end justify-between gap-6 fade-in-up">
+<div>
+<h2 class="font-display text-4xl md:text-6xl text-lake-blue font-light" data-i18n="gallery_title">Full Gallery</h2>
+<p class="text-gray-600 mt-4" data-i18n="gallery_subtitle">Take a closer look at our spaces and surroundings.</p>
+</div>
+<button aria-label="Pause gallery" class="gal-toggle" data-i18n-aria="gal_pause" id="gal-toggle" type="button">
+<svg aria-hidden="true" class="w-4 h-4" fill="currentColor" id="gal-icon-pause" viewbox="0 0 24 24"><path d="M7 5h3v14H7zM14 5h3v14h-3z"></path></svg>
+<svg aria-hidden="true" class="w-4 h-4 hidden" fill="currentColor" id="gal-icon-play" viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
+</button>
+</div>
+<div class="strip" data-dir="-1" data-speed="30">
+<div class="strip-track">
+<button class="strip-item" data-full="12.jpeg" type="button"><img alt="Living area with dining table and sofa bed" decoding="async" loading="lazy" src="img/t/12.jpg"/></button>
+<button class="strip-item" data-full="6.jpeg" type="button"><img alt="Bedroom with double bed and mirrored wardrobe" decoding="async" loading="lazy" src="img/t/6.jpg"/></button>
+<button class="strip-item" data-full="9.jpeg" type="button"><img alt="Kitchen with dining table" decoding="async" loading="lazy" src="img/t/9.jpg"/></button>
+<button class="strip-item" data-full="13.jpeg" type="button"><img alt="Balcony door with a view of the mountains" decoding="async" loading="lazy" src="img/t/13.jpg"/></button>
+<button class="strip-item" data-full="7.jpeg" type="button"><img alt="Bathroom with vanity unit and shower" decoding="async" loading="lazy" src="img/t/7.jpg"/></button>
+<button class="strip-item" data-full="10.jpeg" type="button"><img alt="Living area with sofa bed and TV" decoding="async" loading="lazy" src="img/t/10.jpg"/></button>
+<button class="strip-item" data-full="4.jpeg" type="button"><img alt="Bedroom with double bed and TV" decoding="async" loading="lazy" src="img/t/4.jpg"/></button>
+<button class="strip-item is-land" data-full="1.jpeg" type="button"><img alt="Entrance door of the building" decoding="async" loading="lazy" src="img/t/1.jpg"/></button>
+<button class="strip-item" data-full="5.jpeg" type="button"><img alt="Bedroom with child bed and TV" decoding="async" loading="lazy" src="img/t/5.jpg"/></button>
+<button class="strip-item" data-full="view1.jpeg" type="button"><img alt="View of Valbrona and the mountains from the balcony" decoding="async" loading="lazy" src="img/t/view1.jpg"/></button>
+<button class="strip-item" data-full="8.jpeg" type="button"><img alt="Bathroom with walk-in shower" decoding="async" loading="lazy" src="img/t/8.jpg"/></button>
+<button class="strip-item" data-full="11.jpeg" type="button"><img alt="Sofa bed in the living area" decoding="async" loading="lazy" src="img/t/11.jpg"/></button>
+<button class="strip-item" data-full="3.jpeg" type="button"><img alt="Hallway" decoding="async" loading="lazy" src="img/t/3.jpg"/></button>
+<button class="strip-item" data-full="2.jpeg" type="button"><img alt="Apartment door" decoding="async" loading="lazy" src="img/t/2.jpg"/></button>
+<button class="strip-item" data-full="view2.jpeg" type="button"><img alt="View of the street from the balcony" decoding="async" loading="lazy" src="img/t/view2.jpg"/></button>
+<button class="strip-item" data-full="view3.jpeg" type="button"><img alt="View of the village and surroundings" decoding="async" loading="lazy" src="img/t/view3.jpg"/></button>
+<button class="strip-item is-land" data-full="CA.jpeg" type="button"><img alt="B&amp;B Casa Angelica plaque" decoding="async" loading="lazy" src="img/t/CA.jpg"/></button>
+</div>
+</div>
+<div class="strip mt-3 sm:mt-4" data-dir="1" data-speed="24">
+<div class="strip-track">
+<button class="strip-item is-tall" data-full="prs13.jpeg" type="button"><img alt="Sunset over the lake" decoding="async" loading="lazy" src="img/t/prs13.jpg"/></button>
+<button class="strip-item" data-full="img/varenna-lake.jpg" type="button"><img alt="Varenna's houses rising from the lake" decoding="async" loading="lazy" src="img/t/varenna-lake.jpg"/></button>
+<button class="strip-item is-land" data-full="prs11.jpeg" type="button"><img alt="Lake and mountains seen from a terrace with a plant pot" decoding="async" loading="lazy" src="img/t/prs11.jpg"/></button>
+<button class="strip-item" data-full="img/bellagio-street.jpg" type="button"><img alt="Cobblestone street in Bellagio" decoding="async" loading="lazy" src="img/t/bellagio-street.jpg"/></button>
+<button class="strip-item" data-full="prs12.jpeg" type="button"><img alt="Mountains rising above the lake" decoding="async" loading="lazy" src="img/t/prs12.jpg"/></button>
+<button class="strip-item is-land" data-full="img/lake-boats.jpg" type="button"><img alt="Boats moored on Lake Como seen from a bridge" decoding="async" loading="lazy" src="img/t/lake-boats.jpg"/></button>
+<button class="strip-item" data-full="prs5.jpeg" type="button"><img alt="Narrow street with flowers in a lakeside village" decoding="async" loading="lazy" src="img/t/prs5.jpg"/></button>
+<button class="strip-item" data-full="prs4.jpeg" type="button"><img alt="Lakeside promenade" decoding="async" loading="lazy" src="img/t/prs4.jpg"/></button>
+<button class="strip-item is-land" data-full="img/loggia.jpg" type="button"><img alt="Stone loggia overlooking Lake Como" decoding="async" loading="lazy" src="img/t/loggia.jpg"/></button>
+<button class="strip-item" data-full="prs14.jpeg" type="button"><img alt="Lake shore with mountains and a yellow house" decoding="async" loading="lazy" src="img/t/prs14.jpg"/></button>
+<button class="strip-item" data-full="img/varenna-alley.jpg" type="button"><img alt="Narrow alley in Varenna opening onto the lake" decoding="async" loading="lazy" src="img/t/varenna-alley.jpg"/></button>
+<button class="strip-item" data-full="prs6.jpeg" type="button"><img alt="Narrow street in a lakeside village" decoding="async" loading="lazy" src="img/t/prs6.jpg"/></button>
+<button class="strip-item" data-full="prs2.jpeg" type="button"><img alt="Lake view through the greenery" decoding="async" loading="lazy" src="img/t/prs2.jpg"/></button>
+<button class="strip-item" data-full="img/varenna-bench.jpg" type="button"><img alt="Bench by the lake in Varenna with snowy mountains" decoding="async" loading="lazy" src="img/t/varenna-bench.jpg"/></button>
+<button class="strip-item" data-full="prs3.jpeg" type="button"><img alt="Lake view with mountains" decoding="async" loading="lazy" src="img/t/prs3.jpg"/></button>
+<button class="strip-item" data-full="img/lake-houses.jpg" type="button"><img alt="Colourful houses on a hillside above the water" decoding="async" loading="lazy" src="img/t/lake-houses.jpg"/></button>
+<button class="strip-item" data-full="prs8.jpeg" type="button"><img alt="Old stone church tower" decoding="async" loading="lazy" src="img/t/prs8.jpg"/></button>
+</div>
+</div>
+</section>
+<!-- Lightbox: prev/next, swipe, keyboard, counter -->
+<div aria-modal="true" class="fixed inset-0 z-[100] hidden bg-[#0b161c]/95 flex items-center justify-center" id="lightbox" role="dialog">
+<button aria-label="Close" class="lb-btn absolute top-4 right-4 sm:top-6 sm:right-6 z-[101]" data-i18n-aria="nav_close" id="lb-close" type="button"><svg aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-width="1.3"></path></svg></button>
+<button aria-label="Previous photo" class="lb-btn absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-[101] hidden sm:inline-flex" data-i18n-aria="sc_prev" id="lb-prev" type="button"><svg aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-width="1.3"></path></svg></button>
+<button aria-label="Next photo" class="lb-btn absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-[101] hidden sm:inline-flex" data-i18n-aria="sc_next" id="lb-next" type="button"><svg aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-width="1.3"></path></svg></button>
+<img alt="" class="lb-img max-w-[92vw] max-h-[84vh] object-contain" decoding="async" id="lightbox-img" src=""/>
+<p class="absolute bottom-5 left-1/2 -translate-x-1/2 text-white/70 text-xs tracking-[0.3em] tabular-nums" id="lb-count"></p>
+</div>
+<!-- Direct Booking CTA: full-bleed lake photo with parallax -->
+<section class="relative py-32 sm:py-44 overflow-hidden text-white scroll-mt-16" id="contact">
+<div aria-hidden="true" class="absolute inset-0">
+<div class="absolute inset-x-0 -inset-y-[12%]" data-parallax="0.12"><img alt="" class="w-full h-full object-cover" decoding="async" loading="lazy" src="img/loggia.jpg"/></div>
+<div class="absolute inset-0 bg-[#0b161c]/60"></div>
+</div>
+<div class="relative z-10 max-w-4xl mx-auto px-5 text-center fade-in-up">
+<span class="text-gold-accent tracking-[0.3em] uppercase text-xs mb-6 block" data-i18n="nav_book">Book</span>
+<h2 class="font-display text-4xl md:text-7xl font-light mb-8 leading-[1.05]" data-i18n="cta_title">Book directly and get a fast reply</h2>
+<p class="text-white/80 text-base md:text-lg mb-12 max-w-2xl mx-auto leading-relaxed" data-i18n="cta_text">
                 Have questions about availability, prices or your stay? Contact us directly on WhatsApp or by email. We reply as quickly as possible and help you plan your stay near Lake Como.
             </p>
-<div class="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-6">
-<a class="w-full sm:w-auto flex items-center justify-center px-8 py-4 bg-[#25D366] text-white rounded-full font-semibold text-lg shadow-xl hover:bg-[#20bd5a] transition-all transform hover:-translate-y-1" data-i18n="cta_btn_whatsapp" href="https://wa.me/[ADD REAL WHATSAPP NUMBER]?text=Hello,%20I%20would%20like%20to%20ask%20about%20availability%20for%20your%20accommodation%20in%20Valbrona,%20Lake%20Como." rel="noopener noreferrer" target="_blank">
-<svg class="w-6 h-6 mr-2" fill="currentColor" viewbox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg>
+<div class="flex flex-col sm:flex-row justify-center items-center gap-5 sm:gap-8">
+<a class="hero-btn inline-flex items-center justify-center px-8 py-4 bg-[#25D366] text-white rounded-full font-medium text-base shadow-xl hover:bg-[#20bd5a]" data-i18n="cta_btn_whatsapp" href="https://wa.me/393806388652?text=Hello,%20I%20would%20like%20to%20ask%20about%20availability%20for%20your%20accommodation%20in%20Valbrona,%20Lake%20Como." rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" class="w-5 h-5 mr-2" fill="currentColor" viewbox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg>
                     WhatsApp us now
                 </a>
-<a class="w-full sm:w-auto flex items-center justify-center px-8 py-4 bg-lake-blue text-white rounded-full font-semibold text-lg shadow-xl hover:bg-lake-blue-light transition-all transform hover:-translate-y-1" data-i18n="cta_btn_email" href="mailto:[ADD REAL EMAIL]?subject=Booking Inquiry B&amp;B Casa Angelica">
-                    Send email
-                </a>
+<a class="text-cta text-white text-sm tracking-wide" href="mailto:contact@casaangelica.it?subject=Booking%20Inquiry%20B%26B%20Casa%20Angelica"><span data-i18n="cta_btn_email">Send email</span><svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></a>
 </div>
 </div>
 </section>
-<!-- Location & Map Section -->
-<section class="py-20 bg-warm-white">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="flex flex-col lg:flex-row gap-12 items-center">
-<div class="w-full lg:w-1/2 fade-in-up">
-<h2 class="text-3xl font-serif text-lake-blue font-bold mb-4" data-i18n="location_title">Location</h2>
-<p class="text-gray-600 mb-6 text-lg" data-i18n="location_text">
+<!-- Location & Map -->
+<section class="py-24 sm:py-32 bg-warm-white scroll-mt-16" id="location">
+<div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+<div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+<div class="fade-in-up">
+<h2 class="font-display text-4xl md:text-6xl text-lake-blue font-light mb-6" data-i18n="location_title">Location</h2>
+<p class="text-gray-600 mb-10 text-lg leading-relaxed" data-i18n="location_text">
                         A peaceful location in Valbrona, surrounded by nature and well positioned for discovering Lake Como and Bellagio.
                     </p>
-<div class="flex items-start space-x-3 text-gray-700 mb-8 bg-white p-4 rounded-xl border border-stone-light">
-<svg class="w-6 h-6 text-olive-green shrink-0 mt-1" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<div class="flex items-start gap-4 text-gray-700 mb-10 border-t border-lake-blue/10 pt-6">
+<svg aria-hidden="true" class="w-6 h-6 text-olive-green shrink-0 mt-1" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3"></path><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3"></path></svg>
 <div>
-<span class="font-semibold block">B&amp;B Casa Angelica</span>
+<span class="font-display text-2xl text-lake-blue block mb-1">B&amp;B Casa Angelica</span>
                             Via Maiago n.9<br/>
                             22039 Valbrona (CO), Italy
                         </div>
 </div>
-<a class="inline-flex items-center text-lake-blue font-semibold hover:text-olive-green transition" data-i18n="location_maps" href="https://maps.google.com/?q=Via+Maiago+9,Valbrona,Italy" rel="noopener noreferrer" target="_blank">
-                        Open in Google Maps
-                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<a class="text-cta text-lake-blue text-sm uppercase tracking-[0.2em]" href="https://maps.google.com/?q=Via+Maiago+9,Valbrona,Italy" rel="noopener noreferrer" target="_blank">
+<span data-i18n="location_maps">Open in Google Maps</span>
+<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>
 </a>
 </div>
-<div class="w-full lg:w-1/2 h-80 md:h-96 rounded-2xl overflow-hidden shadow-premium fade-in-up">
-<iframe allowfullscreen="" height="100%" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2780.893264426574!2d9.2974913!3d45.8734346!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47841f3b0c5e718d%3A0x6b4a8e2b83c778c!2sVia%20Maiago%2C%209%2C%2022039%20Valbrona%20CO%2C%20Italy!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus" style="border:0;" width="100%">
+<div class="h-80 md:h-[28rem] overflow-hidden fade-in-up">
+<iframe allowfullscreen="" height="100%" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2780.893264426574!2d9.2974913!3d45.8734346!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47841f3b0c5e718d%3A0x6b4a8e2b83c778c!2sVia%20Maiago%2C%209%2C%2022039%20Valbrona%20CO%2C%20Italy!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus" style="border:0; filter: grayscale(0.35) contrast(1.05);" title="Map: Via Maiago 9, Valbrona" width="100%">
 </iframe>
 </div>
 </div>
 </div>
 </section>
-<!-- FAQ Section -->
-<section class="py-20 bg-white border-t border-stone-light">
-<div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-<h2 class="text-3xl font-serif text-center text-lake-blue font-bold mb-10" data-i18n="faq_title">Frequently Asked Questions</h2>
-<div class="space-y-4">
-<!-- FAQ Item -->
-<div class="border border-stone-light rounded-xl overflow-hidden fade-in-up">
-<button class="w-full text-left px-6 py-4 bg-warm-white font-semibold text-gray-800 flex justify-between items-center focus:outline-none" onclick="toggleFaq(this)">
+<!-- FAQ: hairline accordion, serif questions, + icon -->
+<section class="py-24 sm:py-32 bg-white scroll-mt-16" id="faq">
+<div class="max-w-3xl mx-auto px-5 sm:px-8">
+<h2 class="font-display text-4xl md:text-6xl text-center text-lake-blue font-light mb-12 sm:mb-16" data-i18n="faq_title">Frequently Asked Questions</h2>
+<div class="border-t border-lake-blue/15">
+<div class="faq-item fade-in-up">
+<button aria-expanded="false" class="faq-q" onclick="toggleFaq(this)" type="button">
 <span data-i18n="faq_1_q">How can I book? Is direct booking available?</span>
-<svg class="w-5 h-5 text-gray-500 transform transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<svg aria-hidden="true" class="faq-icon" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke-linecap="round" stroke-width="1.3"></path></svg>
 </button>
-<div class="px-6 py-0 max-h-0 overflow-hidden transition-all duration-300 bg-white faq-content">
-<p class="py-4 text-gray-600" data-i18n="faq_1_a">Yes! We highly recommend direct booking via WhatsApp or email for the best rates and fastest replies. No complicated forms, just direct communication.</p>
+<div class="max-h-0 overflow-hidden transition-all duration-500 faq-content">
+<p class="pb-6 text-gray-600 leading-relaxed" data-i18n="faq_1_a">Yes! We highly recommend direct booking via WhatsApp or email for the best rates and fastest replies. No complicated forms, just direct communication.</p>
 </div>
 </div>
-<!-- FAQ Item -->
-<div class="border border-stone-light rounded-xl overflow-hidden fade-in-up">
-<button class="w-full text-left px-6 py-4 bg-warm-white font-semibold text-gray-800 flex justify-between items-center focus:outline-none" onclick="toggleFaq(this)">
+<div class="faq-item fade-in-up">
+<button aria-expanded="false" class="faq-q" onclick="toggleFaq(this)" type="button">
 <span data-i18n="faq_2_q">How far is the accommodation from Lake Como?</span>
-<svg class="w-5 h-5 text-gray-500 transform transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<svg aria-hidden="true" class="faq-icon" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke-linecap="round" stroke-width="1.3"></path></svg>
 </button>
-<div class="px-6 py-0 max-h-0 overflow-hidden transition-all duration-300 bg-white faq-content">
-<p class="py-4 text-gray-600" data-i18n="faq_2_a">We are located in Valbrona, which is just a short drive from the shores of Lake Como. It's a perfect, quiet base to explore Bellagio and surrounding towns by car or local transport.</p>
+<div class="max-h-0 overflow-hidden transition-all duration-500 faq-content">
+<p class="pb-6 text-gray-600 leading-relaxed" data-i18n="faq_2_a">We are located in Valbrona, which is just a short drive from the shores of Lake Como. It's a perfect, quiet base to explore Bellagio and surrounding towns by car or local transport.</p>
 </div>
 </div>
-<!-- FAQ Item -->
-<div class="border border-stone-light rounded-xl overflow-hidden fade-in-up">
-<button class="w-full text-left px-6 py-4 bg-warm-white font-semibold text-gray-800 flex justify-between items-center focus:outline-none" onclick="toggleFaq(this)">
+<div class="faq-item fade-in-up">
+<button aria-expanded="false" class="faq-q" onclick="toggleFaq(this)" type="button">
 <span data-i18n="faq_3_q">Is it suitable for couples and families?</span>
-<svg class="w-5 h-5 text-gray-500 transform transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<svg aria-hidden="true" class="faq-icon" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke-linecap="round" stroke-width="1.3"></path></svg>
 </button>
-<div class="px-6 py-0 max-h-0 overflow-hidden transition-all duration-300 bg-white faq-content">
-<p class="py-4 text-gray-600" data-i18n="faq_3_a">Absolutely. The peaceful environment is very romantic for couples, and the space is comfortable and safe for families looking for a relaxing holiday home.</p>
+<div class="max-h-0 overflow-hidden transition-all duration-500 faq-content">
+<p class="pb-6 text-gray-600 leading-relaxed" data-i18n="faq_3_a">Absolutely. The peaceful environment is very romantic for couples, and the space is comfortable and safe for families looking for a relaxing holiday home.</p>
 </div>
 </div>
-<!-- FAQ Item -->
-<div class="border border-stone-light rounded-xl overflow-hidden fade-in-up">
-<button class="w-full text-left px-6 py-4 bg-warm-white font-semibold text-gray-800 flex justify-between items-center focus:outline-none" onclick="toggleFaq(this)">
+<div class="faq-item fade-in-up">
+<button aria-expanded="false" class="faq-q" onclick="toggleFaq(this)" type="button">
 <span data-i18n="faq_4_q">Which languages do you speak?</span>
-<svg class="w-5 h-5 text-gray-500 transform transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<svg aria-hidden="true" class="faq-icon" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke-linecap="round" stroke-width="1.3"></path></svg>
 </button>
-<div class="px-6 py-0 max-h-0 overflow-hidden transition-all duration-300 bg-white faq-content">
-<p class="py-4 text-gray-600" data-i18n="faq_4_a">We speak Italian and English natively, and we can easily assist guests from all over the world through written communication on WhatsApp.</p>
+<div class="max-h-0 overflow-hidden transition-all duration-500 faq-content">
+<p class="pb-6 text-gray-600 leading-relaxed" data-i18n="faq_4_a">We speak Italian and English natively, and we can easily assist guests from all over the world through written communication on WhatsApp.</p>
 </div>
 </div>
 </div>
@@ -522,13 +1168,13 @@
 <div class="flex flex-col md:flex-row justify-between items-center md:items-start gap-8">
 <div class="text-center md:text-left"><div class="flex flex-col md:flex-row items-center md:items-start gap-4 md:gap-5"><img alt="B&amp;B Casa Angelica logo" class="footer-logo-img" decoding="async" loading="lazy" src="logo.png"/><div class="text-center md:text-left"><span class="font-serif text-2xl md:text-3xl text-white font-semibold tracking-wide block mb-2">B&amp;B Casa Angelica</span><p class="text-sm md:text-base">Via Maiago n.9, 22039 Valbrona (CO), Italy</p></div></div></div>
 <div class="flex flex-col items-center md:items-end space-y-2 text-sm">
-<a class="hover:text-white transition flex items-center" data-i18n="footer_whatsapp" href="https://wa.me/+393806388652">
+<a class="hover:text-white transition flex items-center" data-i18n="footer_whatsapp" href="https://wa.me/393806388652">
 <svg class="w-4 h-4 mr-2" fill="currentColor" viewbox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg>
-                        WhatsApp: +393806388652
+                        WhatsApp: +39 380 638 8652
                     </a>
-<a class="hover:text-white transition flex items-center" href="mailto:[ADD REAL EMAIL]">
+<a class="hover:text-white transition flex items-center" href="mailto:contact@casaangelica.it">
 <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
-                        [ADD REAL EMAIL]
+                        contact@casaangelica.it
                     </a>
 </div>
 </div>
@@ -543,7 +1189,7 @@
 </footer>
 <!-- Mobile Sticky WhatsApp Button (Visible only on small screens) -->
 <div class="fixed bottom-0 left-0 w-full p-4 bg-white/90 backdrop-blur-md border-t border-stone-light z-40 sm:hidden flex justify-center shadow-[0_-10px_20px_rgba(0,0,0,0.05)]">
-<a class="btn-whatsapp-pulse w-full flex items-center justify-center px-6 py-3.5 bg-[#25D366] text-white rounded-full font-bold text-[17px] shadow-lg" href="https://wa.me/+393806388652" rel="noopener noreferrer" target="_blank">
+<a class="btn-whatsapp-pulse w-full flex items-center justify-center px-6 py-3.5 bg-[#25D366] text-white rounded-full font-bold text-[17px] shadow-lg" href="https://wa.me/393806388652" rel="noopener noreferrer" target="_blank">
 <svg class="w-6 h-6 mr-2" fill="currentColor" viewbox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"></path></svg>
 <span data-i18n="mobile_sticky_whatsapp">Book on WhatsApp</span>
 </a>
@@ -552,119 +1198,599 @@
         // Set copyright year
         document.getElementById('year').textContent = new Date().getFullYear();
 
-        // 1. Intersection Observer for Fade-In Animations
-        const observerOptions = {
-            root: null,
-            rootMargin: '0px',
-            threshold: 0.15
-        };
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const wideScreen = window.matchMedia('(min-width: 768px)');
+        const root = document.documentElement;
 
-        const observer = new IntersectionObserver((entries, observer) => {
+        // 1. Scroll reveals: fade-up blocks, zooming card images, word-by-word headings
+        const observer = new IntersectionObserver((entries, obs) => {
             entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    observer.unobserve(entry.target);
-                }
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('visible', 'split-in');
+                obs.unobserve(entry.target);
             });
-        }, observerOptions);
+        }, { root: null, rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
 
-        document.querySelectorAll('.fade-in-up').forEach(el => {
-            observer.observe(el);
+        // images that sit inside overflow-hidden cards/slides get the slow settle-zoom
+        document.querySelectorAll('.fade-in-up, .reveal-zoom, .tile, .ap').forEach(el => observer.observe(el));
+
+        // Split an element's text into masked words (re-run after every language change).
+        // Splits on spaces only, so Arabic letter-joining inside a word is preserved.
+        function splitWords(el, baseDelay) {
+            const text = el.textContent.trim().replace(/\s+/g, ' ');
+            el.setAttribute('aria-label', text);              // screen readers get the sentence, not the fragments
+            el.textContent = '';
+            text.split(' ').forEach((word, i, all) => {
+                const outer = document.createElement('span');
+                outer.className = 'split-word';
+                outer.setAttribute('aria-hidden', 'true');
+                const inner = document.createElement('span');
+                inner.textContent = word;
+                inner.style.setProperty('--i', i);
+                if (baseDelay) inner.style.setProperty('--base-delay', baseDelay);
+                outer.appendChild(inner);
+                el.appendChild(outer);
+                if (i < all.length - 1) el.appendChild(document.createTextNode(' '));
+            });
+        }
+
+        const heroTitle = document.getElementById('hero-title');
+        const sectionHeadings = Array.from(document.querySelectorAll('section:not(#hero) h2:not(.sr-only)'));
+        sectionHeadings.forEach(h => observer.observe(h));
+
+        // called by setLanguage() after it swaps the texts
+        function afterLanguage() {
+            splitWords(heroTitle, '250ms');
+            if (root.classList.contains('is-ready')) heroTitle.classList.add('split-in');
+            sectionHeadings.forEach(h => splitWords(h));
+            splitFill();                 // about statement
+            scCaption(false);            // showcase caption in the new language
+        }
+
+        // 2. Intro curtain -> page "ready" -> hero text plays in
+        const intro = document.getElementById('intro');
+        function pageReady() {
+            if (root.classList.contains('is-ready')) return;
+            root.classList.add('is-ready');
+            heroTitle.classList.add('split-in');
+            startSlides();
+        }
+        if (root.classList.contains('no-intro')) {
+            requestAnimationFrame(() => requestAnimationFrame(pageReady));
+        } else {
+            try { sessionStorage.setItem('ca_intro', '1'); } catch (e) {}
+            const firstSlide = document.querySelector('.hero-slide img');
+            let lifted = false;
+            const lift = () => {
+                if (lifted) return;
+                lifted = true;
+                intro.classList.add('is-leaving');
+                setTimeout(pageReady, 450);                                     // text starts while the curtain is still moving
+                setTimeout(() => { intro.style.display = 'none'; }, 1200);
+            };
+            // lift once the hero photo is ready, but never keep people waiting more than 1.8s
+            const minShow = new Promise(r => setTimeout(r, 900));
+            const imgReady = new Promise(r => {
+                if (firstSlide.complete) r(); else { firstSlide.addEventListener('load', r, { once: true }); firstSlide.addEventListener('error', r, { once: true }); }
+            });
+            Promise.all([minShow, imgReady]).then(lift);
+            setTimeout(lift, 1800);
+        }
+
+        // 3. Hero slideshow: crossfade + slow zoom, progress line, pause/play.
+        // Pauses itself when the hero is off-screen or the tab is hidden; no autoplay for reduced motion.
+        const slides = Array.from(document.querySelectorAll('.hero-slide'));
+        const slideNum = document.getElementById('slide-num');
+        const slideBar = document.getElementById('slide-bar');
+        const slideToggle = document.getElementById('slide-toggle');
+        const slideControls = document.getElementById('slide-controls');
+        const SLIDE_MS = 7000;
+        let current = 0, timer = null, userPaused = reduceMotion.matches, heroVisible = true, slidesStarted = false;
+        let remaining = SLIDE_MS, startedAt = 0;
+
+        function loadRestOfSlides() {
+            slides.forEach(s => {
+                const img = s.querySelector('img');
+                if (img.dataset.srcset) { img.srcset = img.dataset.srcset; delete img.dataset.srcset; }
+            });
+        }
+        function showSlide(i) {
+            slides[current].classList.remove('is-active');
+            current = (i + slides.length) % slides.length;
+            slides[current].classList.add('is-active');
+            slideNum.textContent = String(current + 1).padStart(2, '0');
+            slideBar.classList.remove('run'); void slideBar.offsetWidth; slideBar.classList.add('run');   // restart progress line
+            remaining = SLIDE_MS;
+        }
+        function schedule() {
+            clearTimeout(timer);
+            if (userPaused || !heroVisible || document.hidden) { slideControls.classList.add('slides-paused'); return; }
+            slideControls.classList.remove('slides-paused');
+            startedAt = performance.now();
+            timer = setTimeout(() => { showSlide(current + 1); schedule(); }, remaining);
+        }
+        function holdTimer() {
+            if (timer && startedAt) remaining = Math.max(400, remaining - (performance.now() - startedAt));
+            clearTimeout(timer); timer = null; startedAt = 0;
+        }
+        function startSlides() {
+            if (slidesStarted) return;
+            slidesStarted = true;
+            loadRestOfSlides();
+            if (!userPaused) { slideBar.classList.add('run'); schedule(); } else { updateToggle(); slideControls.classList.add('slides-paused'); }
+        }
+        function updateToggle() {
+            document.getElementById('icon-pause').classList.toggle('hidden', userPaused);
+            document.getElementById('icon-play').classList.toggle('hidden', !userPaused);
+            const t = translations[root.lang] || translations.en;
+            const key = userPaused ? 'hero_play' : 'hero_pause';
+            slideToggle.setAttribute('data-i18n-aria', key);
+            slideToggle.setAttribute('aria-label', t[key] || translations.en[key]);
+        }
+        slideToggle.addEventListener('click', () => {
+            userPaused = !userPaused;
+            if (userPaused) holdTimer(); else if (!slideBar.classList.contains('run')) slideBar.classList.add('run');
+            updateToggle();
+            schedule();
+        });
+        new IntersectionObserver(([e]) => {
+            heroVisible = e.isIntersecting;
+            if (!heroVisible) holdTimer();
+            if (slidesStarted) schedule();
+        }, { threshold: 0.2 }).observe(document.getElementById('hero'));
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) holdTimer();
+            if (slidesStarted) schedule();
         });
 
-        // 2. Header Scroll Effect
+        // 4. Header: transparent -> ivory after the hero top, hides on scroll down, returns on scroll up
+        //    + hero parallax. One passive listener, max one update per frame.
         const header = document.getElementById('header');
+        const heroParallax = document.getElementById('hero-parallax');
+        let scrollTicking = false, lastY = window.scrollY;
+
+        function onScrollFrame() {
+            const y = window.scrollY;
+            header.classList.toggle('is-scrolled', y > 40);
+            const goingDown = y > lastY + 4, goingUp = y < lastY - 4;
+            if (goingDown && y > window.innerHeight * 0.9) header.classList.add('is-hidden');
+            else if (goingUp || y < 40) header.classList.remove('is-hidden');
+            if (Math.abs(y - lastY) > 4) lastY = y;
+
+            if (heroParallax && wideScreen.matches && !reduceMotion.matches && y < window.innerHeight) {
+                heroParallax.style.transform = 'translate3d(0,' + (y * 0.25).toFixed(1) + 'px,0)';
+            } else if (heroParallax && heroParallax.style.transform && (!wideScreen.matches || reduceMotion.matches)) {
+                heroParallax.style.transform = '';
+            }
+            scrollTicking = false;
+        }
         window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
-                header.classList.add('shadow-md', 'py-1');
-            } else {
-                header.classList.remove('shadow-md', 'py-1');
+            if (!scrollTicking) { scrollTicking = true; requestAnimationFrame(onScrollFrame); }
+        }, { passive: true });
+        onScrollFrame();
+        // keyboard users: never leave the focused element under a hidden header
+        header.addEventListener('focusin', () => header.classList.remove('is-hidden'));
+
+        // 5. Full-screen menu: open/close, Esc, focus trap, scroll lock, focus returns to the Menu button
+        const menu = document.getElementById('site-menu');
+        const menuOpenBtn = document.getElementById('menu-open');
+        const menuCloseBtn = document.getElementById('menu-close');
+        const focusables = () => Array.from(menu.querySelectorAll('a[href], button:not([disabled])'));
+
+        function openMenu() {
+            menu.classList.add('is-open');
+            root.classList.add('menu-open');
+            menuOpenBtn.setAttribute('aria-expanded', 'true');
+            holdTimer();
+            setTimeout(() => menuCloseBtn.focus(), 50);
+        }
+        function closeMenu(returnFocus = true) {
+            menu.classList.remove('is-open');
+            root.classList.remove('menu-open');
+            menuOpenBtn.setAttribute('aria-expanded', 'false');
+            if (slidesStarted) schedule();
+            if (returnFocus) menuOpenBtn.focus();
+        }
+        menuOpenBtn.addEventListener('click', openMenu);
+        menuCloseBtn.addEventListener('click', () => closeMenu());
+        menu.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => closeMenu(false)));
+        document.addEventListener('keydown', e => {
+            if (!menu.classList.contains('is-open')) return;
+            if (e.key === 'Escape') { closeMenu(); return; }
+            if (e.key === 'Tab') {
+                const f = focusables(), first = f[0], last = f[f.length - 1];
+                if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+                else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
             }
         });
 
-        // 3. Slider Dot Indicators Logic
-        const slider = document.getElementById('apartment-slider');
-        const dots = document.getElementById('slider-dots').children;
+        // 6. Interior showcase carousel: centred active photo, neighbours peek in,
+        //    drag (mouse) / swipe (touch) / arrows / keyboard, click active photo -> lightbox
+        const scViewport = document.getElementById('sc-viewport');
+        const scTrack = document.getElementById('sc-track');
+        const scCards = Array.from(scTrack.querySelectorAll('.sc-card'));
+        const scCursor = document.getElementById('sc-cursor');
+        const scTitle = document.getElementById('sc-title').parentElement;
+        const scDesc = document.getElementById('sc-desc').parentElement;
+        let scIndex = 0, scBaseX = 0, scCenters = [], scSwapTimer = null;
+        document.getElementById('sc-total').textContent = String(scCards.length).padStart(2, '0');
 
-        function updateSliderDots() {
-            if (dots.length === 0) return;
-            const scrollLeft = slider.scrollLeft;
-            const slideWidth = slider.firstElementChild.clientWidth + parseInt(window.getComputedStyle(slider).gap || 0); // Include gap
-            
-            // Calculate active index based on scroll position
-            let activeIndex = Math.round(scrollLeft / slideWidth);
-            
-            // Safety bounds
-            if(activeIndex < 0) activeIndex = 0;
-            if(activeIndex >= dots.length) activeIndex = dots.length - 1;
+        // the active photo is aligned to the start of the viewport (page gutter on phones, column edge on desktop)
+        function scMeasure() {
+            scCenters = scCards.map(c => c.offsetLeft);
+            const w = window.innerWidth;
+            scBaseX = w >= 1024 ? 0 : (w >= 640 ? 32 : 20);
+        }
+        function scTranslateFor(i) { return scBaseX - scCenters[i]; }
+        function scSetX(x) { scTrack.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,0)'; }
 
-            // Update dots
-            Array.from(dots).forEach((dot, index) => {
-                if (index === activeIndex) {
-                    dot.classList.remove('bg-gray-300');
-                    dot.classList.add('bg-lake-blue', 'w-4');
-                } else {
-                    dot.classList.add('bg-gray-300');
-                    dot.classList.remove('bg-lake-blue', 'w-4');
-                }
+        function scCaption(animate) {
+            const t = translations[root.lang] || translations.en;
+            const card = scCards[scIndex];
+            const apply = () => {
+                document.getElementById('sc-title').textContent = t[card.dataset.title] || translations.en[card.dataset.title];
+                document.getElementById('sc-desc').textContent = t[card.dataset.desc] || translations.en[card.dataset.desc];
+            };
+            document.getElementById('sc-num').textContent = String(scIndex + 1).padStart(2, '0');
+            document.getElementById('sc-bar').style.transform = 'scaleX(' + ((scIndex + 1) / scCards.length).toFixed(3) + ')';
+            clearTimeout(scSwapTimer);
+            if (!animate || reduceMotion.matches) { apply(); return; }
+            [scTitle, scDesc].forEach(el => { el.classList.remove('sc-swap-in'); el.classList.add('sc-swap-out'); });
+            scSwapTimer = setTimeout(() => {
+                apply();
+                [scTitle, scDesc].forEach(el => { el.classList.remove('sc-swap-out'); el.classList.add('sc-swap-in'); });
+                void scTitle.offsetWidth;                                   // commit the start position
+                [scTitle, scDesc].forEach(el => el.classList.remove('sc-swap-in'));
+            }, 280);
+        }
+        function scGo(i, animateCaption = true) {
+            scIndex = (i + scCards.length) % scCards.length;                // wraps around at both ends
+            scCards.forEach((c, k) => {
+                const d = k - scIndex;
+                c.classList.toggle('is-active', d === 0);
+                c.classList.toggle('is-near', Math.abs(d) === 1);
+                // photo shifts inside its frame opposite to its distance -> subtle depth
+                c.querySelector('img').style.setProperty('--px', (Math.max(-2, Math.min(2, d)) * -5) + '%');
+                c.setAttribute('aria-hidden', d === 0 ? 'false' : 'true');
+            });
+            // preload the photos next to the active one
+            [scIndex - 1, scIndex + 1, scIndex + 2].forEach(k => { const c = scCards[(k + scCards.length) % scCards.length]; c && c.querySelector('img').removeAttribute('loading'); });
+            scSetX(scTranslateFor(scIndex));
+            scCaption(animateCaption);
+        }
+        document.getElementById('sc-prev').addEventListener('click', () => scGo(scIndex - (root.dir === 'rtl' ? -1 : 1)));
+        document.getElementById('sc-next').addEventListener('click', () => scGo(scIndex + (root.dir === 'rtl' ? -1 : 1)));
+        scViewport.addEventListener('keydown', e => {
+            if (e.key === 'ArrowRight') { e.preventDefault(); scGo(scIndex + 1); }
+            if (e.key === 'ArrowLeft') { e.preventDefault(); scGo(scIndex - 1); }
+            if (e.key === 'Enter') openLightbox(scCards[scIndex].querySelector('img').src, scCards.map(c => c.querySelector('img').src));
+        });
+
+        // drag / swipe: horizontal moves the track, vertical is left to the page scroll
+        let drag = null, scJustDragged = false;
+        scViewport.addEventListener('pointerdown', e => {
+            if (e.button !== 0) return;
+            drag = { x: e.clientX, y: e.clientY, start: scTranslateFor(scIndex), axis: null, id: e.pointerId };
+            scCursor.classList.add('is-down');
+        });
+        scViewport.addEventListener('pointermove', e => {
+            moveCursor(e);
+            if (!drag || e.pointerId !== drag.id) return;
+            const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+            if (!drag.axis) {
+                if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+                drag.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+                if (drag.axis === 'x') { scTrack.classList.add('is-dragging'); try { scViewport.setPointerCapture(e.pointerId); } catch (err) {} }
+            }
+            if (drag.axis !== 'x') return;
+            // slight resistance makes it feel physical
+            scSetX(drag.start + dx * 0.9);
+        });
+        const endDrag = e => {
+            scCursor.classList.remove('is-down');
+            if (!drag) return;
+            const dx = e.clientX - drag.x;
+            const wasX = drag.axis === 'x';
+            drag = null;
+            scTrack.classList.remove('is-dragging');
+            if (!wasX) return;
+            scJustDragged = true;
+            setTimeout(() => { scJustDragged = false; }, 50);
+            const threshold = Math.min(90, scCards[0].offsetWidth * 0.16);
+            if (dx < -threshold) scGo(scIndex + 1);
+            else if (dx > threshold) scGo(scIndex - 1);
+            else scGo(scIndex, false);
+        };
+        scViewport.addEventListener('pointerup', endDrag);
+        scViewport.addEventListener('pointercancel', endDrag);
+        scCards.forEach((card, k) => card.addEventListener('click', () => {
+            if (scJustDragged) return;
+            if (k === scIndex) openLightbox(card.querySelector('img').src, scCards.map(c => c.querySelector('img').src));
+            else scGo(k);
+        }));
+
+        // custom drag cursor follows the mouse (fine pointers, no reduced motion)
+        const fineHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+        function moveCursor(e) {
+            if (!fineHover.matches || reduceMotion.matches || e.pointerType !== 'mouse') return;
+            const r = scViewport.getBoundingClientRect();
+            scCursor.style.setProperty('--cx', (e.clientX - r.left) + 'px');
+            scCursor.style.setProperty('--cy', (e.clientY - r.top) + 'px');
+        }
+        scViewport.addEventListener('pointerenter', e => {
+            if (!fineHover.matches || reduceMotion.matches || e.pointerType !== 'mouse') return;
+            moveCursor(e);
+            scViewport.classList.add('has-cursor');
+            scCursor.classList.add('is-on');
+        });
+        scViewport.addEventListener('pointerleave', () => { scCursor.classList.remove('is-on'); scViewport.classList.remove('has-cursor'); });
+
+        let scResizeT;
+        window.addEventListener('resize', () => {
+            clearTimeout(scResizeT);
+            scResizeT = setTimeout(() => { scTrack.classList.add('is-dragging'); scMeasure(); scGo(scIndex, false); requestAnimationFrame(() => scTrack.classList.remove('is-dragging')); }, 120);
+        });
+        // init after the whole script ran (the captions read `translations`, defined further down)
+        document.addEventListener('DOMContentLoaded', () => {
+            scTrack.classList.add('is-dragging');
+            scMeasure();
+            scGo(0, false);
+            requestAnimationFrame(() => scTrack.classList.remove('is-dragging'));
+        });
+        // fonts/images can change card widths slightly after load
+        window.addEventListener('load', () => { scMeasure(); scGo(scIndex, false); });
+
+        // 7. About statement: words "fill in" as the paragraph scrolls through the screen
+        const statement = document.getElementById('about-statement');
+        let fillWords = [];
+        function splitFill() {
+            const text = statement.textContent.trim().replace(/\s+/g, ' ');
+            statement.textContent = '';
+            fillWords = text.split(' ').map((w, i, all) => {
+                const s = document.createElement('span');
+                s.className = 'fw';
+                s.textContent = w;
+                statement.appendChild(s);
+                if (i < all.length - 1) statement.appendChild(document.createTextNode(' '));
+                return s;
+            });
+            updateFill();
+        }
+        function updateFill() {
+            if (!fillWords.length) return;
+            if (reduceMotion.matches) { fillWords.forEach(w => w.classList.add('on')); return; }
+            const r = statement.getBoundingClientRect(), vh = window.innerHeight;
+            const p = Math.max(0, Math.min(1, (vh * 0.85 - r.top) / (r.height + vh * 0.25)));
+            const n = Math.round(p * fillWords.length);
+            fillWords.forEach((w, i) => w.classList.toggle('on', i < n));
+        }
+
+        // 8. Parallax for elements marked data-parallax (desktop, no reduced motion)
+        const parallaxEls = Array.from(document.querySelectorAll('[data-parallax]'));
+        function updateParallax() {
+            const on = wideScreen.matches && !reduceMotion.matches, vh = window.innerHeight;
+            parallaxEls.forEach(el => {
+                if (!on) { el.style.transform = ''; return; }
+                const r = el.getBoundingClientRect();
+                if (r.bottom < -200 || r.top > vh + 200) return;
+                const offset = (r.top + r.height / 2 - vh / 2) * parseFloat(el.dataset.parallax);
+                el.style.transform = 'translate3d(0,' + offset.toFixed(1) + 'px,0)';
+            });
+        }
+        let fxTicking = false;
+        window.addEventListener('scroll', () => {
+            if (fxTicking) return;
+            fxTicking = true;
+            requestAnimationFrame(() => { updateFill(); updateParallax(); fxTicking = false; });
+        }, { passive: true });
+        updateParallax();
+
+        // 8b. Surroundings journey: on desktop the section pins and vertical scroll drives a sideways strip.
+        //     Each photo also slides inside its frame (depth). Phones / reduced motion: native swipe strip.
+        const areaPin = document.getElementById('area-pin');
+        const areaTrack = document.getElementById('area-track');
+        const areaBar = document.getElementById('area-bar');
+        const areaFrames = Array.from(areaTrack.querySelectorAll('.ap-frame'));
+        const desktopPin = window.matchMedia('(min-width: 1024px) and (prefers-reduced-motion: no-preference)');
+        let areaDist = 0, areaFrameCenters = [];
+
+        function areaLayout() {
+            if (!desktopPin.matches) {
+                areaPin.style.height = '';
+                areaTrack.style.transform = '';
+                areaFrames.forEach(f => f.querySelector('img').style.removeProperty('--sx'));
+                return;
+            }
+            areaTrack.style.transform = 'translate3d(0,0,0)';
+            areaDist = Math.max(0, areaTrack.scrollWidth - window.innerWidth);
+            areaPin.style.height = (areaDist + window.innerHeight) + 'px';         // scroll length = sideways distance
+            // frame centres measured once with the strip at 0 (re-measured on resize)
+            areaFrameCenters = areaFrames.map(f => f.getBoundingClientRect().left + f.offsetWidth / 2);
+            areaUpdate();
+        }
+        function areaUpdate() {
+            if (!desktopPin.matches || !areaDist) return;
+            const r = areaPin.getBoundingClientRect();
+            const p = Math.max(0, Math.min(1, -r.top / (areaPin.offsetHeight - window.innerHeight)));
+            const x = -p * areaDist;
+            areaTrack.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,0)';
+            areaBar.style.transform = 'scaleX(' + p.toFixed(3) + ')';
+            const mid = window.innerWidth / 2;
+            areaFrames.forEach((f, i) => {
+                const offset = (areaFrameCenters[i] + x - mid) * -0.06;       // photos drift against the movement
+                f.querySelector('img').style.setProperty('--sx', offset.toFixed(1) + 'px');
             });
         }
 
-        slider.addEventListener('scroll', updateSliderDots);
-        window.addEventListener('resize', updateSliderDots); // Update on resize
-
-        // Initialize first dot
-        if(dots.length > 0) {
-            dots[0].classList.remove('bg-gray-300');
-            dots[0].classList.add('bg-lake-blue', 'w-4');
+        // 8c. Gallery film strips: endless, opposite directions, ease to a stop on hover/focus,
+        //     speed up a little with page scroll, drag/swipe to scrub, pause button (WCAG 2.2.2).
+        // gallery photos come from the film strips (originals only, not the loop clones)
+        const stripItems = Array.from(document.querySelectorAll('#gallery .strip-item'));
+        const galleryList = stripItems.map(b => new URL(b.dataset.full, location.href).href);
+        const altByUrl = {};
+        stripItems.forEach((b, i) => { altByUrl[galleryList[i]] = b.querySelector('img').alt; });
+        const strips = Array.from(document.querySelectorAll('#gallery .strip'));
+        const galToggle = document.getElementById('gal-toggle');
+        let galPaused = false, galVisible = false, stripDragged = false, scrollBoost = 0, lastScrollY = window.scrollY;
+        const stripState = strips.map(strip => {
+            const track = strip.querySelector('.strip-track');
+            const originals = Array.from(track.children);
+            // clones make the loop seamless; they are hidden from assistive tech and from Tab
+            originals.forEach((item, i) => {
+                const clone = item.cloneNode(true);
+                clone.setAttribute('aria-hidden', 'true');
+                clone.tabIndex = -1;
+                clone.querySelector('img').alt = '';
+                const idx = stripItems.indexOf(item);
+                clone.addEventListener('click', () => { if (!stripDragged) openLightbox(galleryList[idx]); });
+                track.appendChild(clone);
+            });
+            return { strip, track, dir: parseFloat(strip.dataset.dir), base: parseFloat(strip.dataset.speed), x: 0, v: 0, hold: false, setW: 0 };
+        });
+        function stripMeasure() {
+            stripState.forEach(s => {
+                s.setW = s.track.scrollWidth / 2;
+                if (s.dir > 0 && s.x === 0) s.x = -s.setW;                        // rightward strips start one set to the left
+            });
         }
+        stripState.forEach(s => {
+            s.strip.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') s.hold = true; });
+            s.strip.addEventListener('pointerleave', () => { s.hold = false; });
+            s.strip.addEventListener('focusin', () => { s.hold = true; });
+            s.strip.addEventListener('focusout', () => { s.hold = false; });
+            // drag / swipe to scrub the strip
+            let d = null;
+            s.strip.addEventListener('pointerdown', e => { d = { x: e.clientX, y: e.clientY, sx: s.x, axis: null }; stripDragged = false; });
+            s.strip.addEventListener('pointermove', e => {
+                if (!d) return;
+                const dx = e.clientX - d.x, dy = e.clientY - d.y;
+                if (!d.axis) { if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return; d.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y'; }
+                if (d.axis !== 'x') return;
+                stripDragged = true; s.hold = true;
+                s.x = d.sx + dx;
+            });
+            const end = e => { if (d && d.axis === 'x') { setTimeout(() => { stripDragged = false; }, 60); if (e.pointerType !== 'mouse') s.hold = false; } d = null; };
+            s.strip.addEventListener('pointerup', end);
+            s.strip.addEventListener('pointercancel', end);
+        });
+        function galUpdateToggle() {
+            const t = translations[root.lang] || translations.en;
+            const key = galPaused ? 'gal_play' : 'gal_pause';
+            galToggle.setAttribute('data-i18n-aria', key);
+            galToggle.setAttribute('aria-label', t[key] || translations.en[key]);
+            document.getElementById('gal-icon-pause').classList.toggle('hidden', galPaused);
+            document.getElementById('gal-icon-play').classList.toggle('hidden', !galPaused);
+        }
+        galToggle.addEventListener('click', () => { galPaused = !galPaused; galUpdateToggle(); });
 
-        // 4. FAQ Accordion Logic
+        let stripLast = 0, stripRaf = null;
+        function stripTick(now) {
+            const dt = Math.min(0.05, (now - (stripLast || now)) / 1000);
+            stripLast = now;
+            scrollBoost *= 0.92;
+            stripState.forEach(s => {
+                const target = (galPaused || s.hold) ? 0 : s.base * s.dir;
+                s.v += (target - s.v) * 0.06;                                    // ease in/out instead of snapping
+                s.x += s.v * dt + (galPaused || s.hold ? 0 : scrollBoost * s.dir);
+                if (s.setW) {
+                    while (s.x <= -s.setW) s.x += s.setW;
+                    while (s.x > 0) s.x -= s.setW;
+                }
+                s.track.style.transform = 'translate3d(' + s.x.toFixed(2) + 'px,0,0)';
+            });
+            stripRaf = galVisible ? requestAnimationFrame(stripTick) : null;
+        }
+        if (reduceMotion.matches) {
+            // no movement: strips become simple horizontal scrollers without clones
+            stripState.forEach(s => { s.strip.classList.add('is-static'); s.track.querySelectorAll('[aria-hidden="true"]').forEach(c => c.remove()); });
+            galToggle.hidden = true;
+        } else {
+            new IntersectionObserver(([e]) => {
+                galVisible = e.isIntersecting;
+                if (galVisible && !stripRaf) { stripLast = 0; stripRaf = requestAnimationFrame(stripTick); }
+            }, { rootMargin: '100px 0px' }).observe(document.getElementById('gallery'));
+        }
+        window.addEventListener('scroll', () => {
+            const y = window.scrollY;
+            scrollBoost = Math.max(-6, Math.min(6, scrollBoost + (y - lastScrollY) * 0.04));
+            lastScrollY = y;
+            areaUpdate();
+        }, { passive: true });
+        let layoutT;
+        window.addEventListener('resize', () => { clearTimeout(layoutT); layoutT = setTimeout(() => { areaLayout(); stripMeasure(); }, 150); });
+        document.addEventListener('DOMContentLoaded', () => { areaLayout(); stripMeasure(); });
+        window.addEventListener('load', () => { areaLayout(); stripMeasure(); });
+
+        // 9. FAQ accordion (one open at a time, aria-expanded drives the + -> x icon)
         function toggleFaq(btn) {
             const content = btn.nextElementSibling;
-            const icon = btn.querySelector('svg');
             if (!content) return;
-
-            // Close all other FAQ answers
-            document.querySelectorAll('.faq-content').forEach(el => {
-                if (el !== content) {
-                    el.style.maxHeight = null;
-                    const otherIcon = el.previousElementSibling?.querySelector('svg');
-                    if (otherIcon) otherIcon.classList.remove('rotate-180');
-                }
+            const willOpen = btn.getAttribute('aria-expanded') !== 'true';
+            document.querySelectorAll('.faq-q').forEach(b => {
+                b.setAttribute('aria-expanded', 'false');
+                b.nextElementSibling.style.maxHeight = null;
             });
-
-            const isOpen = content.style.maxHeight && content.style.maxHeight !== '0px';
-            if (isOpen) {
-                content.style.maxHeight = null;
-                if (icon) icon.classList.remove('rotate-180');
-            } else {
+            if (willOpen) {
+                btn.setAttribute('aria-expanded', 'true');
                 content.style.maxHeight = content.scrollHeight + 'px';
-                if (icon) icon.classList.add('rotate-180');
             }
         }
 
-        // 5. Lightbox Logic
+        // 10. Lightbox: gallery or showcase photos, prev/next, swipe, keyboard, focus return
         const lightbox = document.getElementById('lightbox');
         const lightboxImg = document.getElementById('lightbox-img');
+        const lbCount = document.getElementById('lb-count');
+        let lbList = [], lbIndex = 0, lbReturnFocus = null;
 
-        function openLightbox(src) {
-            lightboxImg.src = src;
-            lightbox.classList.remove('hidden');
+        function lbShow(i, animate) {
+            lbIndex = (i + lbList.length) % lbList.length;
+            const set = () => {
+                lightboxImg.src = lbList[lbIndex];
+                const source = document.querySelector('img[src$="' + lbList[lbIndex].split('/').pop() + '"]');
+                lightboxImg.alt = altByUrl[lbList[lbIndex]] || (source ? source.alt : '');
+                lbCount.textContent = String(lbIndex + 1).padStart(2, '0') + ' / ' + String(lbList.length).padStart(2, '0');
+            };
+            if (!animate || reduceMotion.matches) { set(); return; }
+            lightboxImg.classList.add('is-swapping');
+            setTimeout(() => { set(); lightboxImg.classList.remove('is-swapping'); }, 200);
         }
-
+        function openLightbox(src, list) {
+            lbList = list || galleryList;
+            lbReturnFocus = document.activeElement;
+            lbShow(Math.max(0, lbList.indexOf(src)), false);
+            lightbox.classList.remove('hidden');
+            root.classList.add('menu-open');                               // reuse the scroll lock
+            document.getElementById('lb-close').focus();
+        }
         function closeLightbox() {
             lightbox.classList.add('hidden');
-            setTimeout(() => lightboxImg.src = '', 300); // Clear after fade out
+            root.classList.remove('menu-open');
+            if (lbReturnFocus) lbReturnFocus.focus();
         }
-
-        document.addEventListener('keydown', function(event) {
-            if (event.key === "Escape" && !lightbox.classList.contains('hidden')) {
-                closeLightbox();
+        stripItems.forEach((b, i) => b.addEventListener('click', () => { if (!stripDragged) openLightbox(galleryList[i]); }));
+        document.getElementById('lb-close').addEventListener('click', closeLightbox);
+        document.getElementById('lb-prev').addEventListener('click', e => { e.stopPropagation(); lbShow(lbIndex - 1, true); });
+        document.getElementById('lb-next').addEventListener('click', e => { e.stopPropagation(); lbShow(lbIndex + 1, true); });
+        lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+        let lbStartX = null;
+        lightboxImg.addEventListener('pointerdown', e => { lbStartX = e.clientX; });
+        lightboxImg.addEventListener('pointerup', e => {
+            if (lbStartX === null) return;
+            const dx = e.clientX - lbStartX; lbStartX = null;
+            if (Math.abs(dx) > 50) lbShow(lbIndex + (dx < 0 ? 1 : -1), true);
+        });
+        document.addEventListener('keydown', e => {
+            if (lightbox.classList.contains('hidden')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowRight') lbShow(lbIndex + 1, true);
+            if (e.key === 'ArrowLeft') lbShow(lbIndex - 1, true);
+            if (e.key === 'Tab') {                                          // keep focus inside the dialog
+                const f = Array.from(lightbox.querySelectorAll('button')).filter(b => b.offsetParent !== null);
+                const i = f.indexOf(document.activeElement);
+                e.preventDefault();
+                f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
             }
         });
-
-
 
         // 6. Complete Language Switcher
         const translations = {
@@ -741,11 +1867,30 @@
                         "official_codice": "Codice Struttura:",
                         "official_cir": "CIR:",
                         "official_cin": "CIN:",
-                        "footer_whatsapp": "WhatsApp: +393806388652",
+                        "footer_whatsapp": "WhatsApp: +39 380 638 8652",
                         "privacy": "Privacy Policy",
                         "cookies": "Cookie Policy",
                         "footer_rights": "B&B Casa Angelica. All rights reserved.",
-                        "mobile_sticky_whatsapp": "Book on WhatsApp"
+                        "mobile_sticky_whatsapp": "Book on WhatsApp",
+                        "nav_menu": "Menu",
+                        "nav_close": "Close",
+                        "nav_book": "Book",
+                        "nav_col_lake": "Lake Como",
+                        "nav_apartment": "The apartment",
+                        "nav_about": "The accommodation",
+                        "nav_gallery": "Gallery",
+                        "nav_faq": "FAQ",
+                        "nav_area": "Surroundings",
+                        "nav_location": "Location",
+                        "nav_contact": "Contact",
+                        "hero_pause": "Pause slideshow",
+                        "hero_play": "Play slideshow",
+                        "slide_5": "The view",
+                        "slide_5_desc": "Mountains and the village of Valbrona",
+                        "sc_prev": "Previous photo",
+                        "sc_next": "Next photo",
+                        "gal_pause": "Pause gallery",
+                        "gal_play": "Play gallery"
             },
             "it": {
                         "label": "IT",
@@ -820,11 +1965,30 @@
                         "official_codice": "Codice Struttura:",
                         "official_cir": "CIR:",
                         "official_cin": "CIN:",
-                        "footer_whatsapp": "WhatsApp: +393806388652",
+                        "footer_whatsapp": "WhatsApp: +39 380 638 8652",
                         "privacy": "Privacy Policy",
                         "cookies": "Cookie Policy",
                         "footer_rights": "B&B Casa Angelica. Tutti i diritti riservati.",
-                        "mobile_sticky_whatsapp": "Prenota su WhatsApp"
+                        "mobile_sticky_whatsapp": "Prenota su WhatsApp",
+                        "nav_menu": "Menu",
+                        "nav_close": "Chiudi",
+                        "nav_book": "Prenota",
+                        "nav_col_lake": "Lago di Como",
+                        "nav_apartment": "L’appartamento",
+                        "nav_about": "La struttura",
+                        "nav_gallery": "Galleria",
+                        "nav_faq": "Domande frequenti",
+                        "nav_area": "Dintorni",
+                        "nav_location": "Posizione",
+                        "nav_contact": "Contatti",
+                        "hero_pause": "Metti in pausa la presentazione",
+                        "hero_play": "Avvia la presentazione",
+                        "slide_5": "La vista",
+                        "slide_5_desc": "Le montagne e il paese di Valbrona",
+                        "sc_prev": "Foto precedente",
+                        "sc_next": "Foto successiva",
+                        "gal_pause": "Metti in pausa la galleria",
+                        "gal_play": "Avvia la galleria"
             },
             "de": {
                         "label": "DE",
@@ -899,11 +2063,30 @@
                         "official_codice": "Codice Struttura:",
                         "official_cir": "CIR:",
                         "official_cin": "CIN:",
-                        "footer_whatsapp": "WhatsApp: +393806388652",
+                        "footer_whatsapp": "WhatsApp: +39 380 638 8652",
                         "privacy": "Datenschutzerklärung",
                         "cookies": "Cookie-Richtlinie",
                         "footer_rights": "B&B Casa Angelica. Alle Rechte vorbehalten.",
-                        "mobile_sticky_whatsapp": "Über WhatsApp buchen"
+                        "mobile_sticky_whatsapp": "Über WhatsApp buchen",
+                        "nav_menu": "Menü",
+                        "nav_close": "Schließen",
+                        "nav_book": "Buchen",
+                        "nav_col_lake": "Comer See",
+                        "nav_apartment": "Die Wohnung",
+                        "nav_about": "Die Unterkunft",
+                        "nav_gallery": "Galerie",
+                        "nav_faq": "Häufige Fragen",
+                        "nav_area": "Umgebung",
+                        "nav_location": "Lage",
+                        "nav_contact": "Kontakt",
+                        "hero_pause": "Diashow pausieren",
+                        "hero_play": "Diashow abspielen",
+                        "slide_5": "Die Aussicht",
+                        "slide_5_desc": "Die Berge und das Dorf Valbrona",
+                        "sc_prev": "Vorheriges Foto",
+                        "sc_next": "Nächstes Foto",
+                        "gal_pause": "Galerie pausieren",
+                        "gal_play": "Galerie abspielen"
             },
             "fr": {
                         "label": "FR",
@@ -978,11 +2161,30 @@
                         "official_codice": "Codice Struttura :",
                         "official_cir": "CIR :",
                         "official_cin": "CIN :",
-                        "footer_whatsapp": "WhatsApp : +393806388652",
+                        "footer_whatsapp": "WhatsApp : +39 380 638 8652",
                         "privacy": "Politique de confidentialité",
                         "cookies": "Politique de cookies",
                         "footer_rights": "B&B Casa Angelica. Tous droits réservés.",
-                        "mobile_sticky_whatsapp": "Réserver sur WhatsApp"
+                        "mobile_sticky_whatsapp": "Réserver sur WhatsApp",
+                        "nav_menu": "Menu",
+                        "nav_close": "Fermer",
+                        "nav_book": "Réserver",
+                        "nav_col_lake": "Lac de Côme",
+                        "nav_apartment": "L’appartement",
+                        "nav_about": "L’hébergement",
+                        "nav_gallery": "Galerie",
+                        "nav_faq": "Questions fréquentes",
+                        "nav_area": "Alentours",
+                        "nav_location": "Emplacement",
+                        "nav_contact": "Contact",
+                        "hero_pause": "Mettre le diaporama en pause",
+                        "hero_play": "Lire le diaporama",
+                        "slide_5": "La vue",
+                        "slide_5_desc": "Les montagnes et le village de Valbrona",
+                        "sc_prev": "Photo précédente",
+                        "sc_next": "Photo suivante",
+                        "gal_pause": "Mettre la galerie en pause",
+                        "gal_play": "Lire la galerie"
             },
             "ar": {
                         "label": "AR",
@@ -1057,11 +2259,30 @@
                         "official_codice": "رمز المنشأة:",
                         "official_cir": "CIR:",
                         "official_cin": "CIN:",
-                        "footer_whatsapp": "واتساب: +393806388652",
+                        "footer_whatsapp": "واتساب: +39 380 638 8652",
                         "privacy": "سياسة الخصوصية",
                         "cookies": "سياسة ملفات تعريف الارتباط",
                         "footer_rights": "B&B Casa Angelica. جميع الحقوق محفوظة.",
-                        "mobile_sticky_whatsapp": "احجز عبر واتساب"
+                        "mobile_sticky_whatsapp": "احجز عبر واتساب",
+                        "nav_menu": "القائمة",
+                        "nav_close": "إغلاق",
+                        "nav_book": "احجز",
+                        "nav_col_lake": "بحيرة كومو",
+                        "nav_apartment": "الشقة",
+                        "nav_about": "مكان الإقامة",
+                        "nav_gallery": "معرض الصور",
+                        "nav_faq": "الأسئلة الشائعة",
+                        "nav_area": "المناطق المحيطة",
+                        "nav_location": "الموقع",
+                        "nav_contact": "اتصل بنا",
+                        "hero_pause": "إيقاف العرض مؤقتاً",
+                        "hero_play": "تشغيل العرض",
+                        "slide_5": "الإطلالة",
+                        "slide_5_desc": "الجبال وقرية فالبرونا",
+                        "sc_prev": "الصورة السابقة",
+                        "sc_next": "الصورة التالية",
+                        "gal_pause": "إيقاف المعرض مؤقتاً",
+                        "gal_play": "تشغيل المعرض"
             }
 };
 
@@ -1107,6 +2328,19 @@
                     el.innerText = t[key];
                 }
             });
+
+            // Translated accessible names for icon-only controls (e.g. slideshow pause/play)
+            document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+                const key = el.getAttribute('data-i18n-aria');
+                if (t[key]) el.setAttribute('aria-label', t[key]);
+            });
+            const menuEl = document.getElementById('site-menu');
+            if (menuEl && t.nav_menu) menuEl.setAttribute('aria-label', t.nav_menu);
+            // Mark the active language in the menu's language switch
+            document.querySelectorAll('.lang-btn').forEach(b => b.setAttribute('aria-current', b.dataset.lang === langCode ? 'true' : 'false'));
+
+            // Re-split animated headings into words for the new language
+            if (typeof afterLanguage === 'function') afterLanguage();
         }
 </script>
 </body>
